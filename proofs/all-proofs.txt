@@ -1,0 +1,606 @@
+BUGZ / G^n TRACE ONCO — MINIMUM SUFFICIENT PROOF COLLECTION
+Research direction: BUGZ (pseudonym). AI-assisted derivation: ChatGPT.
+Research records: 2026-12-01 and 2026-12-03. Consolidation: 2026-12-03.
+
+SCOPE: All 12 notes in the five preceding verification groups. Proofs are
+compressed, not replaced by summaries. The two computational certificates
+are included verbatim. Graph results are analytic; finite tests are not
+substitutes for proof. No new execution, independent referee report,
+notarization, originality determination or prize claim in this edition.
+
+STATUS: #137 proved for n>=2; K1 refutes singleton-inclusive wording.
+PARSE and BEANSTALK proved under stated assumptions. Three OEIS notes
+are restricted results, not full conjecture solutions. Two Erdos 1052
+notes include conditional computer-assisted results. Four other graph
+conjectures remain open in the recovered research record.
+
+I. GRAPH THEORY — WRITTEN ON THE WALL II (2026-12-03)
+Source: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/
+Maintainer: Professor Ermelinda DeLaVina (delavinae@uhd.edu).
+Classical theorems credited to their original authors.
+
+Notation: G finite, simple, connected, n>=2 unless specified; H=Gbar
+(complement); P_j is a path on j vertices; L,t,f,b are maximum induced
+path, tree, forest and bipartite-subgraph orders respectively; p is the
+minimum number of vertex-disjoint ordinary paths partitioning the vertex
+set (singletons allowed); alpha is independence number, k vertex
+connectivity (k(K_n)=n-1), delta and Delta minimum and maximum degree,
+D diameter, rad radius. Traceable means p=1. C4-free excludes every
+four-cycle, even if it has chords. N(v) is the open neighborhood.
+
+01 / CONJECTURE 137 — COMPLETE FOR n>=2
+Announced 2005-07-12. Derivation recorded 2026-12-03.
+Claim: L(G)*p(H)>=4.
+Lemma (classical cograph property): If G and H are connected and n>=2,
+G contains an induced P4.
+Proof: Induct on n to show that connected P4-free graphs of order >=2
+have disconnected complements. K2 is immediate. Choose a spanning-tree
+leaf v, so G-v is connected and P4-free. By induction its complement
+has components A_1,...,A_m, m>=2. If H were connected, v would have a
+G-nonneighbor in each A_i. Since G is connected, v also has a G-neighbor
+in some A_i. Along a complement path within A_i between these two types,
+choose consecutive x,y with vx an edge and vy,xy nonedges. In another
+A_j choose z with vz a nonedge. Distinct complement components are
+completely joined in G, so xz,yz are edges. The induced subgraph on
+v,x,z,y is exactly P4, contradiction. QED.
+Main proof: L>=2. If q=p(H)>=2 then Lq>=4. If q=1 then H is connected,
+so the lemma gives L>=4 and Lq>=4. QED.
+Singleton: n=1 gives Lq=1, so K1 is the unique exception if admitted.
+Sharpness/equality: K2 gives (L,q)=(2,2); P4 gives (4,1). These are the
+only possible factor pairs at equality; L=2 implies G complete (a
+shortest path between nonadjacent vertices would contain P3), hence
+q=n and n=2. Thus equality iff G=K2 or L=4 and H is traceable.
+Exact minimum product at order n: 1,4,6 for n=1,2,3 respectively,
+and 4 for every n>=4. For n=3 check K3,P3. For n>=4 take G=bar(P_n):
+vertex 1 is adjacent to 3,...,n and 2 to 4, so G is connected. Its
+complement is traceable. G contains P4 by the lemma, but no induced
+P5 since bar(P5) has a degree-3 vertex and P_n has maximum degree 2.
+Any longer induced path contains P5. Thus L=4 and q=1. QED.
+Historical checks: 995/995 connected atlas graphs n=2..7, 304 equality
+cases; 772/772 labeled connected graphs n<=5 cross-checked (including
+K1 exception); 324 sampled larger graphs with structural certificates.
+These sets overlap. The lemma is classical; priority and acceptance unconfirmed.
+
+02 / CONJECTURE 40 — PARTIAL
+Claim: 2f>=p+b+1.
+Basic bounds: f>=alpha+1 (adjoin a vertex to a maximum independent set;
+the result is a star and isolated vertices), b<=2alpha (two independent
+parts). Thus the claim holds whenever p=1.
+Path-cover bound: p<=max(1,alpha-k). If alpha<=k+1, the classical
+Chvatal-Erdos traceability theorem gives p=1. Otherwise join G to a
+clique of q=alpha-k-1 universal vertices. The new connectivity is k+q
+and independence number alpha; Chvatal-Erdos gives a spanning path.
+Removing the q vertices leaves at most q+1 paths. Therefore the claim
+holds if b+max(1,alpha-k)+1<=2alpha+2. Any counterexample must satisfy
+alpha>=k+2 and b>=alpha+k+2.
+Complete multipartite case: let m>=l be the largest two part sizes.
+Then b=m+l (three parts yield a triangle), f=m+1 (two parts each with
+at least two vertices yield C4; a star attains m+1). Also p=max(1,2m-n):
+each path uses at most one more vertex from the largest part than from
+outside. If m<=n-m+1, connectivity n-m and Chvatal-Erdos give p=1;
+otherwise alternate all outside vertices with m-part vertices, leaving
+2m-n-1 singletons. Hence p<=m-l+1 and p+b+1<=2m+2=2f. QED.
+Residual: general nontraceable graphs outside these gates. External
+finite verification through order 11 was reported in
+https://github.com/cozuya/wowii-conjecture-40 ; no new exhaustive record.
+
+03 / CONJECTURE 133 — PARTIAL
+Set a=mean_v alpha(G[N(v)]), e=1 if C4-free and 0 otherwise.
+Claim: L>=rad+a^e. A formal transcription floors a; the following
+results prove the stronger real-average version on stated domains.
+Every diameter geodesic is induced, so L>=D+1. This proves the claim
+when e=0 and whenever D+1>=rad+a. For trees, L=D+1, rad=ceil(D/2),
+a=2(n-1)/n<2; D>=2 suffices, and K2 satisfies equality. C3 also
+satisfies equality, C4 is covered above, and cycles n>=5 have L=n-1,
+rad=floor(n/2), a=2, so the inequality follows.
+Additional bound: For triangle- and C4-free G of order >=3 take a
+longest induced path v_1,...,v_L. Every neighbor x of v_1 outside the
+path must meet another path vertex, else extend the path. It cannot
+meet v_2 (triangle) or v_3 (C4). Each v_j, j>=4, shares at most one
+neighbor with v_1, else a C4 exists. Thus deg(v_1)<=1+(L-3)=L-2, so
+L>=max(D+1,delta+2). Here a is average degree. The claim follows if
+this bound is >=rad+a, including all regular graphs of radius <=2
+in this class. QED. K2 was handled above.
+Residual: general C4-free graphs outside these sufficient conditions.
+Source of alternate formulation:
+https://firsching.ch/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture133/
+
+04 / CONJECTURE 189 — PARTIAL
+Let d2 be the second smallest vertex degree, counted with multiplicity,
+and E(v) the number of vertices at even distance from v, including v.
+Claim: max_v E(v)<=d2+1 implies traceability.
+Diameter <=2: E(v)=n-deg(v), so delta+d2>=n-1. Add a universal
+vertex; every nonadjacent pair in the new graph of order n+1 has
+sum of degrees >=n+1. Ore's theorem gives a Hamiltonian cycle;
+removing the new vertex gives a spanning path. QED.
+Bipartite case (external theorem): for parts A,B, E(v) equals the size
+of its own part. Hence max(|A|,|B|)<=d2+1 and n<=2d2+2. The order
+condition in Easwar and Johari, Theorem 4.2 together with the
+non-2-connected case of Theorem B, gives traceability. Their work
+also covers diameter <=2; this is not an original result.
+Source: https://arxiv.org/abs/2609.11719
+Residual: nonbipartite cases outside the published conditions.
+
+05 / CONJECTURE 199 — PARTIAL
+Claim: t<=k+2 implies traceability. Assume t<=k+2 below.
+Separator bound: If S of size s separates G into c>=2 components, each
+component meets at least k vertices of S by connectivity. Each u in S
+meets at most k+1 components, since u and one neighbor per component
+induce a star. Counting incidences gives kc<=(k+1)s, i.e.
+c<=s+floor(s/k). Thus k<=s<2k implies c<=s+1 (a necessary condition
+for a spanning path, not sufficient).
+Clique separators: Suppose S is a clique and c>=s+2. The bound above
+forces s>=2k. Let B_u be the components met by u and d_C the number of
+vertices in S meeting component C. For distinct u,v in S, choosing
+one neighbor from each component in their symmetric difference gives
+an induced double-star centered on uv. Hence |B_u symmetric_difference B_v|<=k.
+Summing over unordered pairs yields
+  k*s*(s-1)/2 >= sum_C d_C*(s-d_C)
+               >= k*(sc-s*(k+1)).
+The second inequality uses d_C>=k and sum_C d_C<=s*(k+1).
+Cancel ks: c-k-1<=(s-1)/2. With c>=s+2 this implies s<=2k-3,
+contradicting s>=2k. Hence every clique separator satisfies c<=s+1.
+Neighborhood criterion: if a maximum independent set lies in N(u),
+it forms a star with u, so alpha+1<=t<=k+2. Chvatal-Erdos gives a
+spanning path. This covers connected cographs: by the lemma in 01,
+their complement is disconnected; a maximum independent set lies in
+one complement component, and any vertex in another sees all of it.
+Also covers universal-vertex and complete multipartite graphs.
+Triangle- and C4-free case: closed stars are induced, so Delta<=k+1.
+For k=1 this implies a path or cycle. Otherwise each edge uv and all
+its neighbors form an induced double-star (no triangles or C4), so
+2k<=deg(u)+deg(v)<=t<=k+2. Thus k=2, all degrees equal 2, and G is
+a cycle. QED.
+Triangle-free k<=2 case, even with C4: k=1 as above. For k=2 we have
+2<=delta<=Delta<=3, t<=4 and no induced P5. If an odd cycle exists,
+a shortest one is induced and must be C5. Any outside vertex adjacent
+to C5 has one or two cycle neighbors. Delete one neighbor if two,
+or a nonneighbor if one; the remaining P4 plus the outside vertex
+induces a tree of order five, contradiction. So G=C5 in this case.
+Otherwise G is bipartite. Two vertices in one part have a common
+neighbor (a shortest path of length >=4 would contain P5). Their
+neighborhoods are nested: otherwise one private neighbor of each
+and a common neighbor induce P5 with the two vertices. A maximal
+neighborhood in each part contains the entire other part. Thus each
+part has size 2 or 3 by the degree bounds. Sizes (2,2),(2,3),(3,2)
+force complete bipartite graphs by minimum degree 2 and admit a
+spanning path. For (3,3), minimum degree 2 gives a Hamiltonian cycle
+by the bipartite degree-sum criterion of Moon-Moser (4>3). QED.
+Residual: other graphs, notably triangle-containing k>=2 and
+triangle-free k>=3 with C4, outside known gates. Any component-count
+obstruction must use a nonclique separator of size >=2k. The absence
+of such an obstruction is not a proof of traceability. Prior k<=1
+result reported at https://mathworld.wolfram.com/HamiltonianPath.html .
+
+GRAPH VERIFICATION RECORD (historical, overlapping populations)
+Cycle 029: 324 graphs of order 12..14, no counterexample to 40/133/189/199.
+Cycle 030: 995 atlas graphs; #199 hypothesis met by 295; 5186 separators,
+3177 small separators and 687 clique separators checked, no violations.
+Cycle 031: 1063 cases (995 atlas plus 68 samples/named graphs); no
+violations. #40 sufficient gate met by 916; #199 hypothesis by 302;
+#189 hypothesis by 337. The triangle/C4-free #199 class had only 3
+qualifying cases, triangle-free k<=2 class 7. No general solution inferred.
+
+
+II. NUMBER THEORY AND GENERAL MATHEMATICS (2026-12-01)
+
+
+06 / GREEDY PRIME-POWER GCD SEQUENCE (A256224)
+Archived note: 2026-12-01T19:11:24+00:00 (UTC) (not a signed discovery timestamp).
+Status: Restricted theorem: coverage of integers having at most two distinct prime factors; full permutation conjecture open.
+Theorem. Start a(1)=1, a(2)=2, a(3)=3. For n>=4 choose the least unused
+positive integer a(n) with gcd(a(n-2),a(n)) a prime power >1 and
+ gcd(a(n-1),a(n))=1. The sequence exists, is injective, and contains every
+positive integer with at most two distinct prime factors.
+
+Proof.
+(a) At every step take a prime p dividing a(n-2) and a fresh prime q
+not dividing any earlier term. Then pq is unused and admissible, since
+adjacent terms are coprime. This proves existence and injectivity.
+Consequently, eventually all terms exceed any fixed bound.
+(b) If only finitely many primes P divided the terms, choose a prime q
+outside P. At every step the candidate pq would bound a(n) by q*max(P),
+contradicting injectivity. Thus infinitely many distinct primes occur.
+(c) Suppose a prime p divides only finitely many terms. Choose i>=1 so
+p^i divides no term, and N such that no term at index >=N is divisible
+by p. Choose a prime q>p^i that occurs but does not divide any term
+through N+1; this is possible by (b). Its first occurrence has index
+n>N+1, so n-2>=N. At its first occurrence write
+ a(n)=t*q^j, with q not dividing t. Neither p nor q divides the two
+preceding terms. Replacing q^j by p^i preserves both GCDs, gives an
+unused smaller candidate, and contradicts greediness. Hence every prime
+divides infinitely many terms.
+(d) If p^k is missing, choose a sufficiently late term a(n) divisible
+by p so that a(n+2)>p^k. Then p^k is admissible at n+2, a contradiction.
+Thus every prime power occurs.
+(e) Suppose m=p^r*q^s is missing, where p,q are distinct and r,s>=1.
+Choose N such that all terms at indices >=N exceed m. By (d), choose
+a(n) at index n>=N that is a power of p. Whenever exactly one of p,q
+divides a(j) for j>=N, at least one must divide a(j+1); otherwise m
+would be admissible at j+2. Adjacent coprimality forces a(j+1) to be
+divisible by the other prime only (relative to p,q). The entire tail
+would therefore alternate between these two kinds of multiples. This
+contradicts (d): choose a prime r distinct from p and q. Infinitely
+many distinct powers of r occur, so their occurrence indices are unbounded.
+Hence m occurs. Together with a(1)=1, the theorem follows. QED.
+
+
+Limit: Coverage of integers with three or more distinct primes is open
+in this proof. It does not establish the permutation conjecture.
+Sources: https://oeis.org/A256224
+         Applegate et al., The Yellowstone Permutation (2015),
+         https://arxiv.org/abs/1501.01669
+
+
+07 / ROUNDED RATIONAL ITERATION (A365367/A365368)
+Archived note: 2026-12-01T19:11:26+00:00 (UTC) (not a signed discovery timestamp).
+Status: Restricted theorem: natural density zero of never-hit starting integers; universal termination not established.
+Theorem. Let a>b>=3 be coprime positive integers, with b odd. Set x_0=n
+for a positive integer n and x_(i+1)=(a/b)*round(x_i), rounding to the
+nearest integer. Exactly (b-1)^t classes modulo b^t avoid integer hits
+at steps 1 through t. The set of starting integers that never hit an
+integer has natural density zero. Every positive-step integer hit is >n.
+
+Proof. Write j_i=round(x_i), c=(b-1)/2, and
+ T(j)=floor((aj+c)/b). No rounding ties occur. Then j_(i+1)=T(j_i),
+and step i+1 hits an integer precisely when b divides j_i.
+The identity T(j+bh)=T(j)+ah implies that starting values differing
+by h*b^t have rounded states at step i differing by h*a^i*b^(t-i),
+for 0<=i<=t. Thus the first t hit decisions depend only on n mod b^t.
+Each surviving class r mod b^t has b lifts r+h*b^t, 0<=h<b.
+At step t their states are T^t(r)+h*a^t, covering all residues mod b
+because gcd(a,b)=1. Exactly one lift hits an integer at the next step.
+Starting with one class at t=0, induction gives (b-1)^t survivors.
+The surviving density is ((b-1)/b)^t, tending to zero. The never-hit
+set is contained in every such set, so its upper natural density is at
+most ((b-1)/b)^t for every t. Thus its upper and lower natural densities
+are both zero.
+Finally T(j)>=j for positive integer j, so j_i>=n and x_(i+1)>n. QED.
+
+
+Limit: A density-zero exceptional set can be nonempty. Universal
+termination is not proved.
+Sources: https://oeis.org/A365367 ; https://oeis.org/A365368
+
+
+08 / MERSENNE / FERMAT DIVISIBILITY (A366029)
+Archived note: 2026-12-01T19:11:28+00:00 (UTC) (not a signed discovery timestamp).
+Status: One direction proved; converse not established.
+Theorem. For integer k>1, if 2^k-1 is prime, or k=2^(2^m)+1 for some
+integer m>=0, then (2^k-1)*k^2 divides (k-1)^(2^k-2)-1.
+
+Proof. Let M=2^k-1 and E=M-1. Since E is even, the binomial theorem gives
+ (k-1)^E = (1-k)^E = 1-kE (mod k^2).
+Thus k^2 divides (k-1)^E-1 exactly when k divides E. In this case
+ gcd(k,M)=1, since M=E+1. The desired divisibility is therefore equivalent
+to k|E and M|((k-1)^E-1).
+If M is prime, k is prime by the factorization of 2^k-1 for composite k.
+Fermat's little theorem gives 2^k=2 (mod k) and, since 0<k-1<M,
+ (k-1)^E=1 (mod M). Both conditions hold.
+If k=2^s+1, s=2^m, then 2^s=-1 (mod k). Since 2s divides 2^s,
+we have 2^(k-1)=1 (mod k), hence k|E. Also 2^k=1 (mod M), so
+ (k-1)^E=2^(sE)=1 (mod M), because k|sE. Both conditions hold. QED.
+
+
+Limit: The converse is not proved.
+Source: https://oeis.org/A366029
+
+
+09 / UNITARY PERFECT NUMBERS: FIXED SUPPORT
+Archived note: 2026-12-01T19:11:30+00:00 (UTC) (not a signed discovery timestamp).
+Status: Analytic exponent bound and conditional computer-assisted classification; unrestricted Erdős problem open.
+Definition. If n=product(p^e_p) over its distinct primes S, its unitary
+divisor sum is sigma*(n)=product(p^e_p+1). It is unitary perfect when
+sigma*(n)=2n.
+
+Theorem A. For every fixed finite nonempty S, all unitary perfect
+numbers with exactly that prime support can be enumerated without a
+magnitude cutoff on n. Every exponent satisfies
+ e_p <= max(3, floor((max(S)-1)/2)).
+
+Proof. No single prime-power component q satisfies q+1=2q. If there
+are at least two components and all are odd, sigma*(n) is divisible
+by 4 whereas 2n is not. Also n=1 is not unitary perfect. Therefore
+2 belongs to S in every solution. All prime factors of each p^e_p+1
+belong to S, by the perfect-number equation.
+For e=e_p>=2, Bang-Zsigmondy's primitive divisor theorem applied to
+p^(2e)-1 supplies a prime r with multiplicative order 2e modulo r
+(except p=2,e=3). The theorem's other exceptions do not apply since
+2e>=4. Such r divides p^e+1, is odd, differs from p, and belongs to S.
+The order divides r-1, so 2e<=r-1<=max(S)-1. Keeping e=1 and the
+exception explicitly gives the bound. All remaining exponent choices
+form a finite Cartesian product, tested by the exact equation. QED.
+
+Theorem B (computer-assisted; conditional on correct execution of
+Appendix A). The only unitary perfect numbers whose prime factors are
+all <=47 are 6, 60, 90, and 87360.
+
+Proof. Enumerate the 16,383 nonempty subsets of the 14 odd primes <=47,
+adjoining 2 to each. Theorem A bounds all exponents. Discard any p^e
+whose p^e+1 has a prime divisor outside S, then test each remaining
+exponent tuple by sigma*(n)=2n. Appendix A contains the exact certificate.
+The earlier rerun evaluated 9,710,128 tuples and recovered exactly the
+four numbers above. This establishes the restricted classification
+conditional on correct execution of the certificate.
+
+
+Limit: No bound on the unrestricted population of prime supports is known
+from this proof. The four numbers themselves are classical results.
+Sources: https://www.erdosproblems.com/1052 ; https://oeis.org/A002827
+Subbarao and Warren, Unitary Perfect Numbers (1966):
+https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/unitary-perfect-numbers/741FD190AF22FFAC67645BCB29324531
+https://mathworld.wolfram.com/ZsigmondyTheorem.html
+
+
+10 / UNITARY PERFECT NUMBERS: COMPONENT COUNT
+Archived note: 2026-12-01T19:11:36+00:00 (UTC) (not a signed discovery timestamp).
+Status: Conditional computer-assisted exclusion; not a proof of the unrestricted Erdős conjecture.
+Theorem (computer-assisted). Conditional on correct, guard-free
+execution of Appendix B with assertions enabled, including the
+correctness of SymPy primality/factorization for integers below 2^64
+and completeness of the catalog through L=3,000,000, no unitary perfect
+number has exactly ten distinct prime factors. The k=9 computation
+is a consistency check against Wall (1988), not a new result.
+
+Proof. Write a candidate as q_1<...<q_k, distinct-base prime powers,
+with product(1+1/q_i)=2. All solutions are even by note 09. At a search
+node let R=A/B in lowest terms be the required remaining product,
+t the remaining component count and l the last chosen component.
+If R<=1 there is no completion. For t=1 the only possible q is
+B/(A-B), tested for integrality, prime-power identity, order and base.
+For t>=2, B divides the product of remaining q_i by cross-multiplication.
+Every prime factor of B must be among their bases, with at least its
+valuation in B as exponent. An already-used mandatory base makes the
+branch impossible. Base 2 is mandatory if not yet chosen. If 2 was
+chosen, the reduced numerator of R is divisible by 2^t, because all
+remaining components are odd and their denominators are odd.
+If there are r>t mandatory bases, no solution exists.
+For a lower bound x>=l+1 on all remaining components, let m_p(x) be the
+least eligible p-power >=x satisfying the mandatory exponent. Every
+completion obeys
+ R <= product_p(1+1/m_p(x)) * (1+1/x)^(t-r).
+The right side decreases non-strictly to 1 as x increases. Exact integer
+binary search therefore bounds the next component. If r=t, enumerate
+eligible powers of just those bases; otherwise enumerate all prime
+powers up to the bound from a complete catalog. Recurse with
+R replaced by R*q/(q+1). Every possible solution follows an enumerated
+branch; induction on t proves completeness if no guard fails.
+Appendix B executes this method, guarding against incomplete catalogs
+and factorizations outside its certified primality-test range. In the
+December 1, 2026 rerun, k=9 required 20,404 nodes and k=10 required
+561,593 nodes.
+Neither run found a solution or triggered a guard. Assertions are abort
+guards, not proofs in themselves; any failure invalidates the run.
+Factorization reconstruction is exact, while primality is checked by
+SymPy. A separate earlier implementation using additional pruning was reported
+to reach the same conclusion; that earlier implementation is not part
+of this certificate. The terminal test need not reapply the evenness
+pruning: retaining extra candidates cannot invalidate an exclusion,
+and the terminal test verifies the exact product equation.
+
+
+Limit: The eleven-component case and unrestricted finiteness remain
+unresolved. Novelty and external verification are not established.
+Sources: https://www.erdosproblems.com/1052
+C. R. Wall, New Unitary Perfect Numbers Have at Least Nine Odd Components,
+Fibonacci Quarterly 26 (1988): https://www.fq.math.ca/Scanned/26-4/wall.pdf
+T. Maciejewski, Bounded-box reductions in the Subbarao-Warren problem
+for unitary perfect numbers (2026): https://arxiv.org/abs/2605.20475
+
+
+11 / PARSE: OPTIMAL JOINT BOOLEAN RECONSTRUCTION
+Archived note: 2026-12-01T19:11:32+00:00 (UTC) (not a signed discovery timestamp).
+Status: Complete theorem under the stated Boolean degree and affine-independence assumptions.
+Theorem. Let f:F_2^n -> F_2 have Boolean polynomial degree <=d, where
+n>=d+2 and d>=0. Let T consist of t affinely independent missing points,
+1<=t<=d+2. To recover all missing values from noiseless queries outside
+T, the minimum worst-case number of distinct queries is
+ Q(d,t)=2^(d+2)-2^(d+2-t)-t.
+This also holds for adaptive exact-query procedures.
+
+Proof (lower bound). Represent each point by the evaluation row of all
+squarefree monomials of degree <=d. A target is determined precisely if
+its row lies in the span of queried rows; otherwise a coefficient
+nullspace perturbation changes it without changing the transcript.
+For any successful adaptive transcript the queried rows must span all
+target rows: otherwise such a perturbation gives the same queries and
+answers but changes a target. Hence adaptive success requires t independent parity checks h_i,
+supported on queries plus T, whose restrictions to T are the coordinate
+unit vectors. Each h_i is orthogonal to the degree-d evaluation code.
+That dual code is the degree-(n-d-1) Reed-Muller code: monomial products
+have degree <=n-1 and even total evaluation sum; binomial dimension
+counts prove equality. A nonzero Boolean polynomial of degree <=r has
+weight >=2^(n-r). For completeness, induct on n using P=A+x_n B:
+if B=0, the weight doubles; otherwise wt(A)+wt(A+B)>=wt(B) and
+ deg(B)<=r-1. The constant and r=n cases are immediate.
+Thus every nonzero combination of the h_i has weight >=2^(d+1).
+Each position in their union is counted in 2^(t-1) of the 2^t-1
+nonzero combinations. Their union therefore has size at least
+ (2^t-1)*2^(d+1)/2^(t-1)=2^(d+2)-2^(d+2-t).
+Subtracting the t targets proves the lower bound.
+
+Proof (upper bound). Extend the affine span of T to a (d+2)-flat.
+Choose an origin outside the affine span of T. Relative to this origin
+the target vectors are independent: an even-size dependence would
+violate affine independence, and an odd-size dependence would put the
+origin in the affine span. Extend them to a basis. Each target is now
+a coordinate unit vector. For each target i, use the hyperplane where
+coordinate i=1, a (d+1)-flat containing only that target from T.
+The XOR of f on each hyperplane is zero, since its restricted degree is
+<=d. Query their union minus T and recover each target by parity.
+The complement of the union has 2^(d+2-t) points, so the query count
+is exactly Q(d,t). QED.
+
+
+Limit: The degree bound is assumed. Dependent target geometry or noisy
+observations can change the result. No general learning speedup is claimed.
+Source: V. K. Wei, Generalized Hamming Weights for Linear Codes,
+IEEE Transactions on Information Theory 37(5), 1412-1418 (1991).
+https://ieeexplore.ieee.org/abstract/document/133259/
+
+
+12 / BEANSTALK: MINIMAL LINEAR COMPRESSION
+Archived note: 2026-12-01T19:11:34+00:00 (UTC) (not a signed discovery timestamp).
+Status: Complete theorem under the stated quadratic Boolean-map assumptions.
+Theorem. For a quadratic Boolean map F:F_2^n -> F_2^m, define
+ B(x,y)=F(x+y)+F(x)+F(y)+F(0),
+ K={k:B(x,k)=0 for all x}, r=n-dim K,
+ D(k)=F(k)+F(0), H=D(K), h=dim H.
+Then the smallest possible rank of a linear map L through which F
+factors (F=G composed with L, G arbitrary) is r+h. For any complement
+U of K, the number of preimages of b is
+ N_b=2^(n-r-h) * sum_{u in U} 1[b+F(u) in H].
+
+Proof. Polarization gives F(x+k)+F(x)=D(k)+B(x,k). Taking x=0 shows
+that a period k must satisfy D(k)=0; then k must belong to K. Conversely
+both conditions suffice. Since B vanishes on K, D restricted to K is
+linear. Its kernel P has dimension n-r-h. The kernel of any linear
+factorization L is contained in P, so its rank is at least r+h.
+The quotient map by P achieves equality, since F is constant on its
+cosets. Identifying the quotient with F_2^(r+h) gives an optimal L into
+that space; G is an arbitrary map on the image. Rank is over F_2. Every x uniquely equals u+k with u in U and k in K. For each u,
+F(u+k)=F(u)+D(k), so the equation F(x)=b has no choices of k if
+b+F(u) is outside H, and exactly 2^(n-r-h) choices otherwise. Summing
+proves the formula. QED.
+
+
+Limit: Dense maps may have r=n; there is no guaranteed compression or
+polynomial-time solution for arbitrary quadratic systems. This is not
+a proof of P versus NP.
+Source: Claude Carlet, Boolean Functions for Cryptography and Coding
+Theory, Cambridge University Press (2021).
+
+
+III. EXECUTABLE CERTIFICATES — ERDOS 1052 ONLY
+Save each code block as its named Python file. Run Python 3 with
+assertions enabled (never python -O). Appendix B needs SymPy 1.14.0.
+An assertion failure invalidates the certificate; do not interpret it
+as a negative result. Proof of completeness is in notes 09 and 10.
+Historical successful execution: 2026-12-01, not rerun here.
+Appendix A expected: 16383 supports, 9710128 full-product checks,
+solutions [6, 60, 90, 87360]. Appendix B expected: k=9, 20404 nodes;
+k=10, 561593 nodes; no solutions, no guards triggered. k=9 is prior art.
+
+
+APPENDIX A — verify_support.py
+SHA-256 of code: 8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0
+----- BEGIN verify_support.py -----
+# Independent enumeration algorithm using simple integer divisibility and full exponent ranges.
+from itertools import combinations,product
+from math import prod,isqrt
+from pathlib import Path
+import json,time
+
+def prime(p):return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+P=[p for p in range(3,48) if prime(p)]
+st=time.perf_counter();sol=set();supports=tests=combos=0
+for k in range(1,len(P)+1):
+ for roots in combinations(P,k):
+  S=(2,)+roots;supports+=1;D=[]
+  # Bang-Zsigmondy supplies universal exponent bound for fixed support.
+  for p in S:
+   Q=[]
+   for e in range(1,max(3,(S[-1]-1)//2)+1):
+    q=p**e;v=q+1;tests+=1
+    for r in S:
+     while v%r==0:v//=r
+    if v==1:Q.append(q)
+   D.append(Q)
+   if not Q:break
+  if len(D)!=len(S) or not all(D):continue
+  for qs in product(*D):
+   combos+=1
+   if prod(q+1 for q in qs)==2*prod(qs):sol.add(prod(qs))
+assert sol=={6,60,90,87360}
+r={'supports':supports,'exponent_tests':tests,'full_product_checks':combos,'solutions':sorted(sol),'seconds':time.perf_counter()-st}
+Path(__file__).with_name('verify_support.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_support.py -----
+
+
+APPENDIX B — verify_components.py
+SHA-256 of code: e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade
+----- BEGIN verify_components.py -----
+from fractions import Fraction as F
+from math import prod,gcd,isqrt
+from functools import lru_cache
+from bisect import bisect_left,bisect_right
+from pathlib import Path
+import sympy as sp,json,time
+# Independent implementation, no imports from production search. Distinct base powers, exact rational bounds.
+L=3000000
+s=bytearray(b'\1')*(L+1);s[0]=s[1]=0
+for i in range(2,isqrt(L)+1):
+ if s[i]:s[i*i::i]=b'\0'*((L-i*i)//i+1)
+P={}
+for p in range(2,L+1):
+ if s[p]:
+  v=p
+  while v<=L:P[v]=p;v*=p
+A=sorted(P)
+@lru_cache(maxsize=200000)
+def fact(n):
+ assert n<2**64
+ f={int(p):int(e) for p,e in sp.factorint(n).items()}
+ assert prod(p**e for p,e in f.items())==n and all(sp.isprime(p) for p in f)
+ return f
+
+def find(k):
+ count=0;sol=[];st=time.perf_counter()
+ def walk(R,roots,last,t,qs):
+  nonlocal count
+  count+=1
+  if R<=1:return
+  if t==1:
+   z=1/(R-1)
+   if z.denominator==1 and z>last:
+    q=z.numerator;p=P.get(q)
+    if q>L:
+     f=fact(q);p=next(iter(f)) if len(f)==1 else None
+    if p is not None and p not in roots:sol.append(qs+[q])
+   return
+  req=fact(R.denominator).copy()
+  if set(req)&roots:return
+  if 2 not in roots:req[2]=max(1,req.get(2,0))
+  elif R.numerator%(2**t):return
+  if len(req)>t:return
+  def powers(p,e,x):
+   q=p**e
+   while q<x:q*=p
+   return q
+  def possible(x):
+   ms=[powers(p,e,x) for p,e in req.items()]+[x]*(t-len(req))
+   return R.denominator*prod(q+1 for q in ms)>=R.numerator*prod(ms)
+  lo=last+1
+  if not possible(lo):return
+  hi=2*lo
+  while possible(hi):hi*=2
+  a=lo
+  while hi-a>1:
+   x=(a+hi)//2
+   if possible(x):a=x
+   else:hi=x
+  if len(req)==t:
+   opts=[]
+   for p,e in req.items():
+    q=powers(p,e,lo)
+    while q<=a:opts.append((q,p));q*=p
+  else:
+   assert a<=L,('catalog insufficient',qs,a)
+   opts=[(q,P[q]) for q in A[bisect_left(A,lo):bisect_right(A,a)]]
+  for q,p in opts:
+   if p not in roots and q>=p**req.get(p,0):walk(R*F(q,q+1),roots|{p},q,t-1,qs+[q])
+ walk(F(2),set(),1,k,[])
+ return {'k':k,'nodes':count,'solutions':sorted(prod(qs) for qs in sol),'seconds':time.perf_counter()-st}
+r=[find(k) for k in (9,10)];assert all(not a['solutions'] for a in r)
+Path(__file__).with_name('independent.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_components.py -----
+
+
+END OF COLLECTION
+Source records: BUGZ_CONJECTURE_137_COMPLETE_PROOF.txt; graph harvest
+cycle 031 complete_report.txt; BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt.
+Verification boundary: historical proof/experiment records only. No
+external acceptance or publication priority established. No claim to
+solving the unrestricted Erdos, OEIS or remaining graph conjectures.
+Before submission: independently inspect each argument, run applicable
+certificates, compare against the literature, and disclose AI assistance.

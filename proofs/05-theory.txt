@@ -1,0 +1,158 @@
+PARSE AND BEANSTALK — DEFINED MATHEMATICAL THEOREMS
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivations: ChatGPT
+Compiled from existing research records, December 3, 2026.
+ROUTE: Independent specialist review; no designated email recipient verified
+STATUS: Private review first; these are not claimed solutions of named open problems. Establish novelty and review IP disclosure before publication.
+The enclosed source notes are reproduced without mathematical edits. This grouping is not a new proof audit, independent review, or notarization.
+
+============================================================================
+SOURCE: parse-boolean.txt
+SHA-256: 7d4ff04268928204cea82a01e3be5331d5057ad7af8c9837b275f1a1559806ac
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Complete theorem under the stated Boolean degree and affine-independence assumptions.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+5. PARSE: OPTIMAL JOINT BOOLEAN VALUE RECONSTRUCTION
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:32+00:00 (UTC)
+                         2026-12-01T14:11:32-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 05_PARSE_collective_reconstruction.txt
+ORIGINAL SOURCE SHA-256: be131745f88c62fec42e64ecc2844ead3d2d0f209b69ca604bfdbdf854ee6302
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Builds on Reed-Muller codes, affine parity checks and the theory
+of generalized Hamming weights (Wei, 1991).
+
+Theorem. Let f:F_2^n -> F_2 have Boolean polynomial degree <=d, where
+n>=d+2 and d>=0. Let T consist of t affinely independent missing points,
+1<=t<=d+2. To recover all missing values from noiseless queries outside
+T, the minimum worst-case number of distinct queries is
+ Q(d,t)=2^(d+2)-2^(d+2-t)-t.
+This also holds for adaptive exact-query procedures.
+
+Proof (lower bound). Represent each point by the evaluation row of all
+squarefree monomials of degree <=d. A target is determined precisely if
+its row lies in the span of queried rows; otherwise a coefficient
+nullspace perturbation changes it without changing the transcript.
+For any successful adaptive transcript the queried rows must span all
+target rows: otherwise such a perturbation gives the same queries and
+answers but changes a target. Hence adaptive success requires t independent parity checks h_i,
+supported on queries plus T, whose restrictions to T are the coordinate
+unit vectors. Each h_i is orthogonal to the degree-d evaluation code.
+That dual code is the degree-(n-d-1) Reed-Muller code: monomial products
+have degree <=n-1 and even total evaluation sum; binomial dimension
+counts prove equality. A nonzero Boolean polynomial of degree <=r has
+weight >=2^(n-r). For completeness, induct on n using P=A+x_n B:
+if B=0, the weight doubles; otherwise wt(A)+wt(A+B)>=wt(B) and
+ deg(B)<=r-1. The constant and r=n cases are immediate.
+Thus every nonzero combination of the h_i has weight >=2^(d+1).
+Each position in their union is counted in 2^(t-1) of the 2^t-1
+nonzero combinations. Their union therefore has size at least
+ (2^t-1)*2^(d+1)/2^(t-1)=2^(d+2)-2^(d+2-t).
+Subtracting the t targets proves the lower bound.
+
+Proof (upper bound). Extend the affine span of T to a (d+2)-flat.
+Choose an origin outside the affine span of T. Relative to this origin
+the target vectors are independent: an even-size dependence would
+violate affine independence, and an odd-size dependence would put the
+origin in the affine span. Extend them to a basis. Each target is now
+a coordinate unit vector. For each target i, use the hyperplane where
+coordinate i=1, a (d+1)-flat containing only that target from T.
+The XOR of f on each hyperplane is zero, since its restricted degree is
+<=d. Query their union minus T and recover each target by parity.
+The complement of the union has 2^(d+2-t) points, so the query count
+is exactly Q(d,t). QED.
+
+Significance: Four missing affinely independent quadratic values require
+only 11 queries jointly, versus 28 if four separate optimal seven-query
+recoveries are counted without reuse. This is an exact query bound.
+Limit: The degree bound is assumed. Dependent target geometry or noisy
+observations can change the result. No general learning speedup is claimed.
+Source: V. K. Wei, Generalized Hamming Weights for Linear Codes,
+IEEE Transactions on Information Theory 37(5), 1412-1418 (1991).
+https://ieeexplore.ieee.org/abstract/document/133259/
+
+
+
+
+============================================================================
+SOURCE: beanstalk-quadratic.txt
+SHA-256: 678938b8f8d7e6f2e64c0433a6502a6f2dbea92095cbded6e92676e80f1868d0
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Complete theorem under the stated quadratic Boolean-map assumptions.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+6. BEANSTALK: MINIMAL LINEAR COMPRESSION OF QUADRATIC MAPS
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:34+00:00 (UTC)
+                         2026-12-01T14:11:34-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 06_BEANSTALK_quadratic_quotients.txt
+ORIGINAL SOURCE SHA-256: 74014bbcba5ba21ca0e0e5a6150bc353c675c7a30b470e144ce68f3b0692a6ea
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Classical Boolean polarization, bilinear radicals and quotient
+spaces provide the underlying tools. See Carlet's 2021 textbook.
+
+Theorem. For a quadratic Boolean map F:F_2^n -> F_2^m, define
+ B(x,y)=F(x+y)+F(x)+F(y)+F(0),
+ K={k:B(x,k)=0 for all x}, r=n-dim K,
+ D(k)=F(k)+F(0), H=D(K), h=dim H.
+Then the smallest possible rank of a linear map L through which F
+factors (F=G composed with L, G arbitrary) is r+h. For any complement
+U of K, the number of preimages of b is
+ N_b=2^(n-r-h) * sum_{u in U} 1[b+F(u) in H].
+
+Proof. Polarization gives F(x+k)+F(x)=D(k)+B(x,k). Taking x=0 shows
+that a period k must satisfy D(k)=0; then k must belong to K. Conversely
+both conditions suffice. Since B vanishes on K, D restricted to K is
+linear. Its kernel P has dimension n-r-h. The kernel of any linear
+factorization L is contained in P, so its rank is at least r+h.
+The quotient map by P achieves equality, since F is constant on its
+cosets. Identifying the quotient with F_2^(r+h) gives an optimal L into
+that space; G is an arbitrary map on the image. Rank is over F_2. Every x uniquely equals u+k with u in U and k in K. For each u,
+F(u+k)=F(u)+D(k), so the equation F(x)=b has no choices of k if
+b+F(u) is outside H, and exactly 2^(n-r-h) choices otherwise. Summing
+proves the formula. QED.
+
+Significance: Gives an exact minimum linear representation dimension
+and a count formula using 2^r representatives plus linear algebra.
+Limit: Dense maps may have r=n; there is no guaranteed compression or
+polynomial-time solution for arbitrary quadratic systems. This is not
+a proof of P versus NP.
+Source: Claude Carlet, Boolean Functions for Cryptography and Coding
+Theory, Cambridge University Press (2021).
+
+
+
+

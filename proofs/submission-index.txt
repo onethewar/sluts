@@ -1,0 +1,29 @@
+BUGZ — VERIFICATION SUBMISSION INDEX
+December 3, 2026
+
+1. WOWII #137 — COMPLETE CORRECTED-DOMAIN PROOF
+File: 01-wow137.txt
+Route: Professor Ermelinda DeLaVina — delavinae@uhd.edu
+Scope: Review request; classical supporting theorem; singleton exception; novelty and acceptance unconfirmed.
+
+2. WOWII #40, #133, #189, #199 — PARTIAL RESULTS
+File: 02-wow-partial.txt
+Route: Professor Ermelinda DeLaVina — delavinae@uhd.edu
+Scope: Optional separate follow-up after review. Not complete solutions; some cases derive from existing publications.
+
+3. ERDOS #1052 — RESTRICTED UNITARY PERFECT NUMBER RESULTS
+File: 03-erdos1052.txt
+Route: Thomas Bloom — erdosproblemsonline@gmail.com
+Scope: Request assessment of the fixed-support theorem and conditional computational exclusion of ten distinct prime factors. No solution to finiteness; priority unconfirmed. Compare with Wall (1988) and arXiv:2605.20475 before claiming novelty.
+
+4. OEIS — THREE RESTRICTED THEOREM NOTES
+File: 04-oeis.txt
+Route: Review first; https://oeis.org/Submit.html
+Scope: Do not submit AI-generated comments directly. Read https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions and personally verify/rewrite as required. A366029 is only a sufficient direction, not the converse conjecture.
+
+5. PARSE AND BEANSTALK — DEFINED MATHEMATICAL THEOREMS
+File: 05-theory.txt
+Route: Independent specialist review; no designated email recipient verified
+Scope: Private review first; these are not claimed solutions of named open problems. Establish novelty and review IP disclosure before publication.
+
+Send #137 first, #1052 second after personally reviewing the certificate and the prior literature. Keep the remaining groups separate. No emails sent.

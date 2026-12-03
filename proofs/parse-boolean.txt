@@ -1,0 +1,78 @@
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Complete theorem under the stated Boolean degree and affine-independence assumptions.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+5. PARSE: OPTIMAL JOINT BOOLEAN VALUE RECONSTRUCTION
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:32+00:00 (UTC)
+                         2026-12-01T14:11:32-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 05_PARSE_collective_reconstruction.txt
+ORIGINAL SOURCE SHA-256: be131745f88c62fec42e64ecc2844ead3d2d0f209b69ca604bfdbdf854ee6302
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Builds on Reed-Muller codes, affine parity checks and the theory
+of generalized Hamming weights (Wei, 1991).
+
+Theorem. Let f:F_2^n -> F_2 have Boolean polynomial degree <=d, where
+n>=d+2 and d>=0. Let T consist of t affinely independent missing points,
+1<=t<=d+2. To recover all missing values from noiseless queries outside
+T, the minimum worst-case number of distinct queries is
+ Q(d,t)=2^(d+2)-2^(d+2-t)-t.
+This also holds for adaptive exact-query procedures.
+
+Proof (lower bound). Represent each point by the evaluation row of all
+squarefree monomials of degree <=d. A target is determined precisely if
+its row lies in the span of queried rows; otherwise a coefficient
+nullspace perturbation changes it without changing the transcript.
+For any successful adaptive transcript the queried rows must span all
+target rows: otherwise such a perturbation gives the same queries and
+answers but changes a target. Hence adaptive success requires t independent parity checks h_i,
+supported on queries plus T, whose restrictions to T are the coordinate
+unit vectors. Each h_i is orthogonal to the degree-d evaluation code.
+That dual code is the degree-(n-d-1) Reed-Muller code: monomial products
+have degree <=n-1 and even total evaluation sum; binomial dimension
+counts prove equality. A nonzero Boolean polynomial of degree <=r has
+weight >=2^(n-r). For completeness, induct on n using P=A+x_n B:
+if B=0, the weight doubles; otherwise wt(A)+wt(A+B)>=wt(B) and
+ deg(B)<=r-1. The constant and r=n cases are immediate.
+Thus every nonzero combination of the h_i has weight >=2^(d+1).
+Each position in their union is counted in 2^(t-1) of the 2^t-1
+nonzero combinations. Their union therefore has size at least
+ (2^t-1)*2^(d+1)/2^(t-1)=2^(d+2)-2^(d+2-t).
+Subtracting the t targets proves the lower bound.
+
+Proof (upper bound). Extend the affine span of T to a (d+2)-flat.
+Choose an origin outside the affine span of T. Relative to this origin
+the target vectors are independent: an even-size dependence would
+violate affine independence, and an odd-size dependence would put the
+origin in the affine span. Extend them to a basis. Each target is now
+a coordinate unit vector. For each target i, use the hyperplane where
+coordinate i=1, a (d+1)-flat containing only that target from T.
+The XOR of f on each hyperplane is zero, since its restricted degree is
+<=d. Query their union minus T and recover each target by parity.
+The complement of the union has 2^(d+2-t) points, so the query count
+is exactly Q(d,t). QED.
+
+Significance: Four missing affinely independent quadratic values require
+only 11 queries jointly, versus 28 if four separate optimal seven-query
+recoveries are counted without reuse. This is an exact query bound.
+Limit: The degree bound is assumed. Dependent target geometry or noisy
+observations can change the result. No general learning speedup is claimed.
+Source: V. K. Wei, Generalized Hamming Weights for Linear Codes,
+IEEE Transactions on Information Theory 37(5), 1412-1418 (1991).
+https://ieeexplore.ieee.org/abstract/document/133259/
+
+

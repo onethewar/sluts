@@ -1,0 +1,116 @@
+G^n TRACE ONCO OMEGA-INFINITY
+Founding research direction: BUGZ
+AI-assisted derivations and implementation: ChatGPT
+Research date: December 3, 2026
+PARTIAL RESULTS ONLY. The general conjecture is not solved.
+Source: graph_harvest31/complete_report.txt
+Source SHA-256: 3b0d15fc0e78c74aef14a8e2161dbce034336c5e232065f64252cde0eaebc82c
+
+1. NOTATION
+============================================================
+All graphs in this dossier are finite, simple, connected and have n >= 2 vertices, unless a different domain is explicitly stated. Paths are measured by number of vertices when discussing their order. A Hamiltonian path visits each vertex once, and a graph with one is called traceable.
+
+Gbar: graph complement.
+L(G): maximum order of an induced path.
+p(G): minimum number of vertex-disjoint paths partitioning the vertices (singletons allowed; paths need not be induced).
+t(G): maximum order of an induced tree.
+f(G): maximum order of an induced forest.
+b(G): maximum order of an induced bipartite subgraph.
+alpha(G): maximum size of an independent vertex set.
+kappa(G): vertex connectivity (kappa(K_n)=n-1).
+N(v): open neighborhood of v.
+l(v): alpha(G[N(v)]).
+l_avg: arithmetic mean of l(v) over V(G).
+rad(G): minimum vertex eccentricity.
+D(G): maximum vertex eccentricity (diameter).
+delta(G), d2(G): smallest and second smallest degrees, counted with multiplicity.
+even(v): number of vertices at even graph distance from v, including v itself.
+c(G-S): number of connected components after removing S.
+C4-free: contains no four-cycle, not merely no induced four-cycle.
+
+6. CONJECTURE 189: PARTIAL PROOF
+============================================================
+STATEMENT. If max_v even(v)<=1+d2(G), then G is traceable.
+
+THEOREM 9. The conjecture holds for graphs of diameter at most two.
+PROOF. When D<=2, the vertices at even distance from v are v and all its nonneighbors; therefore even(v)=n-deg(v). The hypothesis gives n-delta<=1+d2, equivalently delta+d2>=n-1. Any two distinct vertices, and thus any nonadjacent pair, have degree sum at least delta+d2. Add a new universal vertex to form H on n+1 vertices. Every nonadjacent pair of H is an old pair and has degree sum in H at least (n-1)+2=n+1. Ore's classical Hamiltonian-cycle theorem supplies a Hamiltonian cycle in H. Removing the new vertex yields a Hamiltonian path in G. QED.
+
+EXTERNAL CONTEXT. The September 2026 preprint 'Conditions for traceability under a bound on the size of even-distance sets' (arXiv:2609.11719) establishes four sufficient conditions involving connectivity, order and diameter. The diameter-two argument above is an elementary derivation, not a claim of novelty over that paper.
+
+REMAINING OBLIGATION. Graphs with diameter >=3 outside the known sufficient conditions. At larger diameter, the even-distance count no longer equals n-deg(v); importing the diameter-two argument unchanged would be invalid.
+
+LATEST EXTENSIONS (CYCLE 031)
+189 — BIPARTITE CLASS CLOSED BY EXISTING PUBLISHED THEOREM
+For connected bipartite G with parts A,B, the vertices at even distance from v are exactly its part. Therefore the hypothesis is max(|A|,|B|)<=d2+1, which implies n<=2d2+2. Easwar and Johari, arXiv:2609.11719, Theorem 4.2 (and the non-2-connected case of their Theorem B), cover this order range. Consequently every connected bipartite graph satisfying the hypothesis is traceable. This is a corollary of existing published work, not an original advancement. The paper also already explicitly proves the diameter-two case (Theorem 2.3); earlier dossier's proof reproduces this. Remaining: nonbipartite graphs outside the published sufficient conditions; consult full Theorem B before selecting new search families.
+Source: https://arxiv.org/abs/2609.11719
+
+7. COMPUTATIONAL VERIFICATION AND PROVENANCE
+============================================================
+PRECEDING CYCLE 029 (recovered reports, not rerun in full):
+- 995 connected unlabelled graph-atlas graphs of orders 2..7 passed the exact #137 inequality; 304 equality cases.
+- A further 324 connected graphs of orders 12..14 gave 289 both-connected cases with explicit P4 witnesses and 35 disconnected complements. These are sufficient certificates for #137, not exact evaluations of both invariants in every case.
+- The same 324 graphs yielded 1296 evaluations of #40, #133, #189 and #199, with no counterexample. Graph6 strings are unique but not certified pairwise nonisomorphic. Not an exhaustive search at these orders.
+- 18 stratified samples yielded 72 separate implementation agreements. 98 separator cuts were checked on one qualifying graph.
+- All 8 distributed SHA-256 manifest entries of Cycle 029 were freshly checked and matched in this session. This establishes file integrity relative to the manifest, not mathematical originality or historical timestamp certification.
+
+FRESH CYCLE 030 (executed in this session, NetworkX 3.6.1):
+- 995 nontrivial connected graph-atlas graphs inspected.
+- 295 satisfied t<=k+2.
+- On these 295: 5,186 separating vertex sets checked against Theorem 2; 3,177 small separator sets against Corollary 2.1; 687 clique separator sets against Theorem 3. Zero mismatches.
+- 89 qualifying connected cographs checked for traceability (all passed).
+- 220 qualifying diameter-at-most-two graphs checked for #189 traceability (all passed).
+- 37 complete multipartite graphs independently checked against the exact f,b,p formulas and #40 (all passed).
+- 24 trees, 5 cycles, and 905 graphs containing a four-cycle checked against the corresponding #133 claims (all passed). These categories overlap.
+- These counts concern finite cases and may overlap across claims. They must not be summed as independent trials or interpreted as a universal probability of correctness.
+
+METHOD. Induced trees, paths, forests, independent sets and bipartite subgraphs were checked by exhaustive vertex-subset enumeration. Path-cover numbers were obtained using a permutation-based subset dynamic program: arrange the vertices in a sequence; start with one path and add a new path each time consecutive vertices are nonadjacent. The minimum over all sequences is exactly the path-cover number, since any path partition can be concatenated and any sequence can be cut into valid paths. NetworkX supplies connectivity, shortest paths, and subgraph predicates. The code and raw count JSON are included below. No externally controlled evaluator has replicated the work.
+
+=== ACTUAL VERIFICATION RESULTS ===
+{
+  "counts": {
+    "atlas": 995,
+    "fresh_bipartite": 35,
+    "fresh_girth5": 30,
+    "named": 3,
+    "137": 1063,
+    "40": 1063,
+    "133_real": 1063,
+    "133_floor": 1063,
+    "189_hyp": 337,
+    "199_hyp": 302,
+    "40_new_gate": 916,
+    "199_girth5_hyp": 3,
+    "199_trianglefree_k2_hyp": 7,
+    "189_bipartite_hyp": 31,
+    "133_new_gate": 7,
+    "133_degree_bound": 66,
+    "path_cover_bound": 1063
+  },
+  "violations": [],
+  "networkx": "3.6.1",
+  "seed": 31003
+}
+
+8. REFERENCES AND SUBMISSION STATUS
+============================================================
+Sources consulted or retained from the preceding research, accessed 2026-12-03:
+1. Ermelinda DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc, University of Houston-Downtown:
+   https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/
+   November 6 snapshot (137, printed page 79): https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=79
+2. Classical cograph characterization reference:
+   https://onlinelibrary.wiley.com/doi/full/10.5402/2011/108509
+3. Current secondary registry for #40, #133, #189 and #199:
+   https://lefttosolve.com/programs/Written%20on%20the%20Wall%20II
+4. Formal Conjectures, #133 floored-average formulation:
+   https://firsching.ch/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture133/
+5. Conjecture 199 status and prior connectivity-one result:
+   https://mathworld.wolfram.com/HamiltonianPath.html
+6. Prior #189 partial results:
+   https://arxiv.org/abs/2609.11719
+7. Prior #40 preprint:
+   https://github.com/cozuya/wowii-conjecture-40
+8. Chvatal-Erdos traceability theorem, cited in 'Degree sums and proper connection number of graphs':
+   https://www.sciencedirect.com/science/article/abs/pii/S0166218X22002773
+9. Ore, O. (1960), Note on Hamilton circuits, American Mathematical Monthly 67, 55. Classical theorem.
+
+No new execution was performed for this extraction. Independent review and novelty remain outstanding.
