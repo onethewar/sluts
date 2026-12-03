@@ -1,0 +1,58 @@
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Restricted theorem: natural density zero of never-hit starting integers; universal termination not established.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+2. EXACT AVOIDANCE DENSITY (A365367 / A365368)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:26+00:00 (UTC)
+                         2026-12-01T14:11:26-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 02_A365367_A365368.txt
+ORIGINAL SOURCE SHA-256: 35a54fcaf45615a608a5d53aac2f30ddad2c59f1c82a3bf76fe4aae19073c09a
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: These OEIS entries, from 2023, study whether repeated rounded
+multiplication by 5/3 eventually reaches a larger integer.
+
+Theorem. Let a>b>=3 be coprime positive integers, with b odd. Set x_0=n
+for a positive integer n and x_(i+1)=(a/b)*round(x_i), rounding to the
+nearest integer. Exactly (b-1)^t classes modulo b^t avoid integer hits
+at steps 1 through t. The set of starting integers that never hit an
+integer has natural density zero. Every positive-step integer hit is >n.
+
+Proof. Write j_i=round(x_i), c=(b-1)/2, and
+ T(j)=floor((aj+c)/b). No rounding ties occur. Then j_(i+1)=T(j_i),
+and step i+1 hits an integer precisely when b divides j_i.
+The identity T(j+bh)=T(j)+ah implies that starting values differing
+by h*b^t have rounded states at step i differing by h*a^i*b^(t-i),
+for 0<=i<=t. Thus the first t hit decisions depend only on n mod b^t.
+Each surviving class r mod b^t has b lifts r+h*b^t, 0<=h<b.
+At step t their states are T^t(r)+h*a^t, covering all residues mod b
+because gcd(a,b)=1. Exactly one lift hits an integer at the next step.
+Starting with one class at t=0, induction gives (b-1)^t survivors.
+The surviving density is ((b-1)/b)^t, tending to zero. The never-hit
+set is contained in every such set, so its upper natural density is at
+most ((b-1)/b)^t for every t. Thus its upper and lower natural densities
+are both zero.
+Finally T(j)>=j for positive integer j, so j_i>=n and x_(i+1)>n. QED.
+
+Significance: For a=5, b=3, the exact avoidance density after t steps is
+(2/3)^t. Almost every positive starting integer reaches a larger integer,
+and the result generalizes to other odd denominators.
+Limit: A density-zero exceptional set can be nonempty. Universal
+termination is not proved.
+Sources: https://oeis.org/A365367 ; https://oeis.org/A365368
+
+
