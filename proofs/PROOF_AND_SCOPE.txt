@@ -1,0 +1,74 @@
+BUGZ — ERDOS 1052 / PARSE NONLINEAR INSTRUMENT IRREDUCIBILITY
+Research direction: BUGZ (pseudonym). Derivation and implementation: ChatGPT.
+Date: 2026-12-03. Research artifact, not a notarized or registered proof.
+
+PART A — ERDOS 1052: STRENGTHENED EXACT SEARCH
+Original problem: https://www.erdosproblems.com/1052
+Are there only finitely many unitary perfect numbers? This remains unresolved.
+Restricted candidate: no unitary perfect number has exactly ten distinct
+prime factors. This is equivalent, via unique prime factorization and the
+unitary divisor-sum product formula, to nonexistence of ten pairwise coprime
+prime powers q_i>1 satisfying product(q_i+1)=2 product(q_i).
+The equivalence and the search completeness still need machine formalization.
+
+Elementary parity improvement. No solution with k>=2 is all odd: its left
+side would be divisible by 4, its right side only by 2. Exactly one component
+is even because of pairwise coprimality. Write it as 2^a. Taking 2-adic
+valuations in the balance identity gives exactly
+  a+1 = sum_{q odd} v_2(q+1).
+In particular a>=k-2. If a sorted search prefix contains only odd components
+and t components remain, precisely t-1 of the remaining components are odd.
+Each contributes at least one to the valuation, so
+  a >= sum_{q in prefix} v_2(q+1) + t - 2.
+Consequently the dynamic mandatory-base exponent pruning in dynamic_search.py
+cannot remove a valid solution. The root and every recursive branch maintain
+this condition; at terminal nodes the existing conservative test is retained.
+All other pruning and terminal conditions are unchanged from the source dossier.
+The two modified scripts were actually executed with assertions enabled, as was
+the original. All returned no solutions for k=9 and k=10 and no guard failures.
+These are local computational checks, not Lean certification or external review.
+The scripts still rely on the original prime-power catalog and SymPy factorization
+and primality tests. Do not submit their outputs as a verified Lean theorem.
+
+Proof obligations for a formal certificate:
+1. Link the public unitary divisor definition to the product formula.
+2. Prove the even-component and exact valuation constraints.
+3. Prove the residual product bound and denominator/base obligations.
+4. Prove the candidate enumeration is complete (or replace it with a sound
+   certificate checker; each rejected branch must have a kernel-checked reason).
+5. Prove all leaves impossible, with certified primality and exact arithmetic;
+   do not use native_decide or custom axioms in the Palomar Solution.
+6. Link the verified balance exclusion back to the exact number-theoretic claim.
+7. Review prior art and submit only the proved scope.
+The 9-component case is a consistency control, not a novelty claim.
+
+PART B — NONLINEAR UNIVERSAL DOMINANCE (FIXED OBSERVATIONS)
+Let X be a finite set, D a finite dictionary of deterministic functions on X
+with nonnegative additive costs, and E a subdictionary with unchanged costs.
+A subset S determines f if equality of all its outputs implies equality of f.
+Define C_D(f) as the minimum cost of such S, or infinity if impossible.
+The target family includes all dictionary functions and arbitrary finite tuples
+of functions. Then C_E(T)=C_D(T) for every target T iff for each d in D,
+there exists S_d contained in E determining d at cost <= cost(d).
+Proof: necessity follows by testing the target d itself, because the singleton
+{d} costs cost(d). Sufficiency: replace each member d of an optimal D-subset
+by S_d. Their union determines the original subset and thus T. Nonnegative
+additive costs imply the union costs at most the sum of replacement costs,
+which is no greater than the original cost. Since E is a subdictionary the
+opposite inequality is automatic. Infeasible targets remain infeasible.
+The proof applies even when the instruments are nonlinear or have differing
+finite output alphabets. It assumes exact noiseless fixed observations and
+additive nonnegative costs, not arbitrary hardware/lifecycle costs.
+
+Nonuniqueness counterexample: on X={0,1}, take d(x)=x, e(x)=1-x, each cost 1.
+Either singleton preserves every achievable target cost. They are distinct
+functions and equally cheap, so a unique minimum dictionary cannot be inferred
+in the nonlinear generalization. No priority claim: this is an elementary
+functional-dependency argument. Exhaustive three-world verification is supplied
+in nonlinear_dominance.py, including all five target partitions. It tests the
+criterion, not all conceivable nonlinear architectures.
+
+REVIEW REQUEST: check every quantifier, proof and computational completeness;
+assess significance and novelty separately, and distinguish the founding research
+direction from AI-assisted derivations and independent verification. No full
+Erdos 1052 solution, registry entry, acceptance, prize or publication is claimed.
