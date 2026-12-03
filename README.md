@@ -1,5 +1,18 @@
 # Mathematical proof archive
 
+```text
++-------------------------------------------------+
+|                 | BUGZ  /  PROOF ARCHIVE        |
+|      .----.     | ----------------------        |
+|     / .--. \    | READ     Theorem + argument   |
+|    | | () | |   | INDEX    Titles by subject    |
+|    |  '--'  |   | REPLAY   Certificates         |
+|     \__==__/    | ----------------------        |
+|     /|_||_|\    | SCOPE    Check each result    |
+|    /_|_||_|_\   | STATUS   See source record    |
++-------------------------------------------------+
+```
+
 Research direction: BUGZ (pseudonym). AI-assisted derivation and implementation: ChatGPT.
 
 This repository preserves mathematical arguments, restricted theorems, partial results, computational certificates, and formalization drafts. Inclusion is not a claim of independent acceptance, novelty, prize eligibility, or resolution of an unrestricted conjecture. Dates in the source records are historical provenance, not notarized timestamps.
