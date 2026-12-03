@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-12-03T17:53:26.066966+00:00",
+  "finished_utc": "2026-12-03T17:53:30.088518+00:00",
+  "elapsed_seconds": 4.0215637960000095,
+  "models": [
+    {
+      "single_cost": 1,
+      "pair_cost": 1,
+      "cases": 3289,
+      "strict": 3163,
+      "equal": 126,
+      "raw_total": 16485,
+      "generated_total": 11838,
+      "synthesized_selected": 3262,
+      "max_saved": 3,
+      "world_target_checks": 193992
+    },
+    {
+      "single_cost": 2,
+      "pair_cost": 1,
+      "cases": 3289,
+      "strict": 3262,
+      "equal": 27,
+      "raw_total": 32970,
+      "generated_total": 14662,
+      "synthesized_selected": 3262,
+      "max_saved": 9,
+      "world_target_checks": 193992
+    },
+    {
+      "single_cost": 1,
+      "pair_cost": 3,
+      "cases": 3289,
+      "strict": 0,
+      "equal": 3289,
+      "raw_total": 16485,
+      "generated_total": 16485,
+      "synthesized_selected": 0,
+      "max_saved": 0,
+      "world_target_checks": 193992
+    }
+  ],
+  "example": {
+    "n": 6,
+    "target_space": [
+      0,
+      9,
+      20,
+      29,
+      34,
+      43,
+      54,
+      63
+    ],
+    "sensor_masks": [
+      9,
+      34,
+      20
+    ],
+    "raw_cost": 6,
+    "new_cost": 3
+  }
+}
