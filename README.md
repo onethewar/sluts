@@ -1,16 +1,23 @@
 # Mathematical proof archive
 
 ```text
-+-------------------------------------------------+
-|                 | BUGZ  /  PROOF ARCHIVE        |
-|      .----.     | ----------------------        |
-|     / .--. \    | READ     Theorem + argument   |
-|    | | () | |   | INDEX    Titles by subject    |
-|    |  '--'  |   | REPLAY   Certificates         |
-|     \__==__/    | ----------------------        |
-|     /|_||_|\    | SCOPE    Check each result    |
-|    /_|_||_|_\   | STATUS   See source record    |
-+-------------------------------------------------+
++----------------------------------------+
+|            MATHEMATICAL ARCHIVE        |
+|                                        |
+|      *-----------*                     |
+|       \         / \                    |
+|        \       /   *-------*           |
+|         \     /   / \     /            |
+|          \   /   /   \   /             |
+|           \ /   /     \ /              |
+|            *---*-------*               |
+|                 \     /                |
+|                  \   /                 |
+|                   \ /                  |
+|                    *                   |
+|                                        |
+|        CLAIM / ARGUMENT / SCOPE        |
++----------------------------------------+
 ```
 
 Research direction: BUGZ (pseudonym). AI-assisted derivation and implementation: ChatGPT.
