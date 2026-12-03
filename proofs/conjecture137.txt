@@ -1,0 +1,275 @@
+WRITTEN ON THE WALL II — CONJECTURE 137
+Complete mathematical proof, exact scope, sharpness and verification dossier
+Founding research direction: BUGZ
+Proof derivation, verification software and report: ChatGPT (AI-assisted research)
+Research date: 2026-12-03. Original session: Cycle 029, December 3, 2026.
+Dossier generated: 2026-12-03T15:54:01Z (system UTC clock; not notarized).
+
+ABSTRACT
+For a finite simple connected graph G of order at least two, we prove
+path(G) p(complement(G)) >= 4, where path(G) is the maximum order of an
+induced path and p(H) is the minimum number of vertex-disjoint ordinary
+paths covering V(H). This resolves the nontrivial domain of Conjecture 137
+in Ermelinda DeLaVina's Written on the Wall II catalogue of Graffiti.pc
+conjectures. The literal singleton-inclusive statement is false at K1,
+and K1 is its only connected counterexample. The constant 4 is sharp,
+including separately at every order n >= 4. We give a self-contained
+proof of the classical structural lemma, classify equality, and supply
+exact finite verification. The mathematical ingredients are classical;
+no first-publication claim or independent acceptance is asserted.
+
+1. SOURCE AND DEFINITIONS
+The catalogue dates conjecture 137 to July 12, 2005, labels it open,
+and specifies the inequality path(G) >= 4/p(complement(G)) for simple
+connected G. The November 6, 2026 snapshot has this entry at printed
+page 79 of 316. The indexed live catalogue also reports open status on
+the consultation date. Catalogue status is not proof of novelty.
+Let G=(V,E) be finite, undirected, simple (no loops or parallel edges),
+and connected, with n=|V|>=1. The complement H has vertex set V and
+an edge uv precisely when u and v are distinct and uv is not an edge
+of G. An ordinary path has distinct vertices, with edges between
+consecutive vertices; additional edges are permitted. An induced path
+has exactly its consecutive edges in the induced subgraph. A singleton
+is a path. Let L(G)=path(G) be the largest number of vertices in an
+induced path. Let p(H) be the minimum number of disjoint ordinary paths
+whose vertex sets partition V(H). In particular p(H)>=1 for n>=1;
+p(H)=1 means H has a Hamiltonian path, so H is connected. A disconnected
+nonempty H has p(H)>=2. The proof also works if the cover is required to
+use induced paths, but that is not necessary for the published definition.
+
+2. SELF-CONTAINED STRUCTURAL LEMMA (CLASSICAL COGRAPH CHARACTERIZATION)
+Lemma. If G is a finite connected graph of order at least two with no
+induced path on four vertices, then its complement is disconnected.
+Equivalently, if G and its complement are connected and n>=2, G
+contains an induced P4.
+Proof by induction on n. At n=2, a connected simple graph is K2,
+whose complement has two isolated vertices. Assume n>=3 and that the
+claim holds at every smaller order at least two. Choose a spanning
+tree T of G and a leaf v of T. Removing v from T leaves a spanning
+tree of G-v, so G-v is connected. It remains P4-free, because an
+induced subgraph of a P4-free graph is P4-free. By induction its
+complement has m>=2 components with vertex sets A1,...,Am.
+Suppose for contradiction that the complement of G is connected.
+For each Ai, at least one vertex of Ai must be adjacent to v in the
+complement, since there are no complement edges to another Aj.
+Equivalently, v has a nonneighbor in G in every Ai. Since G is connected,
+v has a neighbor in G, say in Ai. Inside the connected complement
+component on Ai, choose a path from such a neighbor to a nonneighbor.
+At the first transition from neighbor to nonneighbor along that path
+there are consecutive vertices x,y with vx an edge of G, vy a nonedge
+of G, and xy a nonedge of G. Choose j!=i and choose z in Aj with vz
+not an edge of G. As Ai and Aj are different complement components,
+xz and yz are edges of G. The four distinct vertices v,x,z,y thus
+have precisely the three edges vx,xz,zy and the three nonedges vz,vy,xy.
+They induce the path v-x-z-y, contradicting the P4-free hypothesis.
+Hence the complement of G is disconnected. This completes induction. QED.
+
+3. MAIN THEOREM AND PROOF
+Theorem. For every finite simple connected graph G of order n>=2,
+L(G) p(complement(G)) >= 4.
+Proof. Set q=p(complement(G)). Because n>=2 and G is connected, it has
+an edge, hence L(G)>=2. Since q is a positive integer there are two
+exhaustive cases.
+Case I: q>=2. Then L(G)q>=2q>=4.
+Case II: q=1. The complement has a spanning ordinary path, so it is
+connected. G and its complement are connected and n>=2. The lemma gives
+an induced P4 in G. Thus L(G)>=4 and L(G)q=L(G)>=4.
+Both cases establish the claimed product inequality. Since q>0,
+dividing by q proves L(G)>=4/q. QED.
+The proof uses only the consequence of the classical cograph theorem
+proved above; no experimental assumptions, probabilistic arguments,
+or unverified computational lemmas are needed.
+
+4. EXACT EXCEPTION TO THE ORIGINAL WORDING
+If the published domain includes K1, then L(K1)=1 and p(complement(K1))=1,
+so the conjecture requires 1>=4, which is false. This is a counterexample
+on one vertex with no edges. The main theorem proves that there is no
+other finite simple connected counterexample. Thus the appropriate
+status is proved on the nontrivial domain; false in the literal domain
+if K1 is admitted. It is not known here whether the original program's
+graph convention implicitly excludes K1. The exact all-order variant is
+L(G)p(complement(G))>=4 for n>=2, and equals 1 for n=1.
+
+5. SHARPNESS AND EQUALITY CLASSIFICATION
+K2 has L=2 and its complement consists of two isolated vertices, so q=2
+and Lq=4. The graph P4 has L=4 and its complement is again a P4 (e.g.
+for path edges 12,23,34 the complement path order is 3,1,4,2), so q=1
+and Lq=4. Thus the best universal constant for n>=2 is exactly 4.
+Equality requires q=1,2 or 4 as Lq=4 with positive integer factors.
+As L>=2, q=4 would require L=1 and is impossible. If q=2 then L=2.
+A connected graph with no induced P3 is complete: otherwise choose
+nonadjacent vertices and a shortest path between them, whose first
+three vertices induce P3. Thus G is complete, so q=n, which forces n=2.
+If q=1, equality is exactly L=4. Conversely, K2 and all graphs having
+L=4 and a traceable complement satisfy equality. This characterizes all
+equality cases; P4 is not the only equality graph of the latter type.
+
+6. SHARPNESS FOR EACH ORDER; STRENGTHENED CONSEQUENCE
+For every n>=4 take G=complement(P_n). It is connected: in the natural
+ordering 1,...,n of P_n, vertex 1 of G is adjacent to every vertex from
+3 through n, and vertex 2 is adjacent to vertex 4. Its complement has
+a spanning path, so q=1. The lemma gives L>=4. If G contained an induced
+P5, P_n would contain an induced complement(P5), which has a vertex of
+degree 3. This is impossible because P_n has maximum degree 2. Every
+induced path of order >=5 contains an induced P5. Hence L=4 and Lq=4.
+This supplies equality at every order n>=4.
+For n>=3 and q>=2 one has Lq>=6: if G is complete then L=2 and q=n>=3;
+otherwise the preceding shortest-path argument gives L>=3. At n=3 the
+only connected graphs up to isomorphism are K3 and P3; both have Lq=6.
+The minimum of the product over connected graphs of each fixed order is
+therefore exactly: 1 at n=1, 4 at n=2, 6 at n=3, and 4 at every n>=4.
+These are direct consequences of the proof, not claims of novel research
+priority.
+
+7. COMPUTATIONAL CORROBORATION (NOT THE UNIVERSAL PROOF)
+Fresh execution used Python and NetworkX 3.6.1. An induced-path extension
+search enumerates all induced paths. An ordinary Hamilton-path subset
+DP records possible endpoints for each subset of the complement. A
+second subset DP partitions the vertex set into subsets admitting
+ordinary Hamilton paths. This computes the exact minimum path cover.
+An independent algorithmic check on all labeled connected graphs of
+order <=5 uses permutations to minimize missing consecutive edges plus
+one; it evaluates induced paths via connected subsets of maximum degree
+<=2 with |S|-1 edges. A cover can be concatenated into a permutation,
+and splitting any permutation at missing edges gives a cover, proving
+that the second cover method is exact.
+Results (orders 1,2,3,4,5,6,7):
+  Connected atlas graphs: 1,1,2,6,21,112,853 (996 total; 995 nontrivial).
+  Equality cases Lq=4:     0,1,0,1,6,37,259 (304 total).
+  Minimum products:       1,4,6,4,4,4,4.
+  All 995 nontrivial graphs satisfy the theorem; singleton fails as predicted.
+  All 772 labeled connected graphs through order 5 agree between the two
+  computational methods (771 nontrivial; 1 singleton). This overlaps
+  with the atlas up to isomorphism; do not add as unique graphs.
+  324 recovered prior sampled graphs of orders 12..14 also passed
+  structural verification: 289 both-connected examples with an explicit
+  induced P4 and 35 disconnected complements. This is a sample, not
+  exhaustive enumeration and not a computation of the exact cover for
+  every large graph. Earlier cycle 029 produced the same 304 equality
+  cases using a different implementation. No outside researcher has
+  independently replicated the result in the accessible evidence.
+
+8. PROVENANCE, REVIEW STATUS AND LIMITATIONS
+Original conjecture: Graffiti.pc / Ermelinda DeLaVina, announced 2005-07-12.
+Classical lemma: established cograph theory, e.g. Seinsche (1974),
+Corneil, Lerchs and Stewart Burlingham (1981). The proof above is
+self-contained and does not assert discovery of that classical lemma.
+BUGZ: founding research direction and selection of the open-problem
+harvesting program. ChatGPT: proof derivation, exposition and code.
+Session date: 2026-12-03. No claim of first proof, novelty, peer-reviewed
+publication, Lean certification, independent acceptance or prize money.
+The external literature search did not establish priority; prior
+unindexed or unpublished proofs may exist. PDF text and indexed web
+entry agreed on the formula; the PDF screenshot request failed. The
+researcher/assistant selected verification ranges and algorithms.
+The proof is complete for the explicitly stated mathematical domain.
+The proper next step is curator review, including clarification of the
+singleton convention. No external submission has been made.
+
+9. REFERENCES (consulted 2026-12-03)
+[1] E. DeLaVina, Written on the Wall II — Conjectures of Graffiti.pc,
+    Conjecture 137. University of Houston-Downtown.
+    https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+    November 6, 2026 snapshot, printed p.79:
+    https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=79
+[2] D. Seinsche, On a property of the class of n-colorable graphs,
+    Journal of Combinatorial Theory, Series B 16 (1974), 191–193.
+    https://www.sciencedirect.com/science/article/pii/009589567490063X
+[3] D. G. Corneil, H. Lerchs, L. Stewart Burlingham, Complement reducible
+    graphs, Discrete Applied Mathematics 3(3) (1981), 163–174.
+    https://doi.org/10.1016/0166-218X(81)90013-5
+[4] Information System on Graph Classes and their Inclusions, Cographs.
+    https://www.graphclasses.org/classes/gc_151.html
+[5] NetworkX graph atlas documentation and installed library:
+    https://networkx.org/documentation/stable/reference/generated/networkx.generators.atlas.graph_atlas_g.html
+
+10. REPRODUCTION
+In the accompanying ZIP, run `python verify137.py` after installing
+NetworkX (tested with 3.6.1). sample_graphs.json contains the 324 prior
+sample graph6 strings. verification.json contains all exact atlas
+results. SHA256SUMS verifies archived contents, not scientific novelty
+or timestamp authenticity. For standalone use, copy the Python appendix
+into verify137.py. Without the sample file, the exhaustive atlas and
+labeled cross-checks still execute. The appendix is supplementary; the
+mathematical proof stands independently of software.
+
+APPENDIX — COMPLETE VERIFICATION SOURCE
+"""Exact finite verification; requires Python 3 and NetworkX. No network access."""
+import itertools as it, collections, json, pathlib, zipfile, sys
+import networkx as nx
+D=pathlib.Path(__file__).resolve().parent
+
+def exact(g):
+    # Relabel for bitmask operations. A path is ordinary unless stated induced.
+    g=nx.convert_node_labels_to_integers(g); n=len(g); full=(1<<n)-1
+    adj=[sum(1<<v for v in g[u]) for u in range(n)]
+    comp=[full ^ (1<<u) ^ adj[u] for u in range(n)]
+    # Enumerate all induced paths by extending an endpoint. No chord allowed.
+    L=1
+    def extend(last,mask):
+        nonlocal L
+        L=max(L,mask.bit_count())
+        for v in range(n):
+            if not(mask>>v&1) and (adj[v]&mask)==(1<<last):
+                extend(v,mask|(1<<v))
+    for v in range(n): extend(v,1<<v)
+    # ends[S] = possible final vertices of ordinary Hamilton paths on S in complement.
+    ends=[0]*(1<<n)
+    for s in range(1,full+1):
+        if s.bit_count()==1: ends[s]=s; continue
+        for v in range(n):
+            if s>>v&1 and ends[s^(1<<v)]&comp[v]: ends[s]|=1<<v
+    # Partition into subsets each admitting an ordinary spanning path.
+    cover=[0]+[n]*(full)
+    for s in range(1,full+1):
+        if ends[s]: cover[s]=1; continue
+        anchor=s&-s; t=s
+        while t:
+            if t&anchor and ends[t]: cover[s]=min(cover[s],1+cover[s^t])
+            t=(t-1)&s
+    return L,cover[full]
+
+def check(g):
+    L,p=exact(g); n=len(g)
+    assert (L*p>=4)==(n>=2)
+    assert (L*p==4)==(n==2 or (L==4 and p==1))
+    if n>=3 and p>=2: assert L*p>=6
+    return L,p
+
+def main():
+    rows=[]; groups=collections.defaultdict(lambda:dict(graphs=0,equalities=0,pcover_one=0,min_product=999))
+    for g in nx.graph_atlas_g():
+        if not len(g) or not nx.is_connected(g): continue
+        L,p=check(g); n=len(g)
+        row=dict(graph6=nx.to_graph6_bytes(g,header=False).decode().strip(),n=n,path=L,cover=p,product=L*p)
+        rows.append(row); q=groups[n]; q['graphs']+=1; q['equalities']+=L*p==4; q['pcover_one']+=p==1; q['min_product']=min(q['min_product'],L*p)
+    # Independent brute force via permutations on all labelled graphs through order 5.
+    # For a vertex order, every missing consecutive edge forces a path break;
+    # every path cover can be concatenated into such an order. Thus min breaks+1 is exact.
+    labeled=collections.Counter()
+    for n in range(1,6):
+        pairs=list(it.combinations(range(n),2)); perms=list(it.permutations(range(n)))
+        for mask in range(1<<len(pairs)):
+            g=nx.Graph(); g.add_nodes_from(range(n)); g.add_edges_from(e for j,e in enumerate(pairs) if mask>>j&1)
+            if not nx.is_connected(g):continue
+            L,p=check(g); h=nx.complement(g)
+            p2=min(1+sum(not h.has_edge(a,b) for a,b in zip(order,order[1:])) for order in perms)
+            L2=max(len(vs) for k in range(1,n+1) for vs in it.combinations(range(n),k) if nx.is_connected(g.subgraph(vs)) and g.subgraph(vs).number_of_edges()==k-1 and max(dict(g.subgraph(vs).degree()).values())<=2)
+            assert (L,p)==(L2,p2); labeled[n]+=1
+    # Recover prior archive's larger examples, if supplied. Directly find an induced P4
+    # or a disconnected complement; either provides a certificate of the inequality.
+    sample=dict(total=0,both_connected_p4=0,disconnected_complement=0)
+    if len(sys.argv)>1 or (D/'sample_graphs.json').exists():
+        if len(sys.argv)>1:
+            with zipfile.ZipFile(sys.argv[1]) as z: old=json.loads(z.read('results.json'))['rows']
+        else: old=json.loads((D/'sample_graphs.json').read_text())
+        for row in old:
+            g=nx.from_graph6_bytes(row['graph6'].encode()); assert len(g)>=2 and nx.is_connected(g)
+            sample['total']+=1
+            if not nx.is_connected(nx.complement(g)): sample['disconnected_complement']+=1;continue
+            assert any(sorted(dict(g.subgraph(vs).degree()).values())==[1,1,2,2] and nx.is_connected(g.subgraph(vs)) for vs in it.combinations(g,4))
+            sample['both_connected_p4']+=1
+    result=dict(networkx=nx.__version__,atlas_by_order=dict(groups),atlas_nontrivial=sum(r['n']>=2 for r in rows),atlas_equalities=sum(r['product']==4 for r in rows),labeled_crosscheck=dict(labeled),labeled_total=sum(labeled.values()),sample=sample,atlas_rows=rows)
+    (D/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k!='atlas_rows'},indent=2))
+if __name__=='__main__': main()

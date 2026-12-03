@@ -1,0 +1,934 @@
+BUGZ MASTER MATHEMATICAL RESEARCH RECORD — VERSION 3
+Research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+December 1, 2026 | Individual proof-head timestamps, historical provenance, and timestamped verification
+
+Each proof begins with its own dated provenance and verification header.
+READ FIRST: Historical timestamps identify archived records, not exact discovery
+instants. Fresh execution times in Appendix E are runtime-clock observations,
+not independently signed time attestations. The seven notes do not establish
+resolution of seven unrestricted open problems. Appendix B remains a
+computer-assisted result under the stated trust assumptions.
+
+SELECTED RESULTS IN COMPUTATIONAL NUMBER THEORY,
+BOOLEAN RECONSTRUCTION AND ALGEBRAIC SEARCH OPTIMIZATION
+
+Research direction: BUGZ (pseudonym)
+AI-assisted mathematical derivation and implementation: ChatGPT
+December 1, 2026 | Consolidated proof and verification edition
+
+Seven separate notes in one file. Each gives the historical context, exact
+result, proof, significance and limits. The two computer-assisted proofs
+include their reproducible Python certificates in the appendix.
+
+Status: Prepared for independent mathematical review. Five analytic notes
+and two computer-assisted classifications (one also contains an analytic
+bound). The statements proved are restricted theorems or implications,
+not full resolutions of the associated open conjectures. Computational
+certificates were rerun on December 1, 2026, with matching counts and
+no guard failures. The supplied mathematical review accepted Notes 1-6
+with qualifications and requested corrections to Note 7. No peer review,
+Lean certification, prize entitlement or priority
+of discovery has been established. Human review is required before submission.
+
+CONTENTS
+1. Greedy prime-power GCD sequence (A256224)
+2. Rounded rational iteration (A365367 / A365368)
+3. Mersenne and Fermat divisibility (A366029)
+4. Unitary perfect numbers: fixed prime support (Erdos 1052)
+5. Optimal Boolean value reconstruction (PARSE)
+6. Minimal linear compression of quadratic maps (BEANSTALK)
+7. Unitary perfect numbers: ten prime factors (Erdos 1052)
+Appendix: exact computational certificates
+
+
+========================================================================
+
+1. GREEDY PRIME-POWER GCD SEQUENCE (A256224)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:24+00:00 (UTC)
+                         2026-12-01T14:11:24-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 01_A256224.txt
+ORIGINAL SOURCE SHA-256: d66a91489c2b22c115c606c723460e37db3b16d763b192cd505e627e1ea688f2
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+EARLIER PARTIAL PROOF: 2026-12-01T19:03:32.769973+00:00 (UTC)
+                       2026-12-01T14:03:32.769973-05:00 (EST)
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: A 2015-era OEIS conjecture, related to the Yellowstone permutation,
+asks whether this greedy sequence contains every positive integer.
+
+Theorem. Start a(1)=1, a(2)=2, a(3)=3. For n>=4 choose the least unused
+positive integer a(n) with gcd(a(n-2),a(n)) a prime power >1 and
+ gcd(a(n-1),a(n))=1. The sequence exists, is injective, and contains every
+positive integer with at most two distinct prime factors.
+
+Proof.
+(a) At every step take a prime p dividing a(n-2) and a fresh prime q
+not dividing any earlier term. Then pq is unused and admissible, since
+adjacent terms are coprime. This proves existence and injectivity.
+Consequently, eventually all terms exceed any fixed bound.
+(b) If only finitely many primes P divided the terms, choose a prime q
+outside P. At every step the candidate pq would bound a(n) by q*max(P),
+contradicting injectivity. Thus infinitely many distinct primes occur.
+(c) Suppose a prime p divides only finitely many terms. Choose i>=1 so
+p^i divides no term, and N such that no term at index >=N is divisible
+by p. Choose a prime q>p^i that occurs but does not divide any term
+through N+1; this is possible by (b). Its first occurrence has index
+n>N+1, so n-2>=N. At its first occurrence write
+ a(n)=t*q^j, with q not dividing t. Neither p nor q divides the two
+preceding terms. Replacing q^j by p^i preserves both GCDs, gives an
+unused smaller candidate, and contradicts greediness. Hence every prime
+divides infinitely many terms.
+(d) If p^k is missing, choose a sufficiently late term a(n) divisible
+by p so that a(n+2)>p^k. Then p^k is admissible at n+2, a contradiction.
+Thus every prime power occurs.
+(e) Suppose m=p^r*q^s is missing, where p,q are distinct and r,s>=1.
+Choose N such that all terms at indices >=N exceed m. By (d), choose
+a(n) at index n>=N that is a power of p. Whenever exactly one of p,q
+divides a(j) for j>=N, at least one must divide a(j+1); otherwise m
+would be admissible at j+2. Adjacent coprimality forces a(j+1) to be
+divisible by the other prime only (relative to p,q). The entire tail
+would therefore alternate between these two kinds of multiples. This
+contradicts (d): choose a prime r distinct from p and q. Infinitely
+many distinct powers of r occur, so their occurrence indices are unbounded.
+Hence m occurs. Together with a(1)=1, the theorem follows. QED.
+
+Significance: Establishes coverage of an infinite class, including all
+primes, prime powers and products of powers of two distinct primes.
+Limit: Coverage of integers with three or more distinct primes is open
+in this proof. It does not establish the permutation conjecture.
+Sources: https://oeis.org/A256224
+         Applegate et al., The Yellowstone Permutation (2015),
+         https://arxiv.org/abs/1501.01669
+
+========================================================================
+
+2. EXACT AVOIDANCE DENSITY (A365367 / A365368)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:26+00:00 (UTC)
+                         2026-12-01T14:11:26-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 02_A365367_A365368.txt
+ORIGINAL SOURCE SHA-256: 35a54fcaf45615a608a5d53aac2f30ddad2c59f1c82a3bf76fe4aae19073c09a
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: These OEIS entries, from 2023, study whether repeated rounded
+multiplication by 5/3 eventually reaches a larger integer.
+
+Theorem. Let a>b>=3 be coprime positive integers, with b odd. Set x_0=n
+for a positive integer n and x_(i+1)=(a/b)*round(x_i), rounding to the
+nearest integer. Exactly (b-1)^t classes modulo b^t avoid integer hits
+at steps 1 through t. The set of starting integers that never hit an
+integer has natural density zero. Every positive-step integer hit is >n.
+
+Proof. Write j_i=round(x_i), c=(b-1)/2, and
+ T(j)=floor((aj+c)/b). No rounding ties occur. Then j_(i+1)=T(j_i),
+and step i+1 hits an integer precisely when b divides j_i.
+The identity T(j+bh)=T(j)+ah implies that starting values differing
+by h*b^t have rounded states at step i differing by h*a^i*b^(t-i),
+for 0<=i<=t. Thus the first t hit decisions depend only on n mod b^t.
+Each surviving class r mod b^t has b lifts r+h*b^t, 0<=h<b.
+At step t their states are T^t(r)+h*a^t, covering all residues mod b
+because gcd(a,b)=1. Exactly one lift hits an integer at the next step.
+Starting with one class at t=0, induction gives (b-1)^t survivors.
+The surviving density is ((b-1)/b)^t, tending to zero. The never-hit
+set is contained in every such set, so its upper natural density is at
+most ((b-1)/b)^t for every t. Thus its upper and lower natural densities
+are both zero.
+Finally T(j)>=j for positive integer j, so j_i>=n and x_(i+1)>n. QED.
+
+Significance: For a=5, b=3, the exact avoidance density after t steps is
+(2/3)^t. Almost every positive starting integer reaches a larger integer,
+and the result generalizes to other odd denominators.
+Limit: A density-zero exceptional set can be nonempty. Universal
+termination is not proved.
+Sources: https://oeis.org/A365367 ; https://oeis.org/A365368
+
+========================================================================
+
+3. MERSENNE / FERMAT DIVISIBILITY (A366029)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:28+00:00 (UTC)
+                         2026-12-01T14:11:28-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 03_A366029.txt
+ORIGINAL SOURCE SHA-256: 86236863caf30bcb2d0583dc8d36c12058a8e48e4c14cd903feaa4ad818c1910
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: A 2023 OEIS conjecture links a divisibility test to Mersenne
+primes and Fermat numbers.
+
+Theorem. For integer k>1, if 2^k-1 is prime, or k=2^(2^m)+1 for some
+integer m>=0, then (2^k-1)*k^2 divides (k-1)^(2^k-2)-1.
+
+Proof. Let M=2^k-1 and E=M-1. Since E is even, the binomial theorem gives
+ (k-1)^E = (1-k)^E = 1-kE (mod k^2).
+Thus k^2 divides (k-1)^E-1 exactly when k divides E. In this case
+ gcd(k,M)=1, since M=E+1. The desired divisibility is therefore equivalent
+to k|E and M|((k-1)^E-1).
+If M is prime, k is prime by the factorization of 2^k-1 for composite k.
+Fermat's little theorem gives 2^k=2 (mod k) and, since 0<k-1<M,
+ (k-1)^E=1 (mod M). Both conditions hold.
+If k=2^s+1, s=2^m, then 2^s=-1 (mod k). Since 2s divides 2^s,
+we have 2^(k-1)=1 (mod k), hence k|E. Also 2^k=1 (mod M), so
+ (k-1)^E=2^(sE)=1 (mod M), because k|sE. Both conditions hold. QED.
+
+Significance: Proves the entire sufficient direction, even when the
+Fermat number is composite, and reduces the remaining direction to two
+simpler modular conditions.
+Limit: The converse is not proved.
+Source: https://oeis.org/A366029
+
+========================================================================
+
+4. UNITARY PERFECT NUMBERS: FIXED PRIME SUPPORT (ERDOS 1052)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:30+00:00 (UTC)
+                         2026-12-01T14:11:30-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 04_Erdos1052_fixed_prime_support.txt
+ORIGINAL SOURCE SHA-256: b398feffdce938c09a22b4dc230006ed0fdf99736cb6500650bee9b020c8ced9
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION LOG ARCHIVED: 2026-12-01T19:45:43+00:00 (UTC)
+                           2026-12-01T14:45:43-05:00 (EST)
+FRESH CERTIFICATE RUN START: 2026-12-01T19:51:30.222419+00:00 (UTC)
+                             2026-12-01T14:51:30.222419-05:00 (EST)
+FRESH CERTIFICATE RUN END:   2026-12-01T19:51:44.074906+00:00 (UTC)
+                             2026-12-01T14:51:44.074906-05:00 (EST)
+VERIFICATION: Successful recorded execution, Appendix A and Appendix E;
+              subject to stated computational assumptions, not external review.
+
+History: Subbarao and Warren (1966) found the first four unitary perfect
+numbers. Erdos problem 1052 asks whether only finitely many exist.
+
+Definition. If n=product(p^e_p) over its distinct primes S, its unitary
+divisor sum is sigma*(n)=product(p^e_p+1). It is unitary perfect when
+sigma*(n)=2n.
+
+Theorem A. For every fixed finite nonempty S, all unitary perfect
+numbers with exactly that prime support can be enumerated without a
+magnitude cutoff on n. Every exponent satisfies
+ e_p <= max(3, floor((max(S)-1)/2)).
+
+Proof. No single prime-power component q satisfies q+1=2q. If there
+are at least two components and all are odd, sigma*(n) is divisible
+by 4 whereas 2n is not. Also n=1 is not unitary perfect. Therefore
+2 belongs to S in every solution. All prime factors of each p^e_p+1
+belong to S, by the perfect-number equation.
+For e=e_p>=2, Bang-Zsigmondy's primitive divisor theorem applied to
+p^(2e)-1 supplies a prime r with multiplicative order 2e modulo r
+(except p=2,e=3). The theorem's other exceptions do not apply since
+2e>=4. Such r divides p^e+1, is odd, differs from p, and belongs to S.
+The order divides r-1, so 2e<=r-1<=max(S)-1. Keeping e=1 and the
+exception explicitly gives the bound. All remaining exponent choices
+form a finite Cartesian product, tested by the exact equation. QED.
+
+Theorem B (computer-assisted; conditional on correct execution of
+Appendix A). The only unitary perfect numbers whose prime factors are
+all <=47 are 6, 60, 90, and 87360.
+
+Proof. Enumerate the 16,383 nonempty subsets of the 14 odd primes <=47,
+adjoining 2 to each. Theorem A bounds all exponents. Discard any p^e
+whose p^e+1 has a prime divisor outside S, then test each remaining
+exponent tuple by sigma*(n)=2n. Appendix A contains the exact certificate.
+The earlier rerun evaluated 9,710,128 tuples and recovered exactly the
+four numbers above. This establishes the restricted classification
+conditional on correct execution of the certificate.
+
+Significance: Exhausts an entire prime-support domain with no bound on
+the magnitude of n. Primitive divisors turn exponent search into a
+finite exact obligation.
+Limit: No bound on the unrestricted population of prime supports is known
+from this proof. The four numbers themselves are classical results.
+Sources: https://www.erdosproblems.com/1052 ; https://oeis.org/A002827
+Subbarao and Warren, Unitary Perfect Numbers (1966):
+https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/unitary-perfect-numbers/741FD190AF22FFAC67645BCB29324531
+https://mathworld.wolfram.com/ZsigmondyTheorem.html
+
+========================================================================
+
+5. PARSE: OPTIMAL JOINT BOOLEAN VALUE RECONSTRUCTION
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:32+00:00 (UTC)
+                         2026-12-01T14:11:32-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 05_PARSE_collective_reconstruction.txt
+ORIGINAL SOURCE SHA-256: be131745f88c62fec42e64ecc2844ead3d2d0f209b69ca604bfdbdf854ee6302
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Builds on Reed-Muller codes, affine parity checks and the theory
+of generalized Hamming weights (Wei, 1991).
+
+Theorem. Let f:F_2^n -> F_2 have Boolean polynomial degree <=d, where
+n>=d+2 and d>=0. Let T consist of t affinely independent missing points,
+1<=t<=d+2. To recover all missing values from noiseless queries outside
+T, the minimum worst-case number of distinct queries is
+ Q(d,t)=2^(d+2)-2^(d+2-t)-t.
+This also holds for adaptive exact-query procedures.
+
+Proof (lower bound). Represent each point by the evaluation row of all
+squarefree monomials of degree <=d. A target is determined precisely if
+its row lies in the span of queried rows; otherwise a coefficient
+nullspace perturbation changes it without changing the transcript.
+For any successful adaptive transcript the queried rows must span all
+target rows: otherwise such a perturbation gives the same queries and
+answers but changes a target. Hence adaptive success requires t independent parity checks h_i,
+supported on queries plus T, whose restrictions to T are the coordinate
+unit vectors. Each h_i is orthogonal to the degree-d evaluation code.
+That dual code is the degree-(n-d-1) Reed-Muller code: monomial products
+have degree <=n-1 and even total evaluation sum; binomial dimension
+counts prove equality. A nonzero Boolean polynomial of degree <=r has
+weight >=2^(n-r). For completeness, induct on n using P=A+x_n B:
+if B=0, the weight doubles; otherwise wt(A)+wt(A+B)>=wt(B) and
+ deg(B)<=r-1. The constant and r=n cases are immediate.
+Thus every nonzero combination of the h_i has weight >=2^(d+1).
+Each position in their union is counted in 2^(t-1) of the 2^t-1
+nonzero combinations. Their union therefore has size at least
+ (2^t-1)*2^(d+1)/2^(t-1)=2^(d+2)-2^(d+2-t).
+Subtracting the t targets proves the lower bound.
+
+Proof (upper bound). Extend the affine span of T to a (d+2)-flat.
+Choose an origin outside the affine span of T. Relative to this origin
+the target vectors are independent: an even-size dependence would
+violate affine independence, and an odd-size dependence would put the
+origin in the affine span. Extend them to a basis. Each target is now
+a coordinate unit vector. For each target i, use the hyperplane where
+coordinate i=1, a (d+1)-flat containing only that target from T.
+The XOR of f on each hyperplane is zero, since its restricted degree is
+<=d. Query their union minus T and recover each target by parity.
+The complement of the union has 2^(d+2-t) points, so the query count
+is exactly Q(d,t). QED.
+
+Significance: Four missing affinely independent quadratic values require
+only 11 queries jointly, versus 28 if four separate optimal seven-query
+recoveries are counted without reuse. This is an exact query bound.
+Limit: The degree bound is assumed. Dependent target geometry or noisy
+observations can change the result. No general learning speedup is claimed.
+Source: V. K. Wei, Generalized Hamming Weights for Linear Codes,
+IEEE Transactions on Information Theory 37(5), 1412-1418 (1991).
+https://ieeexplore.ieee.org/abstract/document/133259/
+
+========================================================================
+
+6. BEANSTALK: MINIMAL LINEAR COMPRESSION OF QUADRATIC MAPS
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:34+00:00 (UTC)
+                         2026-12-01T14:11:34-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 06_BEANSTALK_quadratic_quotients.txt
+ORIGINAL SOURCE SHA-256: 74014bbcba5ba21ca0e0e5a6150bc353c675c7a30b470e144ce68f3b0692a6ea
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Classical Boolean polarization, bilinear radicals and quotient
+spaces provide the underlying tools. See Carlet's 2021 textbook.
+
+Theorem. For a quadratic Boolean map F:F_2^n -> F_2^m, define
+ B(x,y)=F(x+y)+F(x)+F(y)+F(0),
+ K={k:B(x,k)=0 for all x}, r=n-dim K,
+ D(k)=F(k)+F(0), H=D(K), h=dim H.
+Then the smallest possible rank of a linear map L through which F
+factors (F=G composed with L, G arbitrary) is r+h. For any complement
+U of K, the number of preimages of b is
+ N_b=2^(n-r-h) * sum_{u in U} 1[b+F(u) in H].
+
+Proof. Polarization gives F(x+k)+F(x)=D(k)+B(x,k). Taking x=0 shows
+that a period k must satisfy D(k)=0; then k must belong to K. Conversely
+both conditions suffice. Since B vanishes on K, D restricted to K is
+linear. Its kernel P has dimension n-r-h. The kernel of any linear
+factorization L is contained in P, so its rank is at least r+h.
+The quotient map by P achieves equality, since F is constant on its
+cosets. Identifying the quotient with F_2^(r+h) gives an optimal L into
+that space; G is an arbitrary map on the image. Rank is over F_2. Every x uniquely equals u+k with u in U and k in K. For each u,
+F(u+k)=F(u)+D(k), so the equation F(x)=b has no choices of k if
+b+F(u) is outside H, and exactly 2^(n-r-h) choices otherwise. Summing
+proves the formula. QED.
+
+Significance: Gives an exact minimum linear representation dimension
+and a count formula using 2^r representatives plus linear algebra.
+Limit: Dense maps may have r=n; there is no guaranteed compression or
+polynomial-time solution for arbitrary quadratic systems. This is not
+a proof of P versus NP.
+Source: Claude Carlet, Boolean Functions for Cryptography and Coding
+Theory, Cambridge University Press (2021).
+
+========================================================================
+
+7. UNITARY PERFECT NUMBERS: TEN PRIME FACTORS
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:36+00:00 (UTC)
+                         2026-12-01T14:11:36-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:10:16 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 07_Erdos1052_component_count.txt
+ORIGINAL SOURCE SHA-256: 809e64aa2e3e9e1e1ac15c472ca685dbf72831b06f43fc48d8a0045dacff2610
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION LOG ARCHIVED: 2026-12-01T19:45:46+00:00 (UTC)
+                           2026-12-01T14:45:46-05:00 (EST)
+FRESH CERTIFICATE RUN START: 2026-12-01T19:51:30.223794+00:00 (UTC)
+                             2026-12-01T14:51:30.223794-05:00 (EST)
+FRESH CERTIFICATE RUN END:   2026-12-01T19:51:38.852392+00:00 (UTC)
+                             2026-12-01T14:51:38.852392-05:00 (EST)
+VERIFICATION: Successful recorded execution, Appendix B and Appendix E;
+              subject to stated computational assumptions, not external review.
+
+History: Wall (1988) showed that any new unitary perfect number must
+have at least nine odd prime-power components. The nine-total-component
+case is thus already excluded by prior work. The ten-total-component
+case merits further independent review and prior-art checking.
+
+Theorem (computer-assisted). Conditional on correct, guard-free
+execution of Appendix B with assertions enabled, including the
+correctness of SymPy primality/factorization for integers below 2^64
+and completeness of the catalog through L=3,000,000, no unitary perfect
+number has exactly ten distinct prime factors. The k=9 computation
+is a consistency check against Wall (1988), not a new result.
+
+Proof. Write a candidate as q_1<...<q_k, distinct-base prime powers,
+with product(1+1/q_i)=2. All solutions are even by Note 4. At a search
+node let R=A/B in lowest terms be the required remaining product,
+t the remaining component count and l the last chosen component.
+If R<=1 there is no completion. For t=1 the only possible q is
+B/(A-B), tested for integrality, prime-power identity, order and base.
+For t>=2, B divides the product of remaining q_i by cross-multiplication.
+Every prime factor of B must be among their bases, with at least its
+valuation in B as exponent. An already-used mandatory base makes the
+branch impossible. Base 2 is mandatory if not yet chosen. If 2 was
+chosen, the reduced numerator of R is divisible by 2^t, because all
+remaining components are odd and their denominators are odd.
+If there are r>t mandatory bases, no solution exists.
+For a lower bound x>=l+1 on all remaining components, let m_p(x) be the
+least eligible p-power >=x satisfying the mandatory exponent. Every
+completion obeys
+ R <= product_p(1+1/m_p(x)) * (1+1/x)^(t-r).
+The right side decreases non-strictly to 1 as x increases. Exact integer
+binary search therefore bounds the next component. If r=t, enumerate
+eligible powers of just those bases; otherwise enumerate all prime
+powers up to the bound from a complete catalog. Recurse with
+R replaced by R*q/(q+1). Every possible solution follows an enumerated
+branch; induction on t proves completeness if no guard fails.
+Appendix B executes this method, guarding against incomplete catalogs
+and factorizations outside its certified primality-test range. In the
+December 1, 2026 rerun, k=9 required 20,404 nodes and k=10 required
+561,593 nodes.
+Neither run found a solution or triggered a guard. Assertions are abort
+guards, not proofs in themselves; any failure invalidates the run.
+Factorization reconstruction is exact, while primality is checked by
+SymPy. A separate earlier implementation using additional pruning was reported
+to reach the same conclusion; that earlier implementation is not part
+of this certificate. The terminal test need not reapply the evenness
+pruning: retaining extra candidates cannot invalidate an exclusion,
+and the terminal test verifies the exact product equation.
+
+Significance: Finite exclusion by component count, not a cutoff on n.
+If novel and externally validated, the ten-component exclusion improves
+Wall's lower bound on a new unitary perfect number from 10 to 11 distinct
+prime factors. The literature search was preliminary, not exhaustive.
+Limit: The eleven-component case and unrestricted finiteness remain
+unresolved. Novelty and external verification are not established.
+Sources: https://www.erdosproblems.com/1052
+C. R. Wall, New Unitary Perfect Numbers Have at Least Nine Odd Components,
+Fibonacci Quarterly 26 (1988): https://www.fq.math.ca/Scanned/26-4/wall.pdf
+T. Maciejewski, Bounded-box reductions in the Subbarao-Warren problem
+for unitary perfect numbers (2026): https://arxiv.org/abs/2605.20475
+
+========================================================================
+
+APPENDIX A. FIXED PRIME SUPPORT CERTIFICATE (Note 4)
+Python 3, standard library only. Save the code below as verify_support.py
+and run with assertions enabled (do not use python -O).
+----- BEGIN verify_support.py -----
+# Independent enumeration algorithm using simple integer divisibility and full exponent ranges.
+from itertools import combinations,product
+from math import prod,isqrt
+from pathlib import Path
+import json,time
+
+def prime(p):return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+P=[p for p in range(3,48) if prime(p)]
+st=time.perf_counter();sol=set();supports=tests=combos=0
+for k in range(1,len(P)+1):
+ for roots in combinations(P,k):
+  S=(2,)+roots;supports+=1;D=[]
+  # Bang-Zsigmondy supplies universal exponent bound for fixed support.
+  for p in S:
+   Q=[]
+   for e in range(1,max(3,(S[-1]-1)//2)+1):
+    q=p**e;v=q+1;tests+=1
+    for r in S:
+     while v%r==0:v//=r
+    if v==1:Q.append(q)
+   D.append(Q)
+   if not Q:break
+  if len(D)!=len(S) or not all(D):continue
+  for qs in product(*D):
+   combos+=1
+   if prod(q+1 for q in qs)==2*prod(qs):sol.add(prod(qs))
+assert sol=={6,60,90,87360}
+r={'supports':supports,'exponent_tests':tests,'full_product_checks':combos,'solutions':sorted(sol),'seconds':time.perf_counter()-st}
+Path(__file__).with_name('verify_support.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_support.py -----
+
+EXPECTED MATHEMATICAL OUTPUT:
+16,383 supports; 9,710,128 full product checks; solutions 6, 60, 90, 87360.
+
+
+========================================================================
+
+APPENDIX B. COMPONENT COUNT CERTIFICATE (Note 7)
+Python 3 with SymPy. Save as verify_components.py and run with assertions
+enabled. A guard failure means the exclusion is not certified by that run.
+----- BEGIN verify_components.py -----
+from fractions import Fraction as F
+from math import prod,gcd,isqrt
+from functools import lru_cache
+from bisect import bisect_left,bisect_right
+from pathlib import Path
+import sympy as sp,json,time
+# Independent implementation, no imports from production search. Distinct base powers, exact rational bounds.
+L=3000000
+s=bytearray(b'\1')*(L+1);s[0]=s[1]=0
+for i in range(2,isqrt(L)+1):
+ if s[i]:s[i*i::i]=b'\0'*((L-i*i)//i+1)
+P={}
+for p in range(2,L+1):
+ if s[p]:
+  v=p
+  while v<=L:P[v]=p;v*=p
+A=sorted(P)
+@lru_cache(maxsize=200000)
+def fact(n):
+ assert n<2**64
+ f={int(p):int(e) for p,e in sp.factorint(n).items()}
+ assert prod(p**e for p,e in f.items())==n and all(sp.isprime(p) for p in f)
+ return f
+
+def find(k):
+ count=0;sol=[];st=time.perf_counter()
+ def walk(R,roots,last,t,qs):
+  nonlocal count
+  count+=1
+  if R<=1:return
+  if t==1:
+   z=1/(R-1)
+   if z.denominator==1 and z>last:
+    q=z.numerator;p=P.get(q)
+    if q>L:
+     f=fact(q);p=next(iter(f)) if len(f)==1 else None
+    if p is not None and p not in roots:sol.append(qs+[q])
+   return
+  req=fact(R.denominator).copy()
+  if set(req)&roots:return
+  if 2 not in roots:req[2]=max(1,req.get(2,0))
+  elif R.numerator%(2**t):return
+  if len(req)>t:return
+  def powers(p,e,x):
+   q=p**e
+   while q<x:q*=p
+   return q
+  def possible(x):
+   ms=[powers(p,e,x) for p,e in req.items()]+[x]*(t-len(req))
+   return R.denominator*prod(q+1 for q in ms)>=R.numerator*prod(ms)
+  lo=last+1
+  if not possible(lo):return
+  hi=2*lo
+  while possible(hi):hi*=2
+  a=lo
+  while hi-a>1:
+   x=(a+hi)//2
+   if possible(x):a=x
+   else:hi=x
+  if len(req)==t:
+   opts=[]
+   for p,e in req.items():
+    q=powers(p,e,lo)
+    while q<=a:opts.append((q,p));q*=p
+  else:
+   assert a<=L,('catalog insufficient',qs,a)
+   opts=[(q,P[q]) for q in A[bisect_left(A,lo):bisect_right(A,a)]]
+  for q,p in opts:
+   if p not in roots and q>=p**req.get(p,0):walk(R*F(q,q+1),roots|{p},q,t-1,qs+[q])
+ walk(F(2),set(),1,k,[])
+ return {'k':k,'nodes':count,'solutions':sorted(prod(qs) for qs in sol),'seconds':time.perf_counter()-st}
+r=[find(k) for k in (9,10)];assert all(not a['solutions'] for a in r)
+Path(__file__).with_name('independent.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_components.py -----
+
+EXPECTED MATHEMATICAL OUTPUT:
+k=9: 20,404 nodes, no solutions. k=10: 561,593 nodes, no solutions.
+The primality tests are restricted to integers below 2^64 and factorization
+is checked by exact reconstruction. Execution times vary by machine.
+
+FRESH EXECUTION RECORD — 2026-12-01
+Python 3.13.5; SymPy 1.14.0; assertions enabled.
+Both original certificate scripts executed successfully in the preceding
+verification session on the date above. The saved logs and embedded
+script bytes were checked again while assembling this edition. This is computational reproduction, not external review.
+Appendix A: 16,383 supports; 1,557,272 exponent tests;
+9,710,128 full product checks; solutions [6, 60, 90, 87360].
+Appendix B: k=9: 20,404 nodes; k=10: 561,593 nodes; no solutions or
+guard failures.
+SHA-256 of extracted Appendix A script: 8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0
+SHA-256 of extracted Appendix B script: e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade
+
+========================================================================
+
+APPENDIX C. REPRODUCTION INSTRUCTIONS AND RECORDED EXECUTION LOGS
+
+This TXT is self-contained. No separate attachment is required.
+To reproduce, install Python 3 and SymPy (the recorded run used 1.14.0).
+Extract each complete code block between its BEGIN and END markers,
+without the marker lines, preserving indentation and a final newline.
+Save the first as verify_support.py and the second as verify_components.py.
+Run with assertions enabled (do not use -O or set PYTHONOPTIMIZE):
+
+  python -m pip install sympy==1.14.0
+  python verify_support.py
+  python verify_components.py
+
+Both scripts must exit normally. Compare the mathematical output fields
+with the records below; elapsed seconds are not required to match.
+A failed assertion, exception or interrupted run is not a certificate.
+The hashes above identify the exact scripts, not mathematical truth,
+authorship, discovery priority or an independently authenticated date.
+
+RECORDED OUTPUT: verify_support.json
+{
+  "supports": 16383,
+  "exponent_tests": 1557272,
+  "full_product_checks": 9710128,
+  "solutions": [
+    6,
+    60,
+    90,
+    87360
+  ],
+  "seconds": 14.841524699000004
+}
+
+RECORDED OUTPUT: independent.json
+[
+  {
+    "k": 9,
+    "nodes": 20404,
+    "solutions": [],
+    "seconds": 0.16401386799999784
+  },
+  {
+    "k": 10,
+    "nodes": 561593,
+    "solutions": [],
+    "seconds": 5.9571852680000035
+  }
+]
+
+REVIEW DISPOSITION
+Notes 1, 2, 3, 5 and 6: analytic arguments, accepted by the supplied
+review with minor clarifications. Note 4A: analytic bound; Note 4B:
+conditional computer-assisted classification. Note 7: conditional
+computer-assisted exclusion, with k=9 only a historical consistency
+check. The supplied reviewer did not execute the scripts. The recorded
+reruns were performed in an AI-assisted computing environment, not by
+an independent external reviewer. No claim of novelty or resolution of
+the unrestricted open problems is made.
+
+END OF COLLECTION
+
+========================================================================
+APPENDIX D. FORENSIC PROVENANCE AND ATTESTATION RECORD
+Research direction: BUGZ (pseudonym)
+AI-assisted mathematical derivation and implementation: ChatGPT
+Record compiled (local runtime clock, not an independent time authority): 2026-12-01T19:49:21+00:00
+
+All times below refer to December 1, 2026. EST = UTC-05:00.
+Source: retrieved ChatGPT Library creation metadata, conversation history,
+original ZIP archive and byte-level comparisons performed during this session.
+Metadata records file creation or archiving, NOT the instant of discovery.
+No externally signed timestamp or sworn affidavit has yet been obtained.
+
+RECORDED CHRONOLOGY (UTC / EST, 24-hour notation)
+19:03:32.769973 / 14:03:32.769973 — A256224 partial proof file
+19:07:33 / 14:07:33 — archived assistant report of seven-proof package
+19:11:12.456040 / 14:11:12.456040 — original publication ZIP
+
+19:11:24 / 14:11:24 — 01_A256224.txt
+  SHA-256: d66a91489c2b22c115c606c723460e37db3b16d763b192cd505e627e1ea688f2
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 3814 bytes. ZIP member and separate original: exact match.
+19:11:26 / 14:11:26 — 02_A365367_A365368.txt
+  SHA-256: 35a54fcaf45615a608a5d53aac2f30ddad2c59f1c82a3bf76fe4aae19073c09a
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 2959 bytes. ZIP member and separate original: exact match.
+19:11:28 / 14:11:28 — 03_A366029.txt
+  SHA-256: 86236863caf30bcb2d0583dc8d36c12058a8e48e4c14cd903feaa4ad818c1910
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 1880 bytes. ZIP member and separate original: exact match.
+19:11:30 / 14:11:30 — 04_Erdos1052_fixed_prime_support.txt
+  SHA-256: b398feffdce938c09a22b4dc230006ed0fdf99736cb6500650bee9b020c8ced9
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 4872 bytes. ZIP member and separate original: exact match.
+19:11:32 / 14:11:32 — 05_PARSE_collective_reconstruction.txt
+  SHA-256: be131745f88c62fec42e64ecc2844ead3d2d0f209b69ca604bfdbdf854ee6302
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 4550 bytes. ZIP member and separate original: exact match.
+19:11:34 / 14:11:34 — 06_BEANSTALK_quadratic_quotients.txt
+  SHA-256: 74014bbcba5ba21ca0e0e5a6150bc353c675c7a30b470e144ce68f3b0692a6ea
+  Original ZIP member modification field: 2026-12-01 19:09:28 (timezone unspecified)
+  Length: 2725 bytes. ZIP member and separate original: exact match.
+19:11:36 / 14:11:36 — 07_Erdos1052_component_count.txt
+  SHA-256: 809e64aa2e3e9e1e1ac15c472ca685dbf72831b06f43fc48d8a0045dacff2610
+  Original ZIP member modification field: 2026-12-01 19:10:16 (timezone unspecified)
+  Length: 6522 bytes. ZIP member and separate original: exact match.
+
+ORIGINAL ZIP LOG RECORDS (modification fields, timezone unspecified)
+independent.json: 2026-12-01 19:07:58
+  SHA-256: ecd28fbc2b12728be29f2b08805e4b2514289960d30d5bfa625c276693866dbf
+verify_support.json: 2026-12-01 19:08:04
+  SHA-256: 106c77851098fd220146835027c5505a023bf8f0b57fb525b35b5d472b39510d
+component_run.txt: 2026-12-01 19:07:58
+  SHA-256: 2ae9071ecba9e7e78e42622cd139c7fa22d29d6cbb6dcf551819b6ebd5539b5f
+support_run.txt: 2026-12-01 19:08:04
+  SHA-256: cbc641a4689956b3a0acb4e056b4912df329864e99122fedfc305552c9cb0929
+
+19:24:59.714319 / 14:24:59.714319 — research review deposit ZIP
+19:25:00 / 14:25:00 — selected mathematical proofs TXT
+19:32:44.807383 / 14:32:44.807383 — seven proofs/history/significance TXT
+19:45:36 / 14:45:36 — corrected verification TXT
+19:45:38 / 14:45:38 — Appendix A script archived
+19:45:40 / 14:45:40 — Appendix B script archived
+19:45:43 / 14:45:43 — Appendix A log archived
+19:45:46 / 14:45:46 — Appendix B log archived
+19:46:45.276411 / 14:46:45.276411 — final consolidated TXT archived
+
+SOURCE ARTIFACT FINGERPRINTS
+3328b65c5d1f6d9115e573c0dcf61ce0d4ccdbde27ce7372c78de5a53995a2b1  A256224_partial_proof.md  (4185 bytes)
+8ce2b0699e5b6b364b452edf2354b82e50e0e01c898815c3e3fca78ffbddb8a5  BUGZ_Publication_Proofs.zip  (20096 bytes)
+b2400d0f1b297a28014ab3351dcc954226008a9156c06ac5d863193721302ccd  BUGZ_Final_Seven_Proofs_and_Verification.txt  (26216 bytes)
+aaa97b011a7a8ba3fa7f1db330a76d783f11ff12a1a6011dceb392ded5908d2e  BUGZ_Seven_Proofs_Corrected_Verification.txt  (23650 bytes)
+f218fe3d30a12662e8f7f5c64a1d519c9692fee6576733c73946daad69756532  independent.json  (197 bytes)
+e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade  verify_components.py  (2207 bytes)
+db072e574f4ee7c038816b03d50ed1b0b965a3e4e8310a6a8ab92d9d99521207  verify_support.json  (174 bytes)
+8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0  verify_support.py  (1119 bytes)
+
+EVIDENTIARY LIMITS
+The archive modification fields are not authenticated time measurements; ZIP
+DOS date/time fields generally have two-second granularity and no timezone.
+The recorded earlier conversation is a report, not a proof execution trace.
+File creation times are platform metadata, not signed time attestations.
+The exact first derivation or actual proof-completion time for each note
+remains unknown. No independent third-party timestamp is asserted. Hashes
+are computed now from recovered bytes; they do not retroactively authenticate
+the listed historical dates. Preserve originals and their metadata separately.
+Mathematical correctness, novelty, publication priority, legal ownership and
+patent inventorship are separate questions. The supplied review is not
+independent peer review. See the proof qualifications in the main text.
+
+INDEPENDENT TIME ATTESTATION PROCEDURE
+1. Freeze this exact TXT. Compute and retain its SHA-256 digest separately.
+2. Generate an RFC 3161 timestamp request with OpenSSL:
+   openssl ts -query -data BUGZ_Final_Proofs_Verification_and_Provenance.txt -sha256 -cert -out proof.tsq
+3. Submit proof.tsq to a reputable trusted timestamp authority. Obtain its
+   signed timestamp response proof.tsr and preserve its certificate chain.
+4. Verify the response against the exact request or file, using independently
+   trusted TSA certificates, e.g.:
+   openssl ts -verify -queryfile proof.tsq -in proof.tsr -CAfile trusted_tsa_roots.pem
+   Supply intermediate certificates with -untrusted if required.
+5. Preserve the response and certificate chain separately without changing
+   the TXT. The signed time establishes existence no later than issuance,
+   subject to trust in the authority; it does not backdate the file.
+6. Optionally obtain a Bitcoin-anchored OpenTimestamps proof for redundancy.
+7. Retain original conversation exports, source files, code and execution logs.
+   Seek independent reruns and signed reviewer statements. Deposit a frozen
+   edition in a suitable research repository when ready to disclose.
+References: https://www.rfc-editor.org/rfc/rfc3161.html
+https://docs.openssl.org/3.2/man1/openssl-ts/
+https://opentimestamps.org/
+
+DRAFT DECLARATION FOR NOTARIAL EXECUTION — UNSIGNED
+I, ____________________, using the research pseudonym BUGZ, declare that
+the attached research record accurately describes my involvement and the
+records I possess, to the best of my personal knowledge. I distinguish
+recorded archive dates from unverified dates of first mathematical discovery.
+I do not attest to events outside my personal knowledge or claim that
+the mathematical results have received independent certification.
+SHA-256 of the attached frozen consolidated TXT: __________________________
+________________________________________________________________________
+Declarant signature: ______________________ Date: ________________________
+Notarial certificate: to be completed by an authorized notary at execution.
+Do not pre-sign or backdate. A notary does not establish mathematical truth
+or certify an earlier discovery date merely by witnessing this declaration.
+
+END OF FORENSIC RECORD
+
+
+========================================================================
+APPENDIX E. VERSION 2 — FRESH TIMESTAMPED EXECUTION AND INTEGRITY AUDIT
+========================================================================
+
+Predecessor record: BUGZ_Final_Proofs_Verification_and_Provenance.txt
+Predecessor SHA-256: 7b27fe4a3ad326f295baf0040d4d26c3cb46d3bbe39385b700c2b72479dda3f0
+Predecessor bytes: 34228
+The complete predecessor text is preserved above. Historical entries in
+Appendix D are carried forward with their original qualifications.
+The 19:07:33 conversational report is a carried-forward historical report;
+not independently authenticated in this run.
+
+Execution environment: Python 3.13.5; SymPy 1.14.0; assertions enabled.
+Both embedded programs were byte-compared against their archived scripts,
+executed without modification in fresh subprocesses, and checked against
+the expected mathematical output. Both exited with status 0.
+Runtime UTC timestamps are measured immediately before subprocess launch
+and immediately after exit; they bound the observed execution, not the
+first derivation. EST = UTC-05:00. Clock accuracy is not independently certified.
+
+verify_support.py
+start_utc: 2026-12-01T19:51:30.222419+00:00 | EST 2026-12-01T14:51:30.222419-05:00
+end_utc: 2026-12-01T19:51:44.074906+00:00 | EST 2026-12-01T14:51:44.074906-05:00
+{
+  "script": "verify_support.py",
+  "sha256": "8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0",
+  "start_utc": "2026-12-01T19:51:30.222419+00:00",
+  "end_utc": "2026-12-01T19:51:44.074906+00:00",
+  "wall_seconds": 13.852455697000039,
+  "exit_code": 0,
+  "stdout": "{'supports': 16383, 'exponent_tests': 1557272, 'full_product_checks': 9710128, 'solutions': [6, 60, 90, 87360], 'seconds': 12.790621682999983}\n",
+  "stderr": "",
+  "output_file": "verify_support.json",
+  "output_sha256": "4f93ab5133c933d2671a8cd4f3b8342ab721a2c0a5dd263c3709532737563a0e",
+  "output": {
+    "supports": 16383,
+    "exponent_tests": 1557272,
+    "full_product_checks": 9710128,
+    "solutions": [
+      6,
+      60,
+      90,
+      87360
+    ],
+    "seconds": 12.790621682999983
+  }
+}
+
+verify_components.py
+start_utc: 2026-12-01T19:51:30.223794+00:00 | EST 2026-12-01T14:51:30.223794-05:00
+end_utc: 2026-12-01T19:51:38.852392+00:00 | EST 2026-12-01T14:51:38.852392-05:00
+{
+  "script": "verify_components.py",
+  "sha256": "e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade",
+  "start_utc": "2026-12-01T19:51:30.223794+00:00",
+  "end_utc": "2026-12-01T19:51:38.852392+00:00",
+  "wall_seconds": 8.628536741999994,
+  "exit_code": 0,
+  "stdout": "[{'k': 9, 'nodes': 20404, 'solutions': [], 'seconds': 0.1673004240000182}, {'k': 10, 'nodes': 561593, 'solutions': [], 'seconds': 6.744703527000013}]\n",
+  "stderr": "",
+  "output_file": "independent.json",
+  "output_sha256": "4634178f13c06a6b25008860813e9d2b7dd5461e969dd15c62dacdedc366f60f",
+  "output": [
+    {
+      "k": 9,
+      "nodes": 20404,
+      "solutions": [],
+      "seconds": 0.1673004240000182
+    },
+    {
+      "k": 10,
+      "nodes": 561593,
+      "solutions": [],
+      "seconds": 6.744703527000013
+    }
+  ]
+}
+
+Both fresh mathematical outputs match the earlier archived outputs.
+No guard failure, exception or nonzero exit was observed.
+
+Original ZIP integrity check: all seven individually recovered original
+notes again matched their corresponding ZIP members byte for byte.
+01_A256224.txt  d66a91489c2b22c115c606c723460e37db3b16d763b192cd505e627e1ea688f2
+02_A365367_A365368.txt  35a54fcaf45615a608a5d53aac2f30ddad2c59f1c82a3bf76fe4aae19073c09a
+03_A366029.txt  86236863caf30bcb2d0583dc8d36c12058a8e48e4c14cd903feaa4ad818c1910
+04_Erdos1052_fixed_prime_support.txt  b398feffdce938c09a22b4dc230006ed0fdf99736cb6500650bee9b020c8ced9
+05_PARSE_collective_reconstruction.txt  be131745f88c62fec42e64ecc2844ead3d2d0f209b69ca604bfdbdf854ee6302
+06_BEANSTALK_quadratic_quotients.txt  74014bbcba5ba21ca0e0e5a6150bc353c675c7a30b470e144ce68f3b0692a6ea
+07_Erdos1052_component_count.txt  809e64aa2e3e9e1e1ac15c472ca685dbf72831b06f43fc48d8a0045dacff2610
+
+PROVENANCE AND ATTESTATION STATUS
+- Historical file metadata: recovered in Appendix D.
+- Original mathematical texts: preserved in the historical archive.
+- Fresh verification: completed in this run, with clock-recorded boundaries.
+- Independent timestamp authority signature: NOT obtained.
+- Notarized declaration: unsigned draft in Appendix D.
+- External mathematical verification and exhaustive novelty review: outstanding.
+- Exact original solution times: not established.
+
+To timestamp this VERSION 2, do not reuse the predecessor timestamp request.
+Freeze this file and generate a fresh request using:
+  openssl ts -query -data BUGZ_MASTER_Seven_Proofs_Timestamps_Verification_v2.txt -sha256 -cert -out proof_v2.tsq
+Submit to a trusted timestamp authority and retain the signed response,
+certificate chain, and verification outcome separately. No subsequent edit
+can preserve the same whole-file fingerprint. A self-contained document
+can record predecessor and component hashes but cannot contain its own
+whole-file SHA-256 as an ordinary fixed field.
+
+Record prepared (runtime clock): 2026-12-01T19:51:44.085631+00:00
+END OF VERSION 2 MASTER RECORD
+
+========================================================================
+APPENDIX F. VERSION 3 — INDIVIDUAL PROOF-HEAD PROVENANCE
+Predecessor: BUGZ_MASTER_Seven_Proofs_Timestamps_Verification_v2.txt
+Predecessor SHA-256: eb8b50a37d689f31150d479cbe98a6aecfefc847f561762e25a1a5960a9a1ada
+All seven original proof-head records now contain individual UTC and EST
+creation times, source hashes, archive metadata and verification status.
+The computational notes also carry the prior recorded run start/end times.
+No new mathematical result or new certificate run is claimed in this edition.
+All prior appendices are retained as historical records. Source hashes refer
+to original notes, not the edited version 3 sections.
+Revision compiled (runtime clock, not authenticated): 2026-12-01T19:53:12.291386+00:00
+For independent timestamp certification of this exact revision, generate a
+new RFC 3161 request (prior requests refer to older editions):
+  openssl ts -query -data BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt -sha256 -cert -out proof_v3.tsq
+END OF VERSION 3 MASTER RECORD
