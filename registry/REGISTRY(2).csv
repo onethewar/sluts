@@ -1,0 +1,22 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: REGISTRY(2).csv>
+index,id,title,status,path,source
+0,wowii-137,WOW II #137: induced paths and complement path covers,"Complete proof candidate, corrected domain n≥2; K1 exception",proof-candidates/wowii-137.md,BUGZ_CONJECTURE_137_COMPLETE_PROOF(1).txt
+1,wowii-241,WOW II #241: strengthened total domination bound,"Complete proof candidate, stated center convention",proof-candidates/wowii-241.md,BUGZ-retry-proofs.txt
+2,wowii-380,WOW II #380: tree total domination,Re-derivation; prior proof located,rederivations/wowii-380.md,BUGZ-retry-proofs.txt
+3,wowii-199,WOW II #199: partial graph-theory results,Restricted results only; general conjecture not solved,restricted-results/wowii-199.md,BUGZ_WOWII_COMPLETE_FORMAL_RESEARCH_2026-12-03.txt
+4,wowii-40,WOW II #40: partial graph-theory results,Restricted results only; general conjecture not solved,restricted-results/wowii-40.md,BUGZ_WOWII_COMPLETE_FORMAL_RESEARCH_2026-12-03.txt
+5,wowii-133,WOW II #133: partial graph-theory results,Restricted results only; general conjecture not solved,restricted-results/wowii-133.md,BUGZ_WOWII_COMPLETE_FORMAL_RESEARCH_2026-12-03.txt
+6,wowii-189,WOW II #189: partial graph-theory results,Restricted results only; general conjecture not solved,restricted-results/wowii-189.md,BUGZ_WOWII_COMPLETE_FORMAL_RESEARCH_2026-12-03.txt
+7,oeis-a256224,Greedy prime-power GCD sequence,Restricted theorem or implication; independent review pending,restricted-results/oeis-a256224.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+8,oeis-a365367-a365368,Rounded rational iteration: avoidance density,Restricted theorem or implication; independent review pending,restricted-results/oeis-a365367-a365368.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+9,oeis-a366029,Mersenne and Fermat divisibility,Restricted theorem or implication; independent review pending,restricted-results/oeis-a366029.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+10,erdos-1052-support,Unitary perfect numbers: fixed prime support,Restricted theorem or implication; independent review pending,restricted-results/erdos-1052-support.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+11,parse-boolean-reconstruction,PARSE: optimal joint Boolean value reconstruction,Restricted theorem or implication; independent review pending,restricted-results/parse-boolean-reconstruction.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+12,beanstalk-quadratic-quotients,BEANSTALK: minimal linear compression of quadratic maps,Restricted theorem or implication; independent review pending,restricted-results/beanstalk-quadratic-quotients.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+13,erdos-1052-ten-primes,Unitary perfect numbers: ten prime factors,Conditional computational note; further audit required,conditional/erdos-1052-ten-primes.md,BUGZ_Final_Proofs_Verification_and_Provenance.txt
+14,stochastic-collatz-potential-class,Stochastic Collatz: fixed-horizon potential-class obstruction,Restricted analytic theorem candidate,restricted-results/stochastic-collatz-potential-class.md,BUGZ_Universal_Potential_Class_Elimination.txt
+15,stochastic-collatz-depth-reset,Stochastic Collatz: unbounded depth reset,Restricted analytic theorem candidate,restricted-results/stochastic-collatz-depth-reset.md,BUGZ_BEANSTALK_Binary_Depth_Conservation.txt
+16,stochastic-collatz-bit-budget,Stochastic Collatz: paired-exit bit budget,Restricted analytic theorem candidate,restricted-results/stochastic-collatz-bit-budget.md,BUGZ_BEANSTALK_Binary_Depth_Conservation.txt
+17,collatz-game-shared-descendant,Alternating Collatz game: shared-descendant construction,Restricted analytic theorem candidate,restricted-results/collatz-game-shared-descendant.md,BUGZ_BEANSTALK_6000_Frontier_Cases.txt
+18,rule30-adaptive-anchor,Rule 30: adaptive anchor sufficiency,"Finite exclusion certificate, not universal nonperiodicity",bounded-results/rule30-adaptive-anchor.md,BUGZ_BEANSTALK_6000_Frontier_Cases.txt
