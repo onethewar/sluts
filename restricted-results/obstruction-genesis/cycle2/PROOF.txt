@@ -1,0 +1,103 @@
+AUTONOMOUS OBSTRUCTION GENESIS — Cycle II
+Research direction: BUGZ (pseudonym); AI-assisted derivations: ChatGPT
+Research date: 2026-12-04 (not notarized).
+
+1. MATRIX-PENCIL OBSTRUCTION GENERATOR
+For every m>=1, 1<=k<=d<=m, there are integral m-by-m matrices A,B
+with nullity(A)=k and det(A+sB)=(-1)^(d-k)s^d. Choose k positive
+block lengths l_i summing to d, and in each use A_i=diag(1,...,1,0),
+B_i the cyclic permutation matrix of length l_i. For length one take
+A_i=0, B_i=1. In each block the last row forces the cyclic permutation
+in any nonzero determinant term; consequently det(A_i+sB_i)=
+(-1)^(l_i-1)s^l_i. Append an identity block of size m-d to A and a
+zero block of that size to B. Determinants multiply and nullities add.
+Conversely if a linear pencil has nonzero determinant then its order
+is at most m by polynomial degree and at least k by multilinearity
+of columns and rank(A)=m-k. Therefore every admissible finite order
+occurs, not just a particular pathological order. This is a complete
+classification of possible orders given only dimension and positive
+nullity; it is not a BSD proof. For nonsingular A the order is zero.
+The identically singular case is separate. The 220 triples (m,k,d)
+with m<=10 were checked by exact SymPy determinants and ranks.
+
+2. REPRESENTATIONAL WIDTH OBSTRUCTION GENERATOR
+For m>=3 take the CNF consisting of the unit clause x_1 and every
+clause (x_1 OR x_i OR x_j), 2<=i<j<=m. Its satisfying assignments
+are precisely those with x_1 true, so its count is 2^(m-1). Its
+primal graph is K_m: every pair occurs together in a clause. Hence
+every primal-graph elimination order has induced width m-1. Yet
+unit propagation removes every remaining clause and counting is
+trivial. Thus arbitrary primal width can be generated without any
+change in the Boolean function relative to x_1 alone. This refutes
+an inference from representation width alone to inherent hardness;
+it does not establish polynomial time for arbitrary SAT. Exact
+counts and graph edge sets were verified for m=3,...,14, enumerating
+32760 assignments. The construction is elementary, not a novelty claim.
+
+3. ARITHMETIC FRACTIONAL-COVER OBSTRUCTION GENERATOR
+Use the at-most convention of Erdos #708: A contains n distinct
+integers >=2, M=max A, I=[x+1,x+M]. Demand D_p=sum_{a in A}v_p(a).
+For any r>=1 choose r distinct primes p_i in a sufficiently large
+interval (3Y/4,Y], possible by the prime number theorem for fixed r.
+Let A={p_i}, M=max A. All p_i>3M/4. Choose distinct integer offsets
+j_i in the common central range M-p_i<j_i<=p_i (possible for large
+M, since the common range has length >M/2). For any H>=1 choose
+x+j_i congruent to p_i^H modulo p_i^(H+1) simultaneously by CRT;
+choose a nonnegative lift. The p_i row of the valuation matrix has
+exactly one positive entry, at j_i, of value H. Indeed the previous
+and next multiples are outside I by the offset conditions. Demands
+are all one. Thus the exact unbounded-coefficient fractional optimum
+is r/H, and the exact integer optimum is r. The ratio is H, arbitrary.
+For H>=r the inherited rounding bound ceil(f)+r-1 is attained. This
+is a sharp obstruction to improving that bound using only f and r.
+It is not a counterexample to the 2n conjecture: here n=r and r suffice.
+25 CRT cases checked using r in [2,3,5,10,20], H in [1,2,r,2r,100]
+(some parameter repetitions), with 200 independently divided prime
+rows and 25 direct product witnesses. In the r=20,H=100 case x has
+6114 decimal digits. This is a generated arithmetic family, not a
+simulation of arbitrary nonarithmetic matrices.
+
+4. OBSTRUCTION INVERSION: RESIDUAL DEMAND CUTS
+Cap V_pi=v_p(x+i) at D_p. This preserves integer cover feasibility:
+a selected entry above D_p already satisfies the whole row; otherwise
+all selected entries remain unchanged. The CRT family now has
+fractional optimum r. Capping does not guarantee integrality.
+For each row v, demand D and any set S of positions with
+R=D-sum_{i in S}v_i>0, every feasible binary cover satisfies
+  sum_{i not in S} min(v_i,R) z_i >= R.
+Proof: selected positions inside S contribute at most D-R. Therefore
+selected positions outside S contribute at least R, and truncating
+at R preserves that fact for binary selections. This is a standard
+knapsack-cover inequality, applied here to arithmetic valuation rows.
+The S=empty cut is ordinary demand capping. All cuts preserve every
+integer-feasible cover. The number of cuts can be exponential.
+
+Explicit capped gap: A={2,3,5,6,9,10,12,14}, x=3309, M=14.
+Primes (2,3,5,7), demands (6,5,2,1). See results.json for full matrix,
+exact fractional primal/dual and integer enumeration. Capped LP optimum
+4; integer optimum 5. Four disjoint-support cuts establish lower bound
+5 even fractionally: using positions numbered 1 through 14,
+ z_12>=1 (p=3, exclude all other positive positions, sum 4);
+ z_3+z_5+z_7+z_13>=1 (p=2, exclude positions 1,9,11, sum 5);
+ z_2+z_9>=1 (p=7, original row);
+ z_1+z_6+z_11>=2 (p=5, original row).
+The supports are disjoint, hence sum z>=5. The positions 6,7,9,11,12
+satisfy all demands and have size 5. So these four cuts suffice to close
+this particular integrality gap. All 62 distinct residual cuts were
+also generated and a rational primal/dual equality independently
+checked. Exhaustive check over 16384 subsets found 2288 feasible
+integer covers and verified all 62 cuts for each. The search for the
+capped gap stopped after 38 exact primal-dual certificates and 38
+exhaustively computed integer optima; it is not a representative
+benchmark or evidence that cuts close every gap.
+
+Scope: previous 10984 and 11 checks retained historically, not rerun.
+Fresh tests: verify.py and cuts.py. LP numerical solver proposes
+certificates, Fraction arithmetic verifies all constraints and dual
+objective equality; actual integer optima found by enumeration.
+Originality not established; knapsack-cover cuts are standard. No
+unrestricted Millennium solution or Erdos #708 solution, no Lean
+certification, external acceptance or payout. Further research: prove
+a uniform integer transfer bound after arithmetic residual cuts, or
+generate a counterexample that forces a stronger formulation.
+Source for problem statement: https://www.erdosproblems.com/708

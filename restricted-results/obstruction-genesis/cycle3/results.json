@@ -1,0 +1,15 @@
+{
+  "synthetic": {
+    "tested": 500,
+    "strict_gaps": 3,
+    "fractional_odd_cycles": 3
+  },
+  "arithmetic": {
+    "tested": 300,
+    "attempts": 2193,
+    "strict_gaps": 6,
+    "unequal_or_multiple_demand_cases": 17
+  },
+  "translated_arithmetic_obstruction": 100,
+  "abstract_triangle_parameter_checks": 100
+}

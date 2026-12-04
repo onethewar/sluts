@@ -1,0 +1,117 @@
+AUTONOMOUS OBSTRUCTION GENERATOR TRANSCENDENCE — cycle III
+Research direction: BUGZ (pseudonym); AI-assisted derivation: ChatGPT
+Research date: 2026-12-04 (not notarized)
+
+Scope. Erdős #708, intended at-most statement: A consists of n distinct
+integers >=2, M=max A, I={x+1,...,x+M}, x>=0. D_p=v_p(product A),
+V_pi=min(v_p(x+i),D_p). All positions together cover D because the
+product of M consecutive integers is divisible by M!. Capping preserves
+all integer covers. The original 2n problem remains open.
+
+THEOREM 1 — Collective obstruction survives every single-row hull.
+A={2,3,5,7}, I={74,...,80}. Required prime demands all equal one.
+The only multiple of 7 is 77 and it is divisible by none of 2,3,5.
+No position is divisible by 30. Positions 75,78,80 cover respectively
+{3,5},{2,3},{2,5}. Thus integer optimum is 3: 77 is forced, and two
+other positions are necessary and sufficient. Fractional optimum is
+5/2: set x_77=1 and x_75=x_78=x_80=1/2, rest zero. Summing the three
+other prime rows gives 3<=2*sum_{i !=77} x_i, proving optimality.
+For a demand-one binary row with support J, the exact integer convex
+hull is {0<=x<=1, sum_{j in J} x_j>=1}. Indeed every vertex is binary:
+if two coordinates are fractional in J they can be perturbed oppositely;
+if exactly one is fractional, the integral RHS cannot be tight, hence
+it can be perturbed; outside J no fractional coordinate is extreme.
+Every single-row valid linear inequality, including every knapsack-cover
+cut, therefore holds at the fractional optimum. The gap survives even
+all single-row integer hulls simultaneously. The capped rows are unchanged
+under every nonnegative translation by 210, so this is an infinite
+arithmetic family. A valid multi-row rounded cut is sum_{i !=77} x_i>=2.
+
+THEOREM 2 — Exact integral and fractional b-matching equivalence.
+Let a finite binary covering matrix have at most two ones per column,
+nonnegative integral row demands D, and enough total row capacity.
+Create a multigraph with rows as vertices and one edge per two-one
+column; singleton columns are separate available positions. Ignore
+zero columns. Let m be the maximum cardinality of a subset of graph
+edges whose vertex degrees are at most D. Then integer cover optimum
+C=sum D-m. Let m_f be the maximum sum of fractional edge weights in
+[0,1] with weighted degrees <=D. The fractional covering optimum is
+C_f=sum D-m_f.
+Proof, integer and fractional together. Given any feasible cover x,
+allocate row credits y_pi in [0,x_i] on incident columns summing to D_p
+(individually feasible, and binary if x is binary). For each two-row
+column e=uv set z_e=min(y_ue,y_ve). These form a feasible b-matching.
+For each two-row column its total credits are <=x_e+z_e, and for each
+singleton they are <=x_i. Therefore sum D<=sum x+sum z<=sum x+m_f
+(or m for binary), giving the lower bound. Conversely, take a maximum
+b-matching z (fractional or integer), select its edge weights as initial
+x, with zero singleton weights. Each row p has residual demand
+D_p-sum_{e incident p}z_e >=0. Total unused row capacity is at least
+that residual, since total row capacity >=D_p. Process rows one by one,
+increasing selected weights on incident columns as needed to cover that
+row, never beyond one; later rows can only benefit from earlier increases.
+The total new expenditure is at most the sum of original deficits,
+sum D-2 sum z. Thus total cover cost <=sum D-sum z, as claimed.
+For integer weights choose whole positions, so all steps stay integral.
+This theorem handles unequal integer demands and repeated edge types.
+It is a standard b-matching-style reduction, not a novelty claim.
+
+THEOREM 3 — Odd-cycle rounding. Every vertex of the fractional b-matching
+polytope has weights in {0,1/2,1}; the fractional edges form vertex-disjoint
+odd cycles. Proof: consider a connected component of the graph of
+strictly fractional edges, with v vertices, e edges and t tight vertex
+constraints. At a vertex of the polytope, columns of the tight-constraint
+matrix restricted to fractional edges must be independent, or a nonzero
+null vector allows small positive and negative perturbations. Hence e<=t.
+A tight vertex must have at least two incident fractional edges because
+D and other incident edge weights are integers. Every nontight vertex in
+the component has at least one fractional edge. Thus 2e>=2t+(v-t), and
+e<=t forces v=t and e=t, with every degree two. This is a cycle (parallel
+edges can form a length-two cycle). Even cycles permit an alternating
+null perturbation and are excluded. On an odd cycle the two incident
+fractional weights sum to the integer one, forcing 1/2 throughout.
+Round each odd cycle to a maximum ordinary matching on its edges. This
+keeps the degree budget and loses exactly half an edge of objective per
+cycle. If c is the number of fractional cycles in an optimal vertex,
+then C<=C_f+c/2, in particular C<=C_f+floor(r/3)/2 for r rows. The
+integer lower bound is ceil(C_f). Disjoint triangles with unit demands
+attain the additive gap c/2 for arbitrary c. This last population is an
+abstract binary covering system, not claimed to be realizable as a
+disjoint union of arithmetic intervals in #708. The arithmetic family
+in Theorem 1 realizes one triangle and a forced singleton.
+
+THEOREM 4 — Exact maximum-savings reformulation for arbitrary capacities.
+For each position i, choose integer credits 0<=c_pi<=V_pi with
+sum_i c_pi<=D_p. Define savings S=sum_{i:sum_p c_pi>0}(sum_p c_pi-1).
+Then the integer optimum C=sum_p D_p-max S. Proof: take any credit
+allocation and select the positions with positive credits. Their actual
+valuations cover at least the allocated credits. For each deficient row,
+add positions with positive valuation until the deficit is gone; total
+capacity guarantees existence, and each new position reduces that row's
+positive integral deficit by >=1. At most sum D-sum credits extra
+positions are needed. Thus C<=sum D-S. Conversely, any minimum-cardinality
+cover allows credits totaling D_p on each row distributed among selected
+positions; if a selected position has no credits in this allocation,
+removing it still covers D, contradicting minimality. This allocation
+has savings sum D-C. Equality follows. This is an exact reformulation,
+not a reduction in general worst-case complexity. It includes both
+same-prime capacity aggregation and cross-prime coalescence.
+
+TESTS. verify.py: 500 generated binary multigraph covering systems,
+300 eligible randomly sampled arithmetic intervals (2193 attempts;
+17 have maximum demand >1), and 100 explicit translated arithmetic
+obstructions. Exact enumeration of both integer optima, independent LP
+solutions with rational primal/dual checks, exact equality C=sum D-m and
+C_f=sum D-m_f, fractional support odd-cycle and rounding checks.
+500/500 synthetic, 400/400 arithmetic cases pass. Strict gaps: 3/500
+synthetic, 6/300 randomly sampled eligible arithmetic, 100/100 explicit
+translations. Also 100 abstract triangle-family parameter identities.
+The arithmetic subset is heavily restricted and not representative.
+Theorem 4 is proved analytically, not newly computationally benchmarked.
+Theorem 2 is standard in spirit and the half-integrality argument is
+standard; no priority claim. No Lean certification or independent
+external review. Historical 10,984 and later checks are not rerun.
+No unrestricted Millennium solution, no unrestricted 2n theorem, no prize.
+Related literature: https://arxiv.org/abs/1606.08951 (aggregation cuts).
+Current problem status: https://www.erdosproblems.com/708 ;
+https://erdosproblems.ai/problems/708 (at-most interpretation).

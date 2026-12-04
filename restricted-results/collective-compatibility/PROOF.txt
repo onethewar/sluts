@@ -1,0 +1,111 @@
+AUTONOMOUS COLLECTIVE COMPATIBILITY GENESIS
+Research direction: BUGZ (pseudonym); AI-assisted mathematical derivation: ChatGPT.
+Research date: 2026-12-04 (not notarized).
+
+THEOREM 1. Unbounded row-convexification depth in actual Erdős #708 intervals.
+Fix k>=3 distinct odd primes p_1,...,p_k; let P=product p_i, L=P/min p_i.
+By Bertrand's postulate choose a prime M with L<M<2L<P. Put A={p_1,...,p_k,M}
+and I={1,...,M}. All demands are one, so valuations can be capped at one.
+The prime M forces selection of position M, which covers no small prime.
+No position in I covers all k small primes, since P>M. The k distinct
+positions b_i=P/p_i belong to I and cover precisely all small primes except
+p_i. Any two distinct b_i cover all small primes; hence the exact integer
+optimum is 3 including M.
+
+For 2<=r<=k, define Q_r as the intersection (in the common position variables
+x in [0,1]^M) of the exact convex hulls of the binary covers for each subset
+of at most r small-prime rows, together with x_M=1. The exact minimum of
+sum x_i on Q_r is
+  1+2k/(2k-r).
+For r=1 it is 1+k/(k-1).
+
+Proof of upper bound for r>=2: put x_M=1, x_(b_i)=alpha=2/(2k-r), and
+all other coordinates zero. For any set S of r small-prime rows construct
+a probability distribution over valid integer covers of those rows: choose
+{M,b_i} with probability alpha for every i outside S; choose {M,b_i,b_j}
+with probability alpha/(r-1) for every unordered pair i,j in S. The total
+probability is (k-r)alpha+r alpha/2=1. Each b_i has marginal alpha, and
+all sets cover S. This proves x belongs to the exact local convex hull,
+not just a relaxation by some cuts. Smaller S follow by restriction.
+
+Lower bound: for any S of r rows, every integer cover satisfies
+  sum_(b covering all S) 2 x_b +
+  sum_(b covering a nonempty proper subset of S) x_b >=2.
+Indeed, either a chosen position covers all S, or at least two nonempty
+positions are needed. By convexity this holds on Q_r. Sum over all
+binom(k,r) choices of S. Since any b!=M covers at most k-1 small primes,
+its coefficient is at most binom(k,r)+binom(k-1,r) (the number of S for
+which b covers any is at most binom(k,r), plus the number fully covered).
+The coefficient of M is zero. Thus sum_(b!=M) x_b >=
+2 binom(k,r)/(binom(k,r)+binom(k-1,r))=2k/(2k-r).
+For r=1 the ordinary unit-demand constraints summed over k primes yield
+(k-1) sum_(b!=M) x_b>=k; x_(b_i)=1/(k-1) attains it, as a mixture of
+singleton covers for each single row. This completes the proof.
+
+Consequence: for every r>=1 there is a real arithmetic instance for which
+exact convexification of every group of at most r small-prime rows fails
+to give the integer optimum. For r=k-1>=2 the gap is 2/(k+1). This is an
+obstruction to the row-local method, not a counterexample to g(n)<=2n;
+indeed n=k+1 and optimum 3. The example I starts at 1 and may be translated
+by multiples of P*M with the same binary divisibility supports. No
+assertion is made about unrestricted un-capped valuation LPs after translation.
+
+THEOREM 2. Exact collective compatibility on a join tree (standard gluing).
+A family of finite variable bags B_i is arranged on a tree with the running
+intersection property: bags containing any given variable form a connected
+subtree. For each i let L_i be its allowed assignments, and mu_i a probability
+distribution supported on L_i. Suppose adjacent bags have identical full
+marginal distributions on their intersection. Then there is a global joint
+distribution supported on assignments satisfying all bags, with bag marginals
+mu_i. Proof: root the tree and glue children one at a time. The intersection
+of the new child with all previous bags is precisely its intersection with
+its parent, by running intersection. Condition on this separator and sample
+new variables from the child conditional distribution. Separator atoms of
+probability zero are never sampled; any definition there is immaterial.
+Induction preserves every existing marginal and creates the desired child
+marginal. Thus all bag constraints hold almost surely. The converse follows
+by taking marginals of any global distribution. QED.
+
+Corollary for weighted valuation covering: take each prime row as a bag of
+position variables with positive capacity in that row. If these bags admit
+a join tree, optimize a linear selection objective using distributions over
+row-feasible binary assignments and exact separator marginal equality. This
+extended LP has precisely the same optimum as the integer problem (indeed
+its projection is the integer feasible convex hull). If adjacent separator
+sizes are at most one, equality of coordinate expectations is already full
+separator marginal agreement. Thus merely intersecting the individual
+row convex hulls is exact in that special case. For bounded bag size the
+extended formulation has polynomial size. This does not imply that general
+arithmetic row supports admit a join tree or bounded bag size. The gluing
+mechanism is standard in graphical models and constraint satisfaction.
+
+THEOREM 3. Arbitrarily large minimal cycle obstructions to marginal gluing.
+For k>=3 binary variables require x_i=x_(i+1) along the first k-1 edges,
+and x_k != x_1 on the final edge. Every proper subset of constraints is
+satisfiable (a forest, with each connected component assigned by propagation).
+The full set is impossible. The uniform distribution on the two allowed
+assignments on each edge has the same uniform single-variable marginals
+on every overlap. This proves full local overlap agreement without running
+intersection is insufficient, even when each bag is size two. This is a
+standard parity-cycle construction, not a P vs NP lower bound.
+
+EXECUTION. verify.py uses exact Fraction arithmetic to check the mixture
+weights, local coverage, marginal identities and summed-cut bound for k=3..10,
+r=2..k. It enumerates all positions for k=3..5 and independently solves LPs
+on the support masks for those cases using SciPy HiGHS (numerical cross-check,
+not the source of the exact proof). tree_verify.py compares an extended LP
+with exhaustive integer optimization on 100 seeded synthetic weighted
+coverage systems with singleton separators. It checks exact two-bag gluing
+on 100 seeded distributions with two-variable separators, and checks parity
+cycle obstructions for k=3..12. See JSON outputs for counts. Historical
+results preserved as prior records, not re-executed in this cycle.
+
+TRANSFER STATUS. Theorems 1 and 2 apply to the actual valuation-cover setting,
+with Theorem 2 conditional on a join tree. Theorem 3 supplies a negative
+control for the SAT and finite statistical-model clones. No Hodge, RH, BSD,
+Navier-Stokes, Yang-Mills or Poincare theorem is newly proved by this cycle.
+The unrestricted Erdős objective remains unresolved. Originality of the
+explicit arithmetic hierarchy family not established; local convexification,
+cover inequalities, join trees and parity obstructions are established tools.
+No Lean verification, external referee acceptance, new prize solution or payout.
+Source for prize statement and current status: https://www.erdosproblems.com/708

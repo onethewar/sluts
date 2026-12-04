@@ -1,0 +1,457 @@
+{
+  "counts": {
+    "matrix_pencils": 220,
+    "crt_prime_rows": 200,
+    "crt_instances": 25,
+    "exact_capped_lp": 38,
+    "integer_optima": 38,
+    "sat_width_families": 12,
+    "sat_assignments": 32760
+  },
+  "crt_examples": [
+    {
+      "n": 2,
+      "M": 1013,
+      "H": 1,
+      "fractional": "2",
+      "integer": 2,
+      "capped_fractional": 2,
+      "x_digits": 13
+    },
+    {
+      "n": 2,
+      "M": 1013,
+      "H": 2,
+      "fractional": "1",
+      "integer": 2,
+      "capped_fractional": 2,
+      "x_digits": 19
+    },
+    {
+      "n": 2,
+      "M": 1013,
+      "H": 2,
+      "fractional": "1",
+      "integer": 2,
+      "capped_fractional": 2,
+      "x_digits": 19
+    },
+    {
+      "n": 2,
+      "M": 1013,
+      "H": 4,
+      "fractional": "1/2",
+      "integer": 2,
+      "capped_fractional": 2,
+      "x_digits": 31
+    },
+    {
+      "n": 2,
+      "M": 1013,
+      "H": 100,
+      "fractional": "1/50",
+      "integer": 2,
+      "capped_fractional": 2,
+      "x_digits": 608
+    },
+    {
+      "n": 3,
+      "M": 1019,
+      "H": 1,
+      "fractional": "3",
+      "integer": 3,
+      "capped_fractional": 3,
+      "x_digits": 19
+    },
+    {
+      "n": 3,
+      "M": 1019,
+      "H": 2,
+      "fractional": "3/2",
+      "integer": 3,
+      "capped_fractional": 3,
+      "x_digits": 28
+    },
+    {
+      "n": 3,
+      "M": 1019,
+      "H": 3,
+      "fractional": "1",
+      "integer": 3,
+      "capped_fractional": 3,
+      "x_digits": 37
+    },
+    {
+      "n": 3,
+      "M": 1019,
+      "H": 6,
+      "fractional": "1/2",
+      "integer": 3,
+      "capped_fractional": 3,
+      "x_digits": 64
+    },
+    {
+      "n": 3,
+      "M": 1019,
+      "H": 100,
+      "fractional": "3/100",
+      "integer": 3,
+      "capped_fractional": 3,
+      "x_digits": 912
+    },
+    {
+      "n": 5,
+      "M": 1031,
+      "H": 1,
+      "fractional": "5",
+      "integer": 5,
+      "capped_fractional": 5,
+      "x_digits": 31
+    },
+    {
+      "n": 5,
+      "M": 1031,
+      "H": 2,
+      "fractional": "5/2",
+      "integer": 5,
+      "capped_fractional": 5,
+      "x_digits": 46
+    },
+    {
+      "n": 5,
+      "M": 1031,
+      "H": 5,
+      "fractional": "1",
+      "integer": 5,
+      "capped_fractional": 5,
+      "x_digits": 91
+    },
+    {
+      "n": 5,
+      "M": 1031,
+      "H": 10,
+      "fractional": "1/2",
+      "integer": 5,
+      "capped_fractional": 5,
+      "x_digits": 166
+    },
+    {
+      "n": 5,
+      "M": 1031,
+      "H": 100,
+      "fractional": "1/20",
+      "integer": 5,
+      "capped_fractional": 5,
+      "x_digits": 1520
+    },
+    {
+      "n": 10,
+      "M": 1061,
+      "H": 1,
+      "fractional": "10",
+      "integer": 10,
+      "capped_fractional": 10,
+      "x_digits": 61
+    },
+    {
+      "n": 10,
+      "M": 1061,
+      "H": 2,
+      "fractional": "5",
+      "integer": 10,
+      "capped_fractional": 10,
+      "x_digits": 91
+    },
+    {
+      "n": 10,
+      "M": 1061,
+      "H": 10,
+      "fractional": "1",
+      "integer": 10,
+      "capped_fractional": 10,
+      "x_digits": 332
+    },
+    {
+      "n": 10,
+      "M": 1061,
+      "H": 20,
+      "fractional": "1/2",
+      "integer": 10,
+      "capped_fractional": 10,
+      "x_digits": 634
+    },
+    {
+      "n": 10,
+      "M": 1061,
+      "H": 100,
+      "fractional": "1/10",
+      "integer": 10,
+      "capped_fractional": 10,
+      "x_digits": 3045
+    },
+    {
+      "n": 20,
+      "M": 1123,
+      "H": 1,
+      "fractional": "20",
+      "integer": 20,
+      "capped_fractional": 20,
+      "x_digits": 122
+    },
+    {
+      "n": 20,
+      "M": 1123,
+      "H": 2,
+      "fractional": "10",
+      "integer": 20,
+      "capped_fractional": 20,
+      "x_digits": 182
+    },
+    {
+      "n": 20,
+      "M": 1123,
+      "H": 20,
+      "fractional": "1",
+      "integer": 20,
+      "capped_fractional": 20,
+      "x_digits": 1272
+    },
+    {
+      "n": 20,
+      "M": 1123,
+      "H": 40,
+      "fractional": "1/2",
+      "integer": 20,
+      "capped_fractional": 20,
+      "x_digits": 2483
+    },
+    {
+      "n": 20,
+      "M": 1123,
+      "H": 100,
+      "fractional": "1/5",
+      "integer": 20,
+      "capped_fractional": 20,
+      "x_digits": 6114
+    }
+  ],
+  "capped_gap": {
+    "A": [
+      2,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      14
+    ],
+    "x": 3309,
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "D": [
+      6,
+      5,
+      2,
+      1
+    ],
+    "V": [
+      [
+        1,
+        0,
+        4,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "primal": [
+      "0",
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1/2",
+      "0",
+      "0"
+    ],
+    "dual": [
+      "1/8",
+      "1/4",
+      "3/4",
+      "5/8"
+    ],
+    "f": "4",
+    "K": 5
+  },
+  "cuts": {
+    "count": 62,
+    "optimum": "5",
+    "primal": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    "nonzero_dual": [
+      {
+        "row": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "rhs": 1,
+        "weight": "1"
+      },
+      {
+        "row": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "rhs": 1,
+        "weight": "1"
+      },
+      {
+        "row": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rhs": 1,
+        "weight": "1"
+      },
+      {
+        "row": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "rhs": 2,
+        "weight": "1"
+      }
+    ],
+    "integer_feasible_subsets": 2288,
+    "all_subsets_checked": 16384
+  }
+}
