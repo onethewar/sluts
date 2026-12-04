@@ -1,0 +1,90 @@
+ERDOS #708 — MINIMAL PRIME-PROFILE NORMAL FORM
+Research direction: BUGZ (pseudonym); AI-assisted derivation: ChatGPT.
+Research date: 2026-12-03 (not a notarized timestamp).
+
+Scope: A finite nonempty set A of distinct integers >=2, M=max A,
+I_x={x+1,...,x+M}, x>=0. Let tau(A,x) be the least number of positions
+whose integer product is divisible by Q=product(A). The objective is
+sup_A,x tau(A,x)<=2|A|, in the intended at-most formulation.
+
+THEOREM. For each p|Q put D=v_p(Q), k=floor(log_p M), q=p^k.
+Define a local profile to be the M-tuple of valuations capped at D.
+The componentwise minimal profiles among all x>=0 are exactly:
+(1) If D<=k, the p^D profiles obtained by x modulo p^D.
+(2) If D>k, for each x modulo q take the vector capped at k.
+    If fewer than p positions have value k, retain that vector.
+    If exactly p positions have value k, retain p vectors, each obtained
+    by raising precisely one of those positions to k+1.
+All retained profiles are attainable and pairwise incomparable. The count
+for (2) is q+(p-1)*max(0,M-(p-1)*q). Thus every prime profile needed for
+worst-case covering has entries <=min(D,k+1).
+
+PROOF. For (1), all capped valuations depend on x mod p^D. The sets of
+positions with value D are nonempty and disjoint for distinct residues,
+so no distinct profiles dominate one another. For (2), a fixed residue
+mod q determines all valuations below k and the nonempty set J of
+positions divisible by q. These positions occur q apart and their
+quotients by q are consecutive; t=|J|<=p since M<p*q. Varying the lift
+of x modulo p*q shifts the quotients through all residues mod p. If t<p,
+a lift exists avoiding zero quotients mod p entirely. Its profile is
+componentwise <= every profile with the same x mod q. If t=p, exactly one
+of the quotients must be zero mod p; any chosen position can be that one.
+If necessary, choose a further lift mod p^2*q to avoid divisibility by
+p^2*q at that position. This attains the vector raised by exactly one.
+Every actual profile dominates one of these vectors. Distinct raised
+vectors are incomparable, as are profiles from different residues mod q,
+whose nonempty sets J are disjoint. Counting phases with t=p gives
+max(0,M-(p-1)*q), by the quotient-remainder formula for counts of
+multiples in M consecutive positions. This proves the count. QED.
+
+COROLLARY (exact global worst-case normal form).
+Take the Cartesian product of the minimal local profile sets over all
+p|Q. For any tuple V, let T(V) be the minimum size of a set S of offsets
+such that sum_{i in S} V[p,i]>=D_p for each p. Then
+   max_{x>=0} tau(A,x) = max_V T(V).
+Proof: each actual interval dominates a retained profile tuple, so its
+optimum cannot be larger. Conversely each tuple can be realized by
+simultaneous prime-power congruences, using CRT and a nonnegative lift.
+The local constructions use moduli that are powers of different primes.
+The realized capped valuations are the specified tuple, giving equality.
+All intervals have total valuation capacity >= demand because their full
+product is divisible by M!, which is divisible by Q. QED.
+
+The exact-optimum periodic modulus Q is sufficient, not necessarily least.
+The previous lcm(A) periodicity theorem concerned factor-assignment
+certificates, not exact optimization. Example A={2,4}, lcm=4: I_0={1,2,3,4}
+needs two positions for Q=8, but I_4={5,6,7,8} needs one. This difference
+occurs even though both interval starts are congruent modulo lcm(A).
+
+COMPUTATION. verify.py checks minimal local profiles independently by
+full enumeration modulo p^D whenever M<=30 and p^D<=4096, with
+1<=D<=v_p(M!). It then evaluates exact global worst-case cover size for
+all 2047 nonempty input sets A subset {2,...,12} using mask intersections.
+Each prime profile induces the bitset of all subsets of positions that
+satisfy its demand. Intersecting bitsets across primes gives the exact
+feasible subsets. Identical bitsets and intermediate intersections are
+merged losslessly. The first set bit in cardinality-sorted subset order
+identifies the optimum. The 14,876,211 profile tuples are represented
+by these intersections, not necessarily processed individually. For each
+input with Q<=1000, direct integer-product enumeration over all x mod Q
+independently agrees with the worst-case answer.
+
+Every input set tested has worst-case optimum <= |A| (2047/2047),
+with equality for 1393/2047 sets. In particular the 2n condition holds
+for every such A and every interval. The stronger n-bound is only a
+bounded-M theorem, not a general g(n) result.
+Example A={2,3,4,5,6,8,9,10,12}: Q=6,220,800; the minimal profile counts
+are 12,9,5 for p=2,3,5 respectively, giving 540 tuples, 11,520x fewer
+cases than enumerating the full sufficient period. This compares case
+counts, not measured speed or improvement over an optimized prior solver.
+
+LIMITATIONS. Originality not established; finite normal forms and capped
+valuation DP already occur in related research. The exact minimal-profile
+formula is derived here, but no priority claim is made. The large-M
+2n result is reported by Chen and has not been independently checked here.
+Unrestricted n and M remain unresolved. Previous coalescence results are
+preserved as historical artifacts, not rerun. No Lean certification,
+external submission, award or prize eligibility is asserted.
+Sources: https://www.erdosproblems.com/708 ;
+https://erdosproblems.ai/wiki/problems/integer_sequences/E0708/claims/2026_09_05_chen ;
+https://aixiv.online/problems/erdos-708 .

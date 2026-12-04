@@ -1,0 +1,117 @@
+ERDOS #708 — RANKED BLOCKS AND OVERLAPPING PAIR ANCHORS
+Research direction: BUGZ (pseudonym); AI-assisted derivation: ChatGPT.
+Research date: 2026-12-03 (not notarized).
+
+Problem. For n distinct integers A in [2,M], M=max A, and a positive
+interval I of length M, find B subset I with |B|<=2n and product(A)
+dividing product(B). Negative intervals reflect and intervals containing
+zero are trivial. The unrestricted problem remains open.
+
+THEOREM 1 (ranked block anchors). For each prime p dividing product(A),
+write e[p,j] for the j-th largest positive p-valuation in A, r[p] for
+its count, and e[p,j]=0 for j>r[p]. Partition the primes into blocks C.
+Put d[C,j]=product_{p in C} p^e[p,j]. If 0<=t[C]<=max_{p in C}r[p]
+and j*d[C,j]<=M for every 1<=j<=t[C], then every I has a product cover
+of size at most
+  sum_C (t[C]+sum_{p in C} max(0,r[p]-t[C])).
+Proof: choose distinct multiples of d[C,j] within C for j=1,...,t[C].
+At least floor(M/d[C,j])>=j multiples are available. For each p in C,
+use the first min(t[C],r[p]) anchors as its initial distinct representatives.
+For j=t[C]+1,...,r[p], at least j members of A are divisible by p^e[p,j],
+so I also has at least j multiples of that power. Excluding the j-1
+representatives already assigned to p leaves an available multiple.
+Taking the union of all representatives counts each p-requirement at
+most once per position. Different primes can reuse positions without
+conflict. The cardinality bound follows by counting anchor and repair
+slots, and the valuation sums prove divisibility. QED.
+
+The optimal admissible prefix for each block minimizes its displayed
+cost: the change upon increasing t by one is 1 minus the number of
+primes with r[p]>t, which is nonpositive up to max r[p]. Subset DP finds
+the minimum over all partitions of the relevant primes. This is exact
+optimization of this sufficient certificate, not of unrestricted cover size.
+
+Example: all 20 triples of distinct primes from {11,13,17,19,23,29}.
+M=12673; each prime appears 10 times. Blocks {11,29},{13,23},{17,19}
+have constant anchors 319,299,323 with t=10. Hence 30 picks suffice
+in every interval (2n=40). Prior single-modulus certificate bound 50.
+
+THEOREM 2 (overlapping pair anchors, squarefree inputs). For squarefree
+A, r[p]=#{a in A:p|a}. Assign nonnegative integer weights w[p,q] to
+unordered pairs of distinct relevant primes, with incident weight at
+p at most r[p]. For every edge pq of positive weight, require
+ floor(M/(p*q)) >= w[p,q]
+   + sum_{s != p,q} (min(w[p,s],ceil(M/(p*q*s)))
+                    +min(w[q,s],ceil(M/(p*q*s)))).
+Then every interval admits a cover of size at most
+  sum_p r[p] - sum_{p<q} w[p,q].
+Proof: process positive-weight pairs in any order. For pq, previously
+chosen positions for ps or qs conflict only when they are also divisible
+by p*q*s; their overlap with the multiples of pq is at most the indicated
+minimum. The union bound leaves at least w[p,q] available multiples.
+Select that many distinct multiples. All assigned representatives at
+any one prime are now distinct. Disjoint-prime edges may reuse positions.
+For each p, complete its deficit to r[p] distinct multiples using the
+fact floor(M/p)>=r[p], since A consists of distinct integers <=M.
+Repair selections need not avoid representatives at other primes.
+The number of anchor slots is sum w and the number of repair slots is
+sum r - 2 sum w. Taking their union proves the bound and the required
+valuation inequalities. QED.
+
+COROLLARY (explicit triple-family test). Let P be r>=4 primes, A all
+C(r,3) distinct triple products. Put n=C(r,3), h=C(r-1,2), M=product
+of three largest primes, L=third largest prime, U=ceil(M/product of
+three smallest primes). Every pair has at least L multiples and every
+triple at most U multiples in any I. Uniform weight t=floor((r-2)/2)
+works if L>=t+2(r-2)U. Each incident weight is at most h. Resulting
+size <=3n-C(r,2)t<=2n, since t>=(r-2)/3 for r>=4.
+If r is even, uniform weights fill every prime demand exactly and the
+bound is 3n/2. If r=1 mod 4, label primes cyclically 0,...,r-1 and use
+weight t+1 on edges of cyclic distance <=(r-1)/4, weight t otherwise.
+Each vertex receives (r-1)/2 additional units, so the weighted degree
+is h. Under the slightly stronger condition L>=t+1+2(r-2)U, the
+same proof gives |B|<=3n/2 exactly. This is an all-interval statement.
+
+THEOREM 3 (fixed block obstruction, overlapping repair). Take all
+457 primes in [4000,8000] and form all triple products. Independent
+trial division and SymPy give the same prime list. n=15803060,
+M=506067307309, h=103740, L=7951, U=8. For any fixed block of size
+s>=2, the permissible prefix t is at most c=floor(M/(two smallest
+primes' product))=31597. Indeed, every ranked modulus in this block
+is the same product of its primes for j<=h, so t*modulus<=M. Thus
+its saving relative to s*h is (s-1)*t <= (s-1)*c. Across all blocks
+total saving <=(r-1)*c=14408232. Every ranked-block certificate has
+bound >=3n-14408232=33000948>2n=31606120. This obstructs the certificate,
+not the underlying conjecture or actual possible performance of a
+particular choice of representatives. On the other hand, the balanced
+pair construction has t=227, maximum edge weight 228 and slack
+7951-228-2*455*8=443. Every prime receives exactly h units. Hence
+there is a cover of at most 23704590=3n/2 in EVERY interval. No
+enumeration of all input triples or intervals is needed for this theorem.
+QED.
+
+EXECUTED TESTS. verify.py uses 350 distinct seeded factor-rich input
+populations (products of 2, 3 or 4 primes from four six-prime pools).
+Prime-only bound succeeds on 119/350; best single ranked block plus
+prime singles on 228/350; optimal partition on 350/350. These baselines
+are not the older optimized single-modulus certificate. Direct integer
+product checks: 1050 for rich samples, 4 for explicit hard example,
+511 for all nonempty A subset {2,...,10}, total 1565. pair_verify.py
+checks 864 interval witnesses across 288 eligible smaller triple
+families and 72 balanced-weight witnesses across 24 families. Total
+2501 direct product checks. Both programs also verify their own bounds.
+Dense example: only parameters and weighted degrees checked, not explicit
+15-million-element construction. All calculations are reproducible,
+not independent external mathematical review. Tests do not prove 2n.
+
+SCOPE AND PRIOR ART. Earlier certificates retained unchanged, not rerun.
+Related narrow-band k-prime-product asymptotic results and LP approaches
+already reported (below); no originality claim for these sufficient
+conditions or their applications. The general case of prime powers,
+unequal demands and dense overlapping anchor populations is unresolved
+by Theorem 2; Theorem 1 supports prime powers but has its own limitations.
+No unrestricted proof, Lean certification, submission or payout.
+Sources: https://www.erdosproblems.com/708
+https://aixiv.science/abs/aixiv.261127.000002
+https://erdosproblems.ai/wiki/problems/integer_sequences/E0708/claims/2026_09_05_chen
+https://isitsolved.com/journal/2612.00762/erdos-708-unconditional-lower-bound-g-n-2n-sqrt-6n-and
