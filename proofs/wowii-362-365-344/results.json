@@ -1,0 +1,15 @@
+{
+  "networkx": "3.6.1",
+  "counts": {
+    "trees": 5445,
+    "independent_brute": 434,
+    "362": 5445,
+    "diameter_strengthening": 5445,
+    "365": 5445,
+    "degree2_strengthening": 5445,
+    "344": 5445,
+    "332_control": 5445,
+    "extremal_family": 100
+  },
+  "violations": 0
+}
