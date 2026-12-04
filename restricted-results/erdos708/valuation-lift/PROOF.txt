@@ -1,0 +1,168 @@
+ERDOS #708 — AGGREGATE VALUATION LAYERS AND REFINEMENT EXPENDITURE
+Founding research direction: BUGZ (pseudonym)
+AI-assisted mathematical derivation: ChatGPT
+Research date: 2026-12-04 (not a notarized timestamp).
+
+PROBLEM. Let A be a set of n distinct integers >=2, M=max A, and I a
+positive interval of M consecutive integers. Seek B subset I of size
+<=2n with product(A) dividing product(B). Intervals containing zero are
+trivial for an at-most formulation; entirely negative intervals reflect.
+The stronger exact 2n upper-bound objective is used here, rather than
+claiming a resolution of the historical asymptotic question. Write g(A)
+for the maximum, over positive interval starts, of minimum cover size.
+
+THEOREM 1. Exact layer identity and aggregate completion.
+Fix p, let D_p=sum_{a in A} v_p(a), and for j>=1 put
+ N_j=number of multiples of p^j in I,
+ L_j=number of multiples of p^j in an already selected set S subset I.
+If t<=|I\S|, the maximum total p-valuation of S with t added positions is
+ F_p(t)=sum_{j>=1} min(N_j,L_j+t).
+Proof: choose the t largest p-valuations in I\S (ties arbitrary).
+For each j, the nested set of positions at valuation >=j gains exactly
+min(t,N_j-L_j) elements. Sum its resulting size over j; the sum counts
+valuation with multiplicity. No selection of t positions can exceed
+that layer bound, so the identity is exact. For t>|I\S| use all remaining
+positions, which gives the same formula. QED.
+
+COROLLARY 1 (interval-independent completion). Set
+ H_j=floor(M/p^j), and let l_j be any guaranteed lower bound for L_j.
+Use finitely many layers 1<=j<=floor(log_p M) and define
+ t_p=min{t>=0: sum_j min(H_j,l_j+t)>=D_p}.
+Every interval can be covered using S plus at most sum_p t_p additions.
+Proof: N_j>=H_j; the exact layer identity is monotone in N_j,L_j.
+The defining minimum exists since sum H_j=v_p(M!)>=D_p (A is a subset
+of {1,...,M}). Choosing the top t_p missing valuations separately for
+each prime, then taking the union, guarantees all prime demands.
+It is permissible to reuse positions across primes. QED.
+
+If m_{p,j}=#{a in A:p^j|a}, then m_{p,j}<=H_j and D_p=sum_j m_{p,j}.
+The prior rank-token repair bound is r_p=max(0,max_j(m_{p,j}-l_j)).
+Since min(H_j,l_j+r_p)>=m_{p,j}, we have t_p<=r_p. Thus the aggregate
+bound is never worse than rank completion with the same guaranteed
+layer information. It can be strictly better: four original exponent-1
+requirements for p=2 can be discharged by one multiple of 16 if M>=16.
+Original token identity is not a constraint in the divisibility problem.
+
+For any finite collection of seed moduli C, choose S to be the union
+of all their multiples in I. Then |S|<=sum_{d in C} ceil(M/d). For p,j,
+let U be the distinct moduli lcm(d,p^j), d in C, deleting redundant
+multiples of other moduli. A safe lower bound l_j is the maximum of
+  max_{u in U} floor(M/u),
+  sum_{u in U} floor(M/u)-sum_{u<v in U} ceil(M/lcm(u,v)),
+  0.
+This is a direct Bonferroni union bound. Empty U gives 0. Combine with
+Corollary 1. These are upper certificates, not exact global optima.
+
+COROLLARY 2 (anchor-layer composition). Suppose a multiset of anchors
+has a conflict-free assignment as in the inherited hypergraph theorem:
+anchors sharing a prime use distinct positions. For each prime and
+level, take l_j=sum_{d:p^j|d} w_d. Then the anchor positions and the
+aggregate repair above give |B|<=sum_d w_d+sum_p t_p. This is no larger
+than the old token-repair bound R-S for token-compatible schedules,
+because the remaining number of tokens at p is an admissible repair
+count r and each layer has m_{p,j}-l_j<=r. In the new theorem, initial
+anchor exponent tokens need not match original input exponent tokens.
+What matters is the guaranteed capacity of the actual selected positions.
+The current experiment tests the seed-union specialization, not an
+optimizer over arbitrary conflict-free anchor schedules.
+
+THEOREM 2. Common-divisor lift.
+Let c divide every a in A, and let A'={a/c:a in A,a/c>1}. Then
+ g(A)<=max(n,g(A')), with g(empty)=0.
+Proof: I contains exactly M/c consecutive multiples of c (c divides M).
+Their quotients form an interval of length M/c. If A' is nonempty,
+max A'=M/c. Apply any product-cover certificate for A' and pad the
+chosen quotient set to at least n positions if necessary. This is
+possible since distinctness gives n<=M/c. Multiplying every chosen
+quotient by c now supplies c^n times the required quotient product.
+The number chosen is at most max(n,g(A')). If A' is empty, then A is
+{c} and a single multiple suffices. QED.
+This lift can be applied separately to input groups with disjoint prime
+supports, using subintervals of the original length M; their covers may
+reuse positions without compromising divisibility. We do not claim this
+basic scaling observation is novel.
+
+THEOREM 3. Input-specific cubic refinement bound.
+Let n_3 be the number of inputs having exactly three distinct prime
+factors, and n_4 the number having at least four. Let K=n_3+2*n_4.
+If M>=K^3, then a pure-peeling full-factorization refinement is obtainable
+with at most n binary splits. Thus L(A)<=n and g(A)<=2n in this region.
+Proof: Treat omega<=2 inputs as one or two single-prime-power obligations,
+using at most one split per input. For omega=3, isolate the largest of
+its three full prime-power components; the remaining pair has product
+<=a^(2/3)<=M^(2/3), and there is at most one composite anchor. For
+omega>=4, partition the full prime-power components into at most two
+coprime pieces, both having size <=M^(2/3) unless a piece is a singleton.
+To see existence: if a<=M^(2/3), any split works. If a>M^(2/3) and some
+component q>=M^(1/3), isolate q; its complement is <=M^(2/3), and q
+is a singleton irrespective of size. Otherwise all components are
+<M^(1/3); multiply components until first reaching M^(1/3). The resulting
+piece is <M^(2/3), and its complement is <=M^(2/3). The process ends with
+nontrivial pieces since a>M^(2/3). There are now at most K composite
+anchor slots, every modulus d<=M^(2/3). As K<=M^(1/3), each anchor has
+at least K available multiples in any I. Assign all anchor slots to
+globally distinct positions greedily. Within the inherited grouped
+peeling test, the collision expenditure is at most the number of earlier
+slots, so any grouping/order is certified. Extend the partial token
+matchings at individual primes as before. The total number of slots
+and singleton repair obligations is at most 2n, since every original
+input was split at most once. QED.
+
+The more precise sufficient rank criterion used in the code is to sort
+composite anchor moduli d_1>=...>=d_m with multiplicities and require
+j*d_j<=M for all j. The same greedy proof certifies those schedules even
+when M<K^3. This theorem refines the form of the previously reported
+large-maximum 8n^3 sufficient condition. Original priority is not
+established; the general large-M construction is not claimed new.
+
+EXECUTED TESTS.
+verify.py: fixed seed 7081204; 180 distinct synthetic populations,
+with 4--7 distinct prime factors per member, 6--16 inputs, including
+common-prime populations and higher prime powers. Same seed candidate
+pool used for rank and aggregate comparisons: no seed, single moduli,
+and selected pairs among the eight best single seeds ranked by aggregate
+bound. This is not globally optimal seed search. Independent rank tokens
+alone certify 0/180 within 2n; best rank seed 42/180; aggregate no seed
+180/180; best aggregate seed 180/180; gcd lift or direct aggregate
+180/180. Sum of selected-cardinality upper bounds for these methods:
+10003, 4508, 2493, 2408, 2245 respectively (ordered as independent tokens,
+rank seed, aggregate no seed, aggregate seed, gcd lift or aggregate).
+Aggregate seed strictly improves rank seed in 180/180. Gcd lift improves
+aggregate seed in 67/180. All 180 satisfy the input-specific cubic
+threshold and the more precise one-split rank certificate. Hence they
+are not a genuinely hard unrestricted frontier. Direct integer product
+witnesses: 540 aggregate, 246 gcd lift, 540 one-split, all passed.
+Exact layer identity: 44,393 comparisons against direct sorted valuation
+sums on small intervals; all passed.
+
+dense.py: 48 separate complete k-subset-product families from four prime
+ranges, r=8,11,14 and k=3,4,5,6. 28/48 fail the new cubic threshold;
+all 48 satisfy the more precise one-split rank certificate and independent
+aggregate valuation bound <=2n. 96 direct aggregate witnesses passed.
+These are structured tests, not random samples of arbitrary A.
+Total direct product witnesses across both scripts: 1422; separate from
+layer identities, and not necessarily disjoint problem instances.
+
+ADVERSARIAL LIMIT. The inherited family of all triple products of the
+457 primes between 4000 and 8000 has n=15803060, M=506067307309 and
+D_p=103740 for every prime. Direct parameter calculation (trial-division
+prime enumeration, no enumeration of the 15.8 million input members)
+shows sum_p t_p=40085139 in the independent no-seed aggregate bound,
+above 2n=31606120. The inherited overlapping-anchor result certifies
+23704590=1.5n for this family. Thus independent aggregate layers alone
+do not close the conjecture. A failed certificate does not imply a
+counterexample to the conjecture or to the universal split-cost bound.
+
+PRESERVATION. The previous 600/600 benchmark and 74,490/74,490 direct
+checks, prior analytic results, and prior archives are retained as
+historical results; they were not rerun here. The new benchmark is
+separate; do not report its counts as gains on the old denominator.
+
+REMAINING OBJECTIVE. Obtain a universal upper bound on the joint cost
+of overlapping anchors and aggregate repair, or show all inputs have
+a certified <=n-split refinement. Neither follows from these tests.
+The theorem supplies a stronger sufficient mechanism; no unrestricted
+proof, priority verification, Lean certification, external submission,
+or payout is asserted. Literature: https://www.erdosproblems.com/708 ;
+https://erdosproblems.ai/wiki/problems/integer_sequences/E0708/claims/2026_09_05_chen ;
+https://aixiv.science/abs/aixiv.261127.000002 .
