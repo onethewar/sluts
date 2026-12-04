@@ -1,0 +1,90 @@
+                      Support vertices and total domination:
+                           two Graffiti.pc conjectures
+              BUGZ (research direction); AI-assisted derivation using ChatGPT
+
+                                           December 3, 2026
+
+                                                 Abstract
+          We give an elementary proof candidate for Written on the Wall II Conjecture 381, with
+      a sharp strengthening valid for connected graphs with leaves. Conjecture 342 follows from a
+      previously established total-domination inequality. We distinguish new derivations from original
+      priority and record an independent rederivation of Conjecture 315, for which prior work exists.
+
+
+1    Support-neighborhood isolates (Conjecture 381)
+All graphs are finite and simple. Let G be connected ofSorder at least three, with at least one leaf.
+Write S for the vertices adjacent to leaves, N (S) = s∈S NG (s), I for the isolates of G[N (S)],
+d = maxs∈S degG (s), and g = γt (G) for the minimum size of a set D such that every vertex has a
+neighbor in D. In particular d ≥ 2 and g ≥ 2. The posted Conjecture 381 in [1] asserts |I| ≤ (d−1)g
+for trees, with ∆(S) interpreted as maximum original-graph degree over S.
+Theorem 1. Under these definitions,
+                                        |I| ≤ (d − 1)(g − 1) + 1.
+The bound is sharp for every pair of integers d, g ≥ 2, even among trees.
+Proof. Choose a minimum total dominating set D. Every leaf forces its unique neighbor into D,
+so S ⊆ D. Each support vertex has a neighbor in D, hence at most d − 1 neighbors outside D.
+Counting their union gives |I \ D| ≤ (d − 1)|S|. A vertex in S ∩ N (S) has a neighbor in S ∩ N (S),
+so I ∩ S = ∅. Therefore
+                       |I| ≤ (d − 1)|S| + g − |S| = (d − 1)g − (d − 2)(g − |S|).
+If I is nonempty, take x ∈ I and a support neighbor s. The isolation of x in G[N (S)] implies
+s∈ / N (S), so s has no support neighbor. Total domination of s requires some vertex of D \ S. Thus
+g − |S| ≥ 1, yielding the assertion. If I is empty the assertion is immediate.
+     For sharpness, take a vertex z joined to g − 1 distinct vertices si , and attach d − 1 new leaves to
+each si . The support set is precisely the si , including when g = 2 (then z is another leaf). These
+vertices have degree d and form an independent set. Every total dominating set contains all si and
+at least one other vertex, and {z} ∪ S is a total dominating set. Thus its total domination number
+is g. The neighborhood union consists of z and the (g − 1)(d − 1) attached leaves, all isolated in
+its induced subgraph. This attains the bound.
+   The conjecture follows since (d − 1)(g − 1) + 1 ≤ (d − 1)g. If instead N (S) means only neighbors
+outside S, the original conjecture still follows from the first counting inequality and I ∩ S = ∅, but
+the sharper statement is made only for the union convention. The conjecture’s notation ∆(S) is
+not explicitly defined in its entry; the intended convention should be confirmed with the curator.
+
+                                                     1
+
+2    Annihilation number (Conjecture 342)
+For a tree T on n > 2 vertices let q denote the number of isolates of T [S]. The annihilation number
+A(T ) is the largest number of smallest degrees whose sum does not exceed |E(T )|. The established
+inequality recorded as Conjecture 332 in [1] is γt (T ) ≤ (n + q)/2. We use this previously proved
+result, not an independent proof of it.
+Corollary 1 (Conjecture 342). γt (T ) ≤ A(T ) + ⌈q/2⌉.
+Proof. The larger bipartition class of a tree has size at least ⌈n/2⌉. Its degree sum equals |E(T )|,
+because each edge has exactly one endpoint in that class. The sum of the same number of smallest
+degrees is no larger; hence A(T ) ≥ ⌈n/2⌉. Therefore
+                                 γt (T ) ≤ (n + q)/2 ≤ A(T ) + ⌈q/2⌉.
+
+
+    This is a consequence of known mathematics; no originality is asserted for the underlying result.
+
+
+3    Prior result: Conjecture 315
+Let P be the pendant vertices of a connected graph of order greater than one, and suppose α(G) =
+|P |. The case K2 does not satisfy the hypothesis. Otherwise P is independent. If some nonleaf
+had no leaf neighbor, adjoining it to P would give a larger independent set. Thus every nonleaf
+is a support vertex. Every total dominating set contains the nonleaf core. If it has at least two
+vertices, it is connected (paths between nonleaves cannot pass internally through leaves), so it is
+itself a total dominating set and is the unique minimal one. If the core is a singleton, the graph is
+a star, and every minimal total dominating set consists of its center and one leaf. This proves the
+well-total-domination property. A prior manuscript explicitly addresses this result [2]; it is included
+only as a rederivation.
+
+
+4    Reproducibility and status
+The accompanying Python checker uses exact subset enumeration for total domination and tests
+985 nonisomorphic trees of orders 3–12, 411 connected graph-atlas graphs with leaves, 81 sharp-
+family parameters, and 16 graph-atlas instances of Conjecture 315. All checks pass; these bounded
+tests do not substitute for the proofs. The sharp-family checks use the explicit witness and forced-
+set argument. The public listing was consulted on December 3, 2026; the proofs have not been
+independently refereed, formally verified in Lean, or submitted. A limited literature search did not
+locate an earlier proof of 381 or 342 specifically. No cash reward is documented for them.
+
+
+References
+[1] E. DeLaViña, Written on the Wall II: Conjectures of Graffiti.pc, University of Houston–
+    Downtown, entries 315, 332, 342 and 381. https://www.uhd.edu/academics/sciences/
+    mathematics-statistics/wowii/index.html.
+[2] Three Well-Total-Domination Conjectures from the Written on the Wall II List: Structural
+    resolutions of Conjectures 315, 317, and 322, prior manuscript indexed at https://www.
+    researchgate.net/publication/411012117.
+
+
+                                                  2

@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Support vertices and total domination:\\ two Graffiti.pc conjectures}
+\author{BUGZ (research direction); AI-assisted derivation using ChatGPT}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an elementary proof candidate for Written on the Wall II Conjecture 381, with a sharp strengthening valid for connected graphs with leaves. Conjecture 342 follows from a previously established total-domination inequality. We distinguish new derivations from original priority and record an independent rederivation of Conjecture 315, for which prior work exists.
+\end{abstract}
+\section{Support-neighborhood isolates (Conjecture 381)}
+All graphs are finite and simple. Let $G$ be connected of order at least three, with at least one leaf. Write $S$ for the vertices adjacent to leaves, $N(S)=\bigcup_{s\in S}N_G(s)$, $I$ for the isolates of $G[N(S)]$, $d=\max_{s\in S}\deg_G(s)$, and $g=\gamma_t(G)$ for the minimum size of a set $D$ such that every vertex has a neighbor in $D$. In particular $d\ge2$ and $g\ge2$. The posted Conjecture 381 in \cite{wow} asserts $|I|\le(d-1)g$ for trees, with $\Delta(S)$ interpreted as maximum original-graph degree over $S$.
+\begin{theorem} Under these definitions,
+\[|I|\le(d-1)(g-1)+1.\]
+The bound is sharp for every pair of integers $d,g\ge2$, even among trees.
+\end{theorem}
+\begin{proof}
+Choose a minimum total dominating set $D$. Every leaf forces its unique neighbor into $D$, so $S\subseteq D$. Each support vertex has a neighbor in $D$, hence at most $d-1$ neighbors outside $D$. Counting their union gives $|I\setminus D|\le(d-1)|S|$. A vertex in $S\cap N(S)$ has a neighbor in $S\cap N(S)$, so $I\cap S=\varnothing$. Therefore
+\[|I|\le(d-1)|S|+g-|S|=(d-1)g-(d-2)(g-|S|).\]
+If $I$ is nonempty, take $x\in I$ and a support neighbor $s$. The isolation of $x$ in $G[N(S)]$ implies $s\notin N(S)$, so $s$ has no support neighbor. Total domination of $s$ requires some vertex of $D\setminus S$. Thus $g-|S|\ge1$, yielding the assertion. If $I$ is empty the assertion is immediate.
+
+For sharpness, take a vertex $z$ joined to $g-1$ distinct vertices $s_i$, and attach $d-1$ new leaves to each $s_i$. The support set is precisely the $s_i$, including when $g=2$ (then $z$ is another leaf). These vertices have degree $d$ and form an independent set. Every total dominating set contains all $s_i$ and at least one other vertex, and $\{z\}\cup S$ is a total dominating set. Thus its total domination number is $g$. The neighborhood union consists of $z$ and the $(g-1)(d-1)$ attached leaves, all isolated in its induced subgraph. This attains the bound.
+\end{proof}
+The conjecture follows since $(d-1)(g-1)+1\le(d-1)g$. If instead $N(S)$ means only neighbors outside $S$, the original conjecture still follows from the first counting inequality and $I\cap S=\varnothing$, but the sharper statement is made only for the union convention. The conjecture's notation $\Delta(S)$ is not explicitly defined in its entry; the intended convention should be confirmed with the curator.
+\section{Annihilation number (Conjecture 342)}
+For a tree $T$ on $n>2$ vertices let $q$ denote the number of isolates of $T[S]$. The annihilation number $A(T)$ is the largest number of smallest degrees whose sum does not exceed $|E(T)|$. The established inequality recorded as Conjecture 332 in \cite{wow} is $\gamma_t(T)\le(n+q)/2$. We use this previously proved result, not an independent proof of it.
+\begin{corollary}[Conjecture 342]
+$\gamma_t(T)\le A(T)+\lceil q/2\rceil$.
+\end{corollary}
+\begin{proof}
+The larger bipartition class of a tree has size at least $\lceil n/2\rceil$. Its degree sum equals $|E(T)|$, because each edge has exactly one endpoint in that class. The sum of the same number of smallest degrees is no larger; hence $A(T)\ge\lceil n/2\rceil$. Therefore
+\[\gamma_t(T)\le(n+q)/2\le A(T)+\lceil q/2\rceil.\]
+\end{proof}
+This is a consequence of known mathematics; no originality is asserted for the underlying result.
+\section{Prior result: Conjecture 315}
+Let $P$ be the pendant vertices of a connected graph of order greater than one, and suppose $\alpha(G)=|P|$. The case $K_2$ does not satisfy the hypothesis. Otherwise $P$ is independent. If some nonleaf had no leaf neighbor, adjoining it to $P$ would give a larger independent set. Thus every nonleaf is a support vertex. Every total dominating set contains the nonleaf core. If it has at least two vertices, it is connected (paths between nonleaves cannot pass internally through leaves), so it is itself a total dominating set and is the unique minimal one. If the core is a singleton, the graph is a star, and every minimal total dominating set consists of its center and one leaf. This proves the well-total-domination property. A prior manuscript explicitly addresses this result \cite{prior}; it is included only as a rederivation.
+\section{Reproducibility and status}
+The accompanying Python checker uses exact subset enumeration for total domination and tests 985 nonisomorphic trees of orders 3--12, 411 connected graph-atlas graphs with leaves, 81 sharp-family parameters, and 16 graph-atlas instances of Conjecture 315. All checks pass; these bounded tests do not substitute for the proofs. The sharp-family checks use the explicit witness and forced-set argument. The public listing was consulted on December 3, 2026; the proofs have not been independently refereed, formally verified in Lean, or submitted. A limited literature search did not locate an earlier proof of 381 or 342 specifically. No cash reward is documented for them.
+\begin{thebibliography}{9}
+\bibitem{wow} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, University of Houston--Downtown, entries 315, 332, 342 and 381. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}.
+\bibitem{prior} \emph{Three Well-Total-Domination Conjectures from the Written on the Wall II List: Structural resolutions of Conjectures 315, 317, and 322}, prior manuscript indexed at \url{https://www.researchgate.net/publication/411012117}.
+\end{thebibliography}
+\end{document}
