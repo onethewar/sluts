@@ -1,0 +1,76 @@
+{
+  "local_inequalities_checked": 4000000,
+  "violations": 0,
+  "minimum_slack_numerator": 0,
+  "coefficient": 1055900,
+  "anchor": 4194301,
+  "denominator": 281474976710656,
+  "elapsed_seconds": 2.289375378000841,
+  "bounds": [
+    {
+      "threshold": 101,
+      "numerator": 281472092979573,
+      "percent": 99.99897549291354
+    },
+    {
+      "threshold": 1001,
+      "numerator": 281436348158040,
+      "percent": 99.98627638127289
+    },
+    {
+      "threshold": 10001,
+      "numerator": 280863503730471,
+      "percent": 99.78276115790798
+    },
+    {
+      "threshold": 50001,
+      "numerator": 277936852651638,
+      "percent": 98.74300582582336
+    },
+    {
+      "threshold": 100001,
+      "numerator": 273997642735573,
+      "percent": 97.34351733057629
+    },
+    {
+      "threshold": 250001,
+      "numerator": 261732256116217,
+      "percent": 92.98597664874002
+    },
+    {
+      "threshold": 500001,
+      "numerator": 244717734018274,
+      "percent": 86.94120410917847
+    },
+    {
+      "threshold": 750001,
+      "numerator": 225023595143782,
+      "percent": 79.94444045201803
+    },
+    {
+      "threshold": 1000001,
+      "numerator": 211455767732157,
+      "percent": 75.12417984832958
+    },
+    {
+      "threshold": 2000001,
+      "numerator": 158764482212980,
+      "percent": 56.40447476657329
+    },
+    {
+      "threshold": 3000001,
+      "numerator": 121432340228510,
+      "percent": 43.14143361785838
+    },
+    {
+      "threshold": 5000001,
+      "numerator": 76152953727098,
+      "percent": 27.054964038732265
+    },
+    {
+      "threshold": 8000001,
+      "numerator": 42126521397718,
+      "percent": 14.966346880995474
+    }
+  ]
+}
