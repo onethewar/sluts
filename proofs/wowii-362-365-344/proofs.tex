@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Total Domination, Support Components, and Degree-Two Edges in Trees}
+\author{Research direction: BUGZ (pseudonym)\\AI-assisted mathematical derivation: ChatGPT}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give complete arguments for the displayed statements of Graffiti.pc conjectures 362, 365 and 344 in \emph{Written on the Wall II}. A partition associated with a minimum total dominating set yields a sharp diameter bound and a strengthened bound on edges joining degree-two vertices. The third conjecture follows from an established upper bound. These arguments are submitted as candidates for independent review; original priority has not been established.
+\end{abstract}
+\section{Notation and cluster construction}
+Let $T$ be a finite tree of order $n\ge3$, with leaf set $L$, support set $S=N(L)$, and minimum total dominating set $D$. Write $g=|D|=\gamma_t(T)$, $c=c(T[S\cup L])=c(T[S])$, and $q$ for the number of isolated vertices of $T[S]$. Write $D_2=\{v:\deg_T(v)=2\}$, $m_2=|E(T[D_2])|$, $r=\operatorname{rad}(T)$ and $d=\operatorname{diam}(T)$, with distances measured in edges. The equality defining $c$ holds because every leaf is attached to one support, and no two leaves are adjacent when $n\ge3$. Every support belongs to $D$ since its leaf must be dominated.
+
+Let $H_1,\ldots,H_b$ be the components of $T[D]$. Each contains at least two vertices since $D$ totally dominates itself. Every component of $T[S]$ is contained in exactly one $H_i$. Partition $V(T)$ into connected clusters by assigning each vertex outside $D$ to a component containing one of its neighbors in $D$. Contracting the clusters gives a tree of order $b$; in particular there are exactly $b-1$ edges between clusters.
+\section{A sharp diameter bound: conjecture 362}
+\begin{theorem}
+For every such tree, $d\le5(g-c)-1$.
+\end{theorem}
+\begin{proof}
+Let $s_i=|V(H_i)|$ and let $c_i$ count the components of $T[S]$ contained in $H_i$. Put $e_i=s_i-c_i$. If $H_i$ contains a nonsupport vertex then $e_i\ge1$; otherwise $c_i=1$ and $s_i\ge2$, so again $e_i\ge1$. Also $\sum_i e_i=g-c$.
+
+Any simple path within $H_i$ uses at most $|V(H_i)\cap S|-c_i$ edges having both ends in $S$, since the induced support graph is a forest. It uses at most $2|V(H_i)\setminus S|$ remaining edges. The sum is at most $2e_i$. Every assigned vertex has a neighbor in $H_i$, so each cluster has diameter at most $2e_i+2$. The unique path between two vertices visits each contracted cluster at most once. Its length is at most
+\[
+\sum_{i=1}^b(2e_i+2)+b-1=2(g-c)+3b-1\le5(g-c)-1.
+\]
+This proves the bound.
+\end{proof}
+\begin{corollary}[WOW II 362]
+$g\ge c+(r+1)/3$.
+\end{corollary}
+\begin{proof}
+Put $e=g-c\ge1$. The identity $r=\lceil d/2\rceil$ for trees gives $r\le\lceil(5e-1)/2\rceil\le3e-1$, as desired.
+\end{proof}
+\paragraph{Sharpness.} For any integer $e\ge1$, take a path on $5e$ vertices labelled $0,\ldots,5e-1$. For every $0\le i<e$, attach a new leaf to each vertex $5i+1$ and $5i+3$ not already adjacent to a leaf. Precisely these $2e$ vertices are supports, all isolated in $T[S]$, so $c=2e$. The $3e$ vertices with labels $5i+1,5i+2,5i+3$ totally dominate the tree. The original path has length $5e-1$, and the theorem forces $g\ge c+e=3e$. Hence $g=3e$ and $d=5e-1$, proving equality for every positive value of $g-c$.
+\section{Degree-two edge bound: conjecture 365}
+\begin{theorem}
+For every such tree, $m_2\le3(g-q)-1$.
+\end{theorem}
+\begin{proof}
+Let $Q$ consist of the $q$ isolated support vertices and put $R=D\setminus Q$. Since $Q$ is independent and each $H_i$ contains an edge, each $H_i$ meets $R$. Consequently $b\le |R|=g-q$.
+
+Count the degree-two edges inside clusters. No edge joining two vertices outside $D$ can lie within one cluster: the two assigned edges to $H_i$ and the unique path inside $H_i$ would form a cycle (a triangle if the assigned neighbor is the same). Therefore every internal degree-two edge has an endpoint in $D$. If it has an endpoint in $R$, charge it to one such endpoint, which has degree two; at most two edges are charged to any such vertex. Otherwise its endpoint in $D$ belongs to $Q$. Both ends cannot belong to $Q$, nor can the other end belong to $R$. A degree-two support has one leaf neighbor and one nonleaf neighbor (a support with two leaf neighbors has no incident degree-two edge). The nonleaf neighbor is the other endpoint of the counted edge and is outside $D$. Thus the leaf neighbor must lie in $D$, and in fact lies in $R$, since for $n\ge3$ a leaf cannot be a support. Charge the edge to this leaf. No leaf can receive more than one such charge. These charges go to degree-one vertices of $R$, disjoint from the degree-two vertices in the first case. Hence the internal edge count is at most $2|R|$. At most $b-1$ degree-two edges cross between clusters, yielding $m_2\le2|R|+b-1\le3|R|-1$.
+\end{proof}
+\begin{corollary}[WOW II 365]
+$g\ge q+m_2/3$. In fact, $g\ge q+\lceil(m_2+1)/3\rceil$.
+\end{corollary}
+\section{Annihilation number: conjecture 344}
+Let $a(T)$ be the largest number of vertices whose degrees sum to at most $|E(T)|$. The larger bipartition class has at least $\lceil n/2\rceil$ vertices and degree sum $|E(T)|$, so $a(T)\ge\lceil n/2\rceil$. The previously established bound $g\le(n+q)/2$ of DeLaVi\~na et al.\ (the closed WOW II conjecture 332) implies
+\[
+g\le\left\lfloor\frac{n+q}{2}\right\rfloor
+\le a(T)+\left\lfloor\frac q2\right\rfloor
+\le a(T)+c-1,
+\]
+since $q\le c$ and $c\ge1$. This is the full displayed inequality of conjecture 344. It is a deduction from existing mathematics, not a claim of originality for its underlying theorem.
+\section{Verification and scope}
+The accompanying \texttt{verify.py} uses rooted-tree dynamic programming for total domination and tests every nonisomorphic tree of orders 3--14 (5,445 trees, NetworkX 3.6.1). All three posted inequalities and both strengthened inequalities passed. Direct subset enumeration agreed with dynamic programming on all 434 trees of orders 3--11. The extremal construction was checked for $e=1,\ldots,100$. The proofs do not depend on these finite tests. No external review, Lean formalization, exclusive priority or monetary award is asserted. The displayed statements and open labels were recovered from the university catalogue's indexed text; the live list is dynamically rendered, and a curator should confirm current status.
+\begin{thebibliography}{9}
+\bibitem{wow} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, University of Houston--Downtown, entries 332, 344, 362, 365. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}.
+\bibitem{dlpw} E. DeLaVi\~na, C. E. Larson, R. Pepper and B. Waller, \emph{On total domination and support vertices of a tree}. See the bound recorded under entry 332 in \cite{wow}. \url{https://math1um.github.io/Research/r08.pdf}.
+\end{thebibliography}
+\end{document}
