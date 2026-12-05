@@ -56,7 +56,3 @@ Find each argument by what it proves. Restricted, conditional, and sketch entrie
 - [Retained-state lower bounds and variable-order separation](proofs/BUGZ-all-proofs-review.txt#L110).
 - [Minimum marginal tables for relational recovery](proofs/BUGZ-all-proofs-review.txt#L113).
 - [Two-anchor parametrization of rational Diophantine extensions](proofs/BUGZ-all-proofs-review.txt#L116).
-
-## Prize Hunter Ω∞ — December 4, 2026
-
-[Six mathematical proof dossiers: Collatz, Hodge, P vs NP, BSD, Erdős #1052, and rational Diophantine septuple](prize-dossiers/2026-12-04/README.md). Includes recovered proofs, benchmark evidence, and explicit remaining prize obligations; not a claim of unrestricted solutions.
