@@ -1,0 +1,70 @@
+PRIZE HUNTER OMEGA-INFINITY | CYCLE 001
+Date: 2026-12-04 (not a notarized timestamp)
+Founding research direction: BUGZ
+AI-assisted derivation and verification: ChatGPT
+Target: Althofer stochastic 3n +/- 1 prize, EUR 300
+Source: https://althofer.de/collatz-prizes.html
+
+MODEL
+T_s(n) = odd(3n+s), s in {-1,+1} independently equiprobable.
+
+THEOREM 1: FIXED-HORIZON LOG-DRIFT OBSTRUCTION
+For k >= 1 and n=1+2^(2k+1)m, m a positive integer,
+E log(X_k) > log(n).
+Proof: For x=1+2^r u, r>=3, T_+(x)=1+3(x-1)/4
+and T_-(x)=1+3(x-1)/2. Each step lowers v2(x-1) by 2 or 1.
+The initial congruence guarantees applicability throughout k steps.
+X_k-1=(n-1)3^k/2^(k+B), B~Binomial(k,1/2).
+E log(X_k-1)=log(n-1)+k log(3/sqrt(8)).
+By convexity of y -> log(1+exp(y)), E log(X_k)>log(n). QED.
+Corollary: For every alpha>0, E X_k^alpha > n^alpha by Jensen.
+
+THEOREM 2: VALUATION-CORRECTED LOCAL LYAPUNOV IDENTITY
+Let r=v2(n-1), n>1, and c=(2/3)log(3)-log(2)>0.
+For V(n)=log(n-1)+c r, at every r>=3,
+E[V(X_1)-V(n)]=0.
+Proof: Log increments are log(3)-2log(2) and log(3)-log(2).
+Valuation increments are -2 and -1. Their average combined increment
+is log(3)-(3/2)log(2)-(3/2)c=0. QED.
+For coefficient c+epsilon, epsilon>0, expected drift is -3epsilon/2.
+These identities are local; boundary classes r=1,2 are not controlled.
+
+EXACT COMPUTATION
+Population: 2047 odd integers from 3 through 4095 inclusive.
+Cumulative first-negative-log-drift coverage at depths 1..8:
+1024,1792,1872,2001,2029,2040,2044,2047.
+Depth 6 -> 8: 2040/2047 -> 2047/2047, +7 states, +0.342 pp.
+At depth 6 remaining: 1025,2047,2049,3071,3073,3583,4095.
+At depth 7 remaining: 2047,2049,4095.
+At depth 8 remaining: none.
+Exact branch-distribution and positive-drift checks for k=1..12,
+n=1+2^(2k+1): 12/12 cases; 8190 total enumerated terminal paths.
+
+REPRODUCTION (Python 3)
+from math import prod, comb
+from collections import Counter
+
+def step(xs):
+    return [a//(a&-a) for x in xs for a in (3*x-1,3*x+1)]
+
+active={n:[n] for n in range(3,4096,2)}
+for k in range(1,9):
+    for n,xs in list(active.items()):
+        ys=step(xs)
+        if prod(ys)<n**len(ys): del active[n]
+        else: active[n]=ys
+    print(k,2047-len(active))
+assert not active
+for k in range(1,13):
+    n=1+2**(2*k+1)
+    xs=[n]
+    for _ in range(k): xs=step(xs)
+    expected=Counter({1+(n-1)*3**k//2**(k+j):comb(k,j) for j in range(k+1)})
+    assert Counter(xs)==expected
+    assert prod(xs)>n**len(xs)
+
+RESIDUAL
+Need global recurrence or another proof excluding escape to infinity.
+The local valuation correction does not settle reset-boundary drift.
+No universal proof, prize submission, payment, independent review, or
+novelty certification is claimed. Historical research not reaudited.
