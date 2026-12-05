@@ -1,0 +1,65 @@
+{
+  "claim_id": "RMEO-WOW199-K5-GLOBAL-BOUNDARY-20261204-01",
+  "dihedral_classes": 64,
+  "elapsed_seconds": 40.47897128699998,
+  "exact_search_calls": 86492,
+  "input_profiles": 501,
+  "positive_witnesses_verified": 120,
+  "profile_register_sha256": "0dbbb3c9bac10cdf9e323a3095ded297bcffd131302fa96eeb8bc9e759e16561",
+  "rejected": [
+    [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      3,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1
+    ]
+  ],
+  "rejected_classes": 4,
+  "rejected_labeled_profiles": 20,
+  "solver_agreements": 64,
+  "solver_total": 64,
+  "status": "restricted computational elimination; not a proof of WOW II 199",
+  "surviving_classes": 60
+}
