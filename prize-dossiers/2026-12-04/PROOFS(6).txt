@@ -1,0 +1,203 @@
+RECURSIVE MATHEMATICAL EQUIVALENCE ENGINEERING (RMEE)
+G^n TRACE ONCO Omega-infinity — Millennium Clone Genesis
+Research direction: BUGZ (pseudonym)
+AI-assisted derivation and testing: ChatGPT
+Research date: 2026-12-04 (not a notarized timestamp)
+
+SCOPE. Seven deliberately restricted or analogous mathematical targets.
+Each is completely resolved as stated below, using elementary proofs and
+identified standard theorems. This is not a claim of seven original
+mathematical discoveries or of solutions to the Clay prize statements.
+The recursive protocol demands explicit transfer implications, not a
+percentage based on similarity. No model safeguards are circumvented.
+
+MC-01 — P vs NP / bounded-width exact counting.
+Let F be a CNF on n Boolean variables, with a supplied elimination order
+of induced width w (maximum number of other variables in a factor bucket
+when its variable is eliminated). Represent each clause by its 0/1 truth
+factor. At each elimination multiply all factors mentioning the variable
+x and replace the product by its sum over x=0,1. An empty bucket gives
+constant 2. Factors independent of x can be pulled outside the sum.
+Inductively, the sum of the product over all remaining assignments equals
+#SAT(F). When no variables remain, multiply the scalar factors. This
+proves exact counting, not only decision. Each bucket table is of size
+at most 2^(w+1); with polynomial overhead in input size, the algorithm is
+polynomial for fixed w, also for w=O(log(input size)). Witnesses can be
+recovered by fixing variables one by one and using positive counts.
+Transfer obstruction: induced width can grow linearly; a supplied or
+constructible low-width ordering is not available for arbitrary CNF.
+Known technique: variable elimination (standard). No P=NP claim.
+
+MC-02 — Riemann / elliptic curves over finite fields.
+For an elliptic curve E over F_q, let a=q+1-#E(F_q). The standard Hasse
+bound |a|<=2 sqrt(q) and the standard elliptic zeta formula give
+ Z_E(T)=(1-aT+qT^2)/((1-T)(1-qT)).
+The inverse roots of the numerator are roots of X^2-aX+q. They are
+complex conjugate (or coincident real endpoints) with product q, so both
+have absolute value sqrt(q). Under T=q^(-s), each numerator zero lies
+on Re(s)=1/2. Products of these numerators retain this property for
+arbitrary finite collections, with multiplicity. This is a known
+function-field analogue, relying on Hasse's theorem, not a new proof
+of it. Transfer obstruction: a functional equation alone is insufficient;
+for q=4, a=5, the reciprocal polynomial 1-5T+4T^2 has roots 1 and 1/4,
+not 1/2 in modulus. No transfer to the Riemann zeta function follows.
+
+MC-03 — BSD / integral spectral rank-regulator identity.
+For any symmetric positive semidefinite integral m-by-m matrix A of
+rank r, set k=m-r, K=ker(A) intersect Z^m, with integral lattice basis
+columns U. Put t=|torsion(Z^m/A Z^m)| and R=det(U^T U), with empty
+determinant 1. Then det(A+s I) has vanishing order k at s=0 and leading
+coefficient t R. Proof: orthogonal spectral decomposition gives order k
+and coefficient P=product of positive eigenvalues (empty product 1).
+Write V=ker(A)^perp, L=V intersect Z^m, Lambda=projection_V(Z^m). K is
+primitive, so extend U to a unimodular basis of Z^m. The volume of that
+basis factors into covol(K)*covol(Lambda)=1 by orthogonal projection.
+Also Lambda*=L: pairing with projected integral vectors is equivalent
+to pairing with all integral vectors for a vector in V. Thus covol(L)=
+covol(K). A on V has determinant P and maps Lambda onto A Z^m, so
+covol(A Z^m)=P/covol(K). The torsion group is L/A Z^m, giving
+ t=covol(A Z^m)/covol(L)=P/covol(K)^2=P/R.
+This proves the identity (including rank zero and full rank by empty
+conventions). For a connected graph Laplacian, k=1, R=m and t is the
+spanning-tree count by the matrix-tree theorem. This is a linear-algebra
+analogue, not an elliptic-curve L-function result; related lattice
+identities are standard, originality not asserted. Transfer obstruction:
+construct the actual arithmetic rank and L-function vanishing mechanism,
+with height regulator and other BSD arithmetic factors, rather than
+assuming an integral matrix representation that already encodes them.
+
+MC-04 — Hodge / algebraic generation on projective-space products.
+X=product_i CP^(d_i). By the projective-space cohomology ring and Kunneth
+formula, H*(X,Q)=Q[h_i]/(h_i^(d_i+1)), deg h_i=2, and each h_i is the
+class of a pulled-back algebraic hyperplane. Every even-degree monomial
+is the class of a product of linear subspaces, hence every rational
+Hodge class is a rational combination of algebraic cycles. Top-off:
+for a smooth projective blowup along a smooth center Z of codimension
+c>=2, the standard Hodge-compatible blowup formula adds summands
+H^(k-2j)(Z,Q)(-j), j=1,...,c-1. If the Hodge conjecture holds for X and Z,
+it holds for the blowup: these maps are induced by pullback, exceptional
+divisor pushforward and powers of its algebraic hyperplane class.
+This extends by induction to repeated such blowups, including points.
+Transfer obstruction: arbitrary centers and arbitrary smooth projective
+varieties need not have known algebraic generators. Known results only.
+
+MC-05 — Navier-Stokes / nonlinear triangular periodic flows.
+On the three-torus let u=(f(y,z,t),g(z,t),0), with smooth initial data,
+viscosity nu>0 and constant pressure. Divergence is zero. Convection is
+(g f_y,0,0). The incompressible equations reduce exactly to
+ g_t=nu g_zz; f_t+g(z,t) f_y=nu(f_yy+f_zz).
+The first is the global heat equation; every spatial derivative of g
+is uniformly bounded on finite time intervals. The second is a linear
+uniformly parabolic equation with smooth coefficients. For each integer
+s>=0, differentiate up to order s, integrate by parts on the torus;
+the principal transport term cancels by divergence-free advection,
+commutators involve bounded derivatives of g and derivatives of f of
+order at most s. Cauchy-Schwarz gives d/dt ||f||_Hs^2 <= C_s(T)||f||_Hs^2
+on [0,T], with diffusion nonpositive. Gronwall and standard linear
+parabolic existence/continuation give global smooth f, hence u. No
+smallness restriction. Explicit subfamily g=c constant,
+f=e^(-nu k^2 t) sin(k(y-ct)). The invariant family suppresses the general
+3D feedback mechanism: no unrestricted regularity or blowup theorem.
+
+MC-06 — Yang-Mills / finite-group holonomy transfer operator.
+Take a finite group G, |G|=N>=2, and a strictly positive symmetric central
+probability measure mu with mu(identity)>1/2. On class functions (gauge
+invariant functions of one loop holonomy), define T f(x)=sum_g mu(g)f(g^-1 x).
+With uniform inner product T is self-adjoint. Laziness gives strictly
+positive spectrum, since T=mu(e)I+(1-mu(e))Q, Q a self-adjoint contraction.
+Let eps=N min_g mu(g)>0. Write T=eps Pi+(1-eps)R, where Pi averages over
+G and R is a probability convolution contraction. Hence on the
+mean-zero subspace ||T||<=1-eps. (Under the strict laziness hypothesis,
+eps<1.) H=-log(T)/a for time step a>0 is well-defined and has spectral
+gap >= -log(1-eps)/a. Constant functions are its unique zero eigenspace.
+Top-off: independent tensor products of such transfer systems have
+spectral gap equal to the minimum constituent gap, by eigenvalue products.
+This is a finite holonomy analogue, not four-dimensional interacting
+quantum Yang-Mills. Uniform interacting continuum and volume bounds,
+construction of the theory and physical observables are missing.
+
+MC-07 — Poincare / suspension and gluing control.
+Let F be a closed connected triangulated surface, and form the simplicial
+suspension F*S^0. If this is a combinatorial closed 3-manifold then the
+link of either suspension vertex is F, which by definition must be a
+PL 2-sphere. Conversely, if F is a PL sphere, its suspension is a PL
+3-sphere (two cones over the sphere). More generally two topological
+3-balls glued by any boundary homeomorphism yield S^3, since the
+boundary map extends radially to a ball (Alexander trick), reducing
+the gluing to the standard double. Transfer obstruction: showing such
+a decomposition for an arbitrary closed simply connected 3-manifold
+is not automatic. The original was solved by Perelman, not this work.
+
+MC-08 — Erdős #708 / synthetic ranked capacity anchors (new combination).
+Let A be n distinct integers >=2, M=max A, D_p=sum_{a in A} v_p(a).
+For 1<=j<=floor(M/p), let c_pj=floor(log_p(M/j)), computed by integer
+powers. Any interval I of M positive consecutive integers contains
+at least j multiples of p^c_pj. Also sum_j c_pj=v_p(M!)>=D_p, by
+counting layers. Choose synthetic tokens e_p1>=...>=e_pt>0 with
+ e_pj<=c_pj, sum_j e_pj>=D_p. The minimum feasible t is the least t
+with sum_{j<=t} c_pj>=D_p. Take initial maximal ranks and truncate the
+last token to equality. This is the previous aggregate floor bound
+in ranked-token form, not a demand to match original prime powers.
+For any p, the synthetic tokens admit a matching to interval positions:
+process decreasing exponents, j-th token has at least j candidates.
+Now form arbitrary anchors d as products of distinct-prime synthetic
+powers, using each token at most once. Suppose they are assigned to
+multiples in I, with distinct representatives whenever anchors share
+a prime. At each p the anchors induce a partial matching of its synthetic
+tokens. Augment it to a full matching (standard bipartite matching);
+augmenting paths preserve all already matched right vertices, adding
+at most one new right vertex per unmatched token, while token identities
+may be reassigned. Take the union of all occupied positions for all p.
+It has sufficient aggregate valuations and cardinality at most
+ sum_p t_p - sum_anchors (omega(d)-1).
+The inherited greedy collision bound is sufficient for all intervals:
+if processing one anchor d, require floor(M/d)>=1+sum_{earlier e,
+gcd(d,e)>1} ceil(M/lcm(d,e)). Each earlier e blocks at most its ceiling
+intersection count (conservative even though only one assigned position).
+Therefore the constructed anchor schedules are interval-independent.
+One can replace that bound with previous grouped union and Hall rules.
+The approach permits synthetic powers absent from individual input
+factorizations. It is stronger than independent repair when savings
+are positive, but not necessarily stronger than every previous anchor
+construction. It is not a proof of the universal 2n bound.
+Example A={6,10,15,30}: D=(3,3,3) for p=2,3,5. Synthetic ranks are
+(3), (2,1), (2,1), respectively. The anchor 24=8*3 uses synthetic
+powers 8 and 3; 8 is absent from the original factor tokens. It saves
+one of five independently required slots, giving <=4 in every interval.
+The inherited unrestricted objective becomes finding synthetic ranks and
+assignable anchors with total slots minus savings <=2n. This remains open.
+
+TEST SCOPE. verify.py (Python 3, SymPy) runs seeded finite checks of
+these mathematical identities. The BSD tests use explicit unimodular
+matrices with known primitive kernels and exact maximal-minor gcds. The
+RH tests enumerate small prime-field elliptic curves; no new Hasse proof.
+Hodge tests check basis dimension combinatorics, not algebraicity by
+computer. NS tests check only explicit drift-shear solutions; the general
+triangular proof uses standard linear parabolic theory. Yang-Mills tests
+are finite cyclic-group examples; the analytic theorem uses finite groups.
+Poincare tests validate surface links, including a torus negative control.
+Erdos tests use 181 small synthetic populations; the greedy pair anchor
+schedule is not optimal and does not improve benchmark success percentage
+because the independent aggregate bound already covers all 181. It
+reduces summed upper bounds from 1405 to 1126; 160 populations improve.
+543 direct product witnesses, three offsets per population. The previous
+44,393 layer checks and 1,422 witnesses are retained as historical claims,
+not rerun. No Lean proof or independent external review performed.
+No prize earned. Originality of the new combination is not established.
+
+RECURSION RULE. Freeze original theorem P. For clone C_i, prove C_i under
+hypotheses H_i. Select a strict relaxation H_(i+1) of H_i, prove C_(i+1)
+without assuming the removed conditions, and preserve previous results.
+Track actual implication P=>C_i when relevant, or label C_i an analogue
+if no implication is shown. Only a valid reverse implication C_i=>P
+or a complete proof for the original domain permits original completion.
+Negative controls must expose a false transfer. No universal percentages.
+
+Sources for context and known theorems:
+https://www.claymath.org/millennium-problems/
+https://www.claymath.org/news/millennium-prize-problems-update/
+https://www.claymath.org/millennium-problems/rules/
+https://crypto.stanford.edu/pbc/notes/elliptic/count.html
+https://www.cs.ubc.ca/~poole/aibook/3e/html/ArtInt3e.Ch4.S5.html
+https://encyclopediaofmath.org/wiki/Matrix_tree_theorem
+https://www.erdosproblems.com/708
