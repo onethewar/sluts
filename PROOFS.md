@@ -380,3 +380,6 @@ x=4t(t-1)(k-t)/[a(t^2-k)^2], t rational, t^2!=k.
 Proof: v^2-ku^2=1-k; for x!=0, u!=1, set t=(v-1)/(u-1). Substituting v=1+t(u-1) gives (u-1)[(t^2-k)(u-1)+2(t-k)]=0. If t^2=k then t=k, forcing k=0 or 1, excluded. Thus u-1=2(k-t)/(t^2-k), u+1=2t(t-1)/(t^2-k), giving formula. Conversely these u,v satisfy both squares. Discard x=0,a,b and duplicates. With 1+ab square, five such distinct extensions automatically meet 11 of 21 pair constraints; a valid rational septuple iff all ten remaining extension-extension constraints hold. Every septuple has this representation. QED. Classical conic parametrization; no seventh member found. Source context: https://web.math.pmf.unizg.hr/~duje/ratio.html
 ```
 
+## Prize Hunter Ω∞ — December 4, 2026
+
+[Six mathematical proof dossiers: Collatz, Hodge, P vs NP, BSD, Erdős #1052, and rational Diophantine septuple](prize-dossiers/2026-12-04/README.md). Includes recovered proofs, benchmark evidence, and explicit remaining prize obligations; not a claim of unrestricted solutions.
