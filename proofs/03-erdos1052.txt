@@ -1,0 +1,329 @@
+ERDOS #1052 — RESTRICTED UNITARY PERFECT NUMBER RESULTS
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivations: ChatGPT
+Compiled from existing research records, December 3, 2026.
+ROUTE: Thomas Bloom — erdosproblemsonline@gmail.com
+STATUS: Request assessment of the fixed-support theorem and conditional computational exclusion of ten distinct prime factors. No solution to finiteness; priority unconfirmed. Compare with Wall (1988) and arXiv:2605.20475 before claiming novelty.
+The enclosed source notes are reproduced without mathematical edits. This grouping is not a new proof audit, independent review, or notarization.
+
+============================================================================
+SOURCE: erdos1052-prime-support.txt
+SHA-256: d98b57a7da55ffee0ac5cb71181c6e5b3889ecfde3f2a6c0b360bf2ec984ff20
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Analytic exponent bound and conditional computer-assisted classification; unrestricted Erdős problem open.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+4. UNITARY PERFECT NUMBERS: FIXED PRIME SUPPORT (ERDOS 1052)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:30+00:00 (UTC)
+                         2026-12-01T14:11:30-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 04_Erdos1052_fixed_prime_support.txt
+ORIGINAL SOURCE SHA-256: b398feffdce938c09a22b4dc230006ed0fdf99736cb6500650bee9b020c8ced9
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION LOG ARCHIVED: 2026-12-01T19:45:43+00:00 (UTC)
+                           2026-12-01T14:45:43-05:00 (EST)
+FRESH CERTIFICATE RUN START: 2026-12-01T19:51:30.222419+00:00 (UTC)
+                             2026-12-01T14:51:30.222419-05:00 (EST)
+FRESH CERTIFICATE RUN END:   2026-12-01T19:51:44.074906+00:00 (UTC)
+                             2026-12-01T14:51:44.074906-05:00 (EST)
+VERIFICATION: Successful recorded execution, Appendix A and Appendix E;
+              subject to stated computational assumptions, not external review.
+
+History: Subbarao and Warren (1966) found the first four unitary perfect
+numbers. Erdos problem 1052 asks whether only finitely many exist.
+
+Definition. If n=product(p^e_p) over its distinct primes S, its unitary
+divisor sum is sigma*(n)=product(p^e_p+1). It is unitary perfect when
+sigma*(n)=2n.
+
+Theorem A. For every fixed finite nonempty S, all unitary perfect
+numbers with exactly that prime support can be enumerated without a
+magnitude cutoff on n. Every exponent satisfies
+ e_p <= max(3, floor((max(S)-1)/2)).
+
+Proof. No single prime-power component q satisfies q+1=2q. If there
+are at least two components and all are odd, sigma*(n) is divisible
+by 4 whereas 2n is not. Also n=1 is not unitary perfect. Therefore
+2 belongs to S in every solution. All prime factors of each p^e_p+1
+belong to S, by the perfect-number equation.
+For e=e_p>=2, Bang-Zsigmondy's primitive divisor theorem applied to
+p^(2e)-1 supplies a prime r with multiplicative order 2e modulo r
+(except p=2,e=3). The theorem's other exceptions do not apply since
+2e>=4. Such r divides p^e+1, is odd, differs from p, and belongs to S.
+The order divides r-1, so 2e<=r-1<=max(S)-1. Keeping e=1 and the
+exception explicitly gives the bound. All remaining exponent choices
+form a finite Cartesian product, tested by the exact equation. QED.
+
+Theorem B (computer-assisted; conditional on correct execution of
+Appendix A). The only unitary perfect numbers whose prime factors are
+all <=47 are 6, 60, 90, and 87360.
+
+Proof. Enumerate the 16,383 nonempty subsets of the 14 odd primes <=47,
+adjoining 2 to each. Theorem A bounds all exponents. Discard any p^e
+whose p^e+1 has a prime divisor outside S, then test each remaining
+exponent tuple by sigma*(n)=2n. Appendix A contains the exact certificate.
+The earlier rerun evaluated 9,710,128 tuples and recovered exactly the
+four numbers above. This establishes the restricted classification
+conditional on correct execution of the certificate.
+
+Significance: Exhausts an entire prime-support domain with no bound on
+the magnitude of n. Primitive divisors turn exponent search into a
+finite exact obligation.
+Limit: No bound on the unrestricted population of prime supports is known
+from this proof. The four numbers themselves are classical results.
+Sources: https://www.erdosproblems.com/1052 ; https://oeis.org/A002827
+Subbarao and Warren, Unitary Perfect Numbers (1966):
+https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/unitary-perfect-numbers/741FD190AF22FFAC67645BCB29324531
+https://mathworld.wolfram.com/ZsigmondyTheorem.html
+
+APPENDIX A. FIXED PRIME SUPPORT CERTIFICATE (Note 4)
+Python 3, standard library only. Save the code below as verify_support.py
+and run with assertions enabled (do not use python -O).
+----- BEGIN verify_support.py -----
+# Independent enumeration algorithm using simple integer divisibility and full exponent ranges.
+from itertools import combinations,product
+from math import prod,isqrt
+from pathlib import Path
+import json,time
+
+def prime(p):return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+P=[p for p in range(3,48) if prime(p)]
+st=time.perf_counter();sol=set();supports=tests=combos=0
+for k in range(1,len(P)+1):
+ for roots in combinations(P,k):
+  S=(2,)+roots;supports+=1;D=[]
+  # Bang-Zsigmondy supplies universal exponent bound for fixed support.
+  for p in S:
+   Q=[]
+   for e in range(1,max(3,(S[-1]-1)//2)+1):
+    q=p**e;v=q+1;tests+=1
+    for r in S:
+     while v%r==0:v//=r
+    if v==1:Q.append(q)
+   D.append(Q)
+   if not Q:break
+  if len(D)!=len(S) or not all(D):continue
+  for qs in product(*D):
+   combos+=1
+   if prod(q+1 for q in qs)==2*prod(qs):sol.add(prod(qs))
+assert sol=={6,60,90,87360}
+r={'supports':supports,'exponent_tests':tests,'full_product_checks':combos,'solutions':sorted(sol),'seconds':time.perf_counter()-st}
+Path(__file__).with_name('verify_support.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_support.py -----
+
+EXPECTED MATHEMATICAL OUTPUT:
+16,383 supports; 9,710,128 full product checks; solutions 6, 60, 90, 87360.
+
+Reproduction: save the code block as verify_support.py and run python verify_support.py with assertions enabled. Recorded Dec 1 run: 16,383 supports; 1,557,272 exponent tests; 9,710,128 full product checks; solutions [6, 60, 90, 87360]; exit status 0. This is a historical execution record, not a new rerun.
+
+
+============================================================================
+SOURCE: erdos1052-ten-factors.txt
+SHA-256: 7d1b0d3ccd0719df5e276d159fa357ae6c9d3d9cee7b0c386a46bfd7583a8b0c
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Conditional computer-assisted exclusion; not a proof of the unrestricted Erdős conjecture.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+7. UNITARY PERFECT NUMBERS: TEN PRIME FACTORS
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:36+00:00 (UTC)
+                         2026-12-01T14:11:36-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:10:16 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 07_Erdos1052_component_count.txt
+ORIGINAL SOURCE SHA-256: 809e64aa2e3e9e1e1ac15c472ca685dbf72831b06f43fc48d8a0045dacff2610
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION LOG ARCHIVED: 2026-12-01T19:45:46+00:00 (UTC)
+                           2026-12-01T14:45:46-05:00 (EST)
+FRESH CERTIFICATE RUN START: 2026-12-01T19:51:30.223794+00:00 (UTC)
+                             2026-12-01T14:51:30.223794-05:00 (EST)
+FRESH CERTIFICATE RUN END:   2026-12-01T19:51:38.852392+00:00 (UTC)
+                             2026-12-01T14:51:38.852392-05:00 (EST)
+VERIFICATION: Successful recorded execution, Appendix B and Appendix E;
+              subject to stated computational assumptions, not external review.
+
+History: Wall (1988) showed that any new unitary perfect number must
+have at least nine odd prime-power components. The nine-total-component
+case is thus already excluded by prior work. The ten-total-component
+case merits further independent review and prior-art checking.
+
+Theorem (computer-assisted). Conditional on correct, guard-free
+execution of Appendix B with assertions enabled, including the
+correctness of SymPy primality/factorization for integers below 2^64
+and completeness of the catalog through L=3,000,000, no unitary perfect
+number has exactly ten distinct prime factors. The k=9 computation
+is a consistency check against Wall (1988), not a new result.
+
+Proof. Write a candidate as q_1<...<q_k, distinct-base prime powers,
+with product(1+1/q_i)=2. All solutions are even by Note 4. At a search
+node let R=A/B in lowest terms be the required remaining product,
+t the remaining component count and l the last chosen component.
+If R<=1 there is no completion. For t=1 the only possible q is
+B/(A-B), tested for integrality, prime-power identity, order and base.
+For t>=2, B divides the product of remaining q_i by cross-multiplication.
+Every prime factor of B must be among their bases, with at least its
+valuation in B as exponent. An already-used mandatory base makes the
+branch impossible. Base 2 is mandatory if not yet chosen. If 2 was
+chosen, the reduced numerator of R is divisible by 2^t, because all
+remaining components are odd and their denominators are odd.
+If there are r>t mandatory bases, no solution exists.
+For a lower bound x>=l+1 on all remaining components, let m_p(x) be the
+least eligible p-power >=x satisfying the mandatory exponent. Every
+completion obeys
+ R <= product_p(1+1/m_p(x)) * (1+1/x)^(t-r).
+The right side decreases non-strictly to 1 as x increases. Exact integer
+binary search therefore bounds the next component. If r=t, enumerate
+eligible powers of just those bases; otherwise enumerate all prime
+powers up to the bound from a complete catalog. Recurse with
+R replaced by R*q/(q+1). Every possible solution follows an enumerated
+branch; induction on t proves completeness if no guard fails.
+Appendix B executes this method, guarding against incomplete catalogs
+and factorizations outside its certified primality-test range. In the
+December 1, 2026 rerun, k=9 required 20,404 nodes and k=10 required
+561,593 nodes.
+Neither run found a solution or triggered a guard. Assertions are abort
+guards, not proofs in themselves; any failure invalidates the run.
+Factorization reconstruction is exact, while primality is checked by
+SymPy. A separate earlier implementation using additional pruning was reported
+to reach the same conclusion; that earlier implementation is not part
+of this certificate. The terminal test need not reapply the evenness
+pruning: retaining extra candidates cannot invalidate an exclusion,
+and the terminal test verifies the exact product equation.
+
+Significance: Finite exclusion by component count, not a cutoff on n.
+If novel and externally validated, the ten-component exclusion improves
+Wall's lower bound on a new unitary perfect number from 10 to 11 distinct
+prime factors. The literature search was preliminary, not exhaustive.
+Limit: The eleven-component case and unrestricted finiteness remain
+unresolved. Novelty and external verification are not established.
+Sources: https://www.erdosproblems.com/1052
+C. R. Wall, New Unitary Perfect Numbers Have at Least Nine Odd Components,
+Fibonacci Quarterly 26 (1988): https://www.fq.math.ca/Scanned/26-4/wall.pdf
+T. Maciejewski, Bounded-box reductions in the Subbarao-Warren problem
+for unitary perfect numbers (2026): https://arxiv.org/abs/2605.20475
+
+Evenness lemma (from Note 4, included here for self-containment). A single prime-power q cannot satisfy q+1=2q. If there are at least two odd prime-power components, the product of their successors is divisible by four, whereas 2n for odd n is not. Thus any unitary perfect number has an even component.
+
+APPENDIX B. COMPONENT COUNT CERTIFICATE (Note 7)
+Python 3 with SymPy. Save as verify_components.py and run with assertions
+enabled. A guard failure means the exclusion is not certified by that run.
+----- BEGIN verify_components.py -----
+from fractions import Fraction as F
+from math import prod,gcd,isqrt
+from functools import lru_cache
+from bisect import bisect_left,bisect_right
+from pathlib import Path
+import sympy as sp,json,time
+# Independent implementation, no imports from production search. Distinct base powers, exact rational bounds.
+L=3000000
+s=bytearray(b'\1')*(L+1);s[0]=s[1]=0
+for i in range(2,isqrt(L)+1):
+ if s[i]:s[i*i::i]=b'\0'*((L-i*i)//i+1)
+P={}
+for p in range(2,L+1):
+ if s[p]:
+  v=p
+  while v<=L:P[v]=p;v*=p
+A=sorted(P)
+@lru_cache(maxsize=200000)
+def fact(n):
+ assert n<2**64
+ f={int(p):int(e) for p,e in sp.factorint(n).items()}
+ assert prod(p**e for p,e in f.items())==n and all(sp.isprime(p) for p in f)
+ return f
+
+def find(k):
+ count=0;sol=[];st=time.perf_counter()
+ def walk(R,roots,last,t,qs):
+  nonlocal count
+  count+=1
+  if R<=1:return
+  if t==1:
+   z=1/(R-1)
+   if z.denominator==1 and z>last:
+    q=z.numerator;p=P.get(q)
+    if q>L:
+     f=fact(q);p=next(iter(f)) if len(f)==1 else None
+    if p is not None and p not in roots:sol.append(qs+[q])
+   return
+  req=fact(R.denominator).copy()
+  if set(req)&roots:return
+  if 2 not in roots:req[2]=max(1,req.get(2,0))
+  elif R.numerator%(2**t):return
+  if len(req)>t:return
+  def powers(p,e,x):
+   q=p**e
+   while q<x:q*=p
+   return q
+  def possible(x):
+   ms=[powers(p,e,x) for p,e in req.items()]+[x]*(t-len(req))
+   return R.denominator*prod(q+1 for q in ms)>=R.numerator*prod(ms)
+  lo=last+1
+  if not possible(lo):return
+  hi=2*lo
+  while possible(hi):hi*=2
+  a=lo
+  while hi-a>1:
+   x=(a+hi)//2
+   if possible(x):a=x
+   else:hi=x
+  if len(req)==t:
+   opts=[]
+   for p,e in req.items():
+    q=powers(p,e,lo)
+    while q<=a:opts.append((q,p));q*=p
+  else:
+   assert a<=L,('catalog insufficient',qs,a)
+   opts=[(q,P[q]) for q in A[bisect_left(A,lo):bisect_right(A,a)]]
+  for q,p in opts:
+   if p not in roots and q>=p**req.get(p,0):walk(R*F(q,q+1),roots|{p},q,t-1,qs+[q])
+ walk(F(2),set(),1,k,[])
+ return {'k':k,'nodes':count,'solutions':sorted(prod(qs) for qs in sol),'seconds':time.perf_counter()-st}
+r=[find(k) for k in (9,10)];assert all(not a['solutions'] for a in r)
+Path(__file__).with_name('independent.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_components.py -----
+
+EXPECTED MATHEMATICAL OUTPUT:
+k=9: 20,404 nodes, no solutions. k=10: 561,593 nodes, no solutions.
+The primality tests are restricted to integers below 2^64 and factorization
+is checked by exact reconstruction. Execution times vary by machine.
+
+FRESH EXECUTION RECORD — 2026-12-01
+Python 3.13.5; SymPy 1.14.0; assertions enabled.
+Both original certificate scripts executed successfully in the preceding
+verification session on the date above. The saved logs and embedded
+script bytes were checked again while assembling this edition. This is computational reproduction, not external review.
+Appendix A: 16,383 supports; 1,557,272 exponent tests;
+9,710,128 full product checks; solutions [6, 60, 90, 87360].
+Appendix B: k=9: 20,404 nodes; k=10: 561,593 nodes; no solutions or
+guard failures.
+SHA-256 of extracted Appendix A script: 8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0
+SHA-256 of extracted Appendix B script: e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade
+
+Reproduction: install SymPy 1.14.0; save code as verify_components.py and run python verify_components.py with assertions enabled. The archived Dec 1 run exited 0; k=9: 20,404 nodes; k=10: 561,593 nodes; no solutions or guard failures. Historical run, not a new execution.
+
+

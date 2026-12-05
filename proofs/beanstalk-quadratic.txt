@@ -1,0 +1,58 @@
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Complete theorem under the stated quadratic Boolean-map assumptions.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+6. BEANSTALK: MINIMAL LINEAR COMPRESSION OF QUADRATIC MAPS
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:34+00:00 (UTC)
+                         2026-12-01T14:11:34-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 06_BEANSTALK_quadratic_quotients.txt
+ORIGINAL SOURCE SHA-256: 74014bbcba5ba21ca0e0e5a6150bc353c675c7a30b470e144ce68f3b0692a6ea
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: Classical Boolean polarization, bilinear radicals and quotient
+spaces provide the underlying tools. See Carlet's 2021 textbook.
+
+Theorem. For a quadratic Boolean map F:F_2^n -> F_2^m, define
+ B(x,y)=F(x+y)+F(x)+F(y)+F(0),
+ K={k:B(x,k)=0 for all x}, r=n-dim K,
+ D(k)=F(k)+F(0), H=D(K), h=dim H.
+Then the smallest possible rank of a linear map L through which F
+factors (F=G composed with L, G arbitrary) is r+h. For any complement
+U of K, the number of preimages of b is
+ N_b=2^(n-r-h) * sum_{u in U} 1[b+F(u) in H].
+
+Proof. Polarization gives F(x+k)+F(x)=D(k)+B(x,k). Taking x=0 shows
+that a period k must satisfy D(k)=0; then k must belong to K. Conversely
+both conditions suffice. Since B vanishes on K, D restricted to K is
+linear. Its kernel P has dimension n-r-h. The kernel of any linear
+factorization L is contained in P, so its rank is at least r+h.
+The quotient map by P achieves equality, since F is constant on its
+cosets. Identifying the quotient with F_2^(r+h) gives an optimal L into
+that space; G is an arbitrary map on the image. Rank is over F_2. Every x uniquely equals u+k with u in U and k in K. For each u,
+F(u+k)=F(u)+D(k), so the equation F(x)=b has no choices of k if
+b+F(u) is outside H, and exactly 2^(n-r-h) choices otherwise. Summing
+proves the formula. QED.
+
+Significance: Gives an exact minimum linear representation dimension
+and a count formula using 2^r representatives plus linear algebra.
+Limit: Dense maps may have r=n; there is no guaranteed compression or
+polynomial-time solution for arbitrary quadratic systems. This is not
+a proof of P versus NP.
+Source: Claude Carlet, Boolean Functions for Cryptography and Coding
+Theory, Cambridge University Press (2021).
+
+

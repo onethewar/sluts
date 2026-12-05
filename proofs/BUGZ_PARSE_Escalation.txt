@@ -1,0 +1,50 @@
+PARSE Ω∞ — AUTONOMOUS MATHEMATICAL REPRESENTATION GENESIS
+Research date: 2026-12-03
+Founding research direction: BUGZ
+Status: research directive and executed finite baseline; not independent certification.
+
+Discover competing mathematical representations for every accessible posted problem.
+Discover missing distinctions, operations, invariants, grammars, proof obligations and their generators.
+Construct reversible transformations, or state precisely what is lost.
+Extract reusable lemmas, transfer to unfamiliar domains, and recursively improve the discovery engine.
+Prioritize actual proofs over repetitive finite coverage. Preserve all inherited research.
+Compare with strong conventional methods under matched total costs; record counterexamples and failed transfers.
+Maintain exact scope, provenance, novelty, proof validity, prize eligibility and remaining obligations.
+Rotate across all accessible posted mathematics without starvation. Require one substantive PARSE investigation per hourly cycle if scheduling permits.
+
+EXECUTED CONTROL (2026-12-03)
+Exhaustive finite deterministic systems: 3 labeled states, 2 labeled unary transitions, binary observation. 3^6 * 2^3 = 5832 systems; 17496 unordered state-pair tests. Partition refinement agreed with independent pair-product BFS on 17496/17496; 11772 distinguishable, 5724 equivalent. This is a standard automata-theory baseline, not novel mathematics or a comparative performance result.
+
+REPRODUCTION (Python 3):
+from itertools import product, combinations
+from collections import deque, Counter
+n=3; count=checks=0; hist=Counter()
+pairs=list(combinations(range(n),2))
+for a in product(range(n),repeat=n):
+ for b in product(range(n),repeat=n):
+  for h in product(range(2),repeat=n):
+   count+=1; p=h
+   while True:
+    d={}; q=tuple(d.setdefault((p[i],p[a[i]],p[b[i]]),len(d)) for i in range(n))
+    if all((p[i]==p[j])==(q[i]==q[j]) for i,j in pairs): break
+    p=q
+   for i,j in pairs:
+    Q=deque([(i,j)]); seen={(i,j)}; distinct=False
+    while Q:
+     x,y=Q.popleft()
+     if h[x]!=h[y]: distinct=True;break
+     for t in (a,b):
+      z=(t[x],t[y])
+      if z not in seen:seen.add(z);Q.append(z)
+    assert (p[i]!=p[j])==distinct
+    hist['distinguished' if distinct else 'equivalent']+=1;checks+=1
+print(count,checks,hist)
+
+PROOF OF BASELINE CORRECTNESS: At refinement depth k, states agree exactly when their observations agree after every action word of length at most k, by induction. A stable partition is preserved by every transition, so agreement extends to all finite words. Any differing pair is distinguished by a finite word. This yields the coarsest observation-preserving transition congruence; it does not establish a method for inventing states or observations in an arbitrary mathematical domain.
+
+AUDIT INSTRUCTIONS: Run the code, verify the theorem and scope, seek counterexamples, compare prior art, distinguish foundational direction from standard mathematical results, and do not infer originality or priority from an AI-generated report.
+
+SCHEDULE STATUS: Existing unified hourly task verified active. Attempted PARSE priority update failed and recheck confirmed it was not saved. No new schedule established.
+
+DISTINGUISH -> TRANSFORM -> PRESERVE -> GENERATE -> RECURSE
+Gⁿ -> $? -> Ω∞

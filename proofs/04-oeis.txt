@@ -1,0 +1,212 @@
+OEIS — THREE RESTRICTED THEOREM NOTES
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivations: ChatGPT
+Compiled from existing research records, December 3, 2026.
+ROUTE: Review first; https://oeis.org/Submit.html
+STATUS: Do not submit AI-generated comments directly. Read https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions and personally verify/rewrite as required. A366029 is only a sufficient direction, not the converse conjecture.
+The enclosed source notes are reproduced without mathematical edits. This grouping is not a new proof audit, independent review, or notarization.
+
+============================================================================
+SOURCE: a256224.txt
+SHA-256: 36c062ca48b83134340ffc130146a54e9dad74ec5ae7a54c7ede8ae017080192
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Restricted theorem: coverage of integers having at most two distinct prime factors; full permutation conjecture open.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+1. GREEDY PRIME-POWER GCD SEQUENCE (A256224)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:24+00:00 (UTC)
+                         2026-12-01T14:11:24-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 01_A256224.txt
+ORIGINAL SOURCE SHA-256: d66a91489c2b22c115c606c723460e37db3b16d763b192cd505e627e1ea688f2
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+EARLIER PARTIAL PROOF: 2026-12-01T19:03:32.769973+00:00 (UTC)
+                       2026-12-01T14:03:32.769973-05:00 (EST)
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: A 2015-era OEIS conjecture, related to the Yellowstone permutation,
+asks whether this greedy sequence contains every positive integer.
+
+Theorem. Start a(1)=1, a(2)=2, a(3)=3. For n>=4 choose the least unused
+positive integer a(n) with gcd(a(n-2),a(n)) a prime power >1 and
+ gcd(a(n-1),a(n))=1. The sequence exists, is injective, and contains every
+positive integer with at most two distinct prime factors.
+
+Proof.
+(a) At every step take a prime p dividing a(n-2) and a fresh prime q
+not dividing any earlier term. Then pq is unused and admissible, since
+adjacent terms are coprime. This proves existence and injectivity.
+Consequently, eventually all terms exceed any fixed bound.
+(b) If only finitely many primes P divided the terms, choose a prime q
+outside P. At every step the candidate pq would bound a(n) by q*max(P),
+contradicting injectivity. Thus infinitely many distinct primes occur.
+(c) Suppose a prime p divides only finitely many terms. Choose i>=1 so
+p^i divides no term, and N such that no term at index >=N is divisible
+by p. Choose a prime q>p^i that occurs but does not divide any term
+through N+1; this is possible by (b). Its first occurrence has index
+n>N+1, so n-2>=N. At its first occurrence write
+ a(n)=t*q^j, with q not dividing t. Neither p nor q divides the two
+preceding terms. Replacing q^j by p^i preserves both GCDs, gives an
+unused smaller candidate, and contradicts greediness. Hence every prime
+divides infinitely many terms.
+(d) If p^k is missing, choose a sufficiently late term a(n) divisible
+by p so that a(n+2)>p^k. Then p^k is admissible at n+2, a contradiction.
+Thus every prime power occurs.
+(e) Suppose m=p^r*q^s is missing, where p,q are distinct and r,s>=1.
+Choose N such that all terms at indices >=N exceed m. By (d), choose
+a(n) at index n>=N that is a power of p. Whenever exactly one of p,q
+divides a(j) for j>=N, at least one must divide a(j+1); otherwise m
+would be admissible at j+2. Adjacent coprimality forces a(j+1) to be
+divisible by the other prime only (relative to p,q). The entire tail
+would therefore alternate between these two kinds of multiples. This
+contradicts (d): choose a prime r distinct from p and q. Infinitely
+many distinct powers of r occur, so their occurrence indices are unbounded.
+Hence m occurs. Together with a(1)=1, the theorem follows. QED.
+
+Significance: Establishes coverage of an infinite class, including all
+primes, prime powers and products of powers of two distinct primes.
+Limit: Coverage of integers with three or more distinct primes is open
+in this proof. It does not establish the permutation conjecture.
+Sources: https://oeis.org/A256224
+         Applegate et al., The Yellowstone Permutation (2015),
+         https://arxiv.org/abs/1501.01669
+
+
+
+
+============================================================================
+SOURCE: a365367-a365368.txt
+SHA-256: 4400dcc43a6b3c8beb8403b6eefdde81dfecacc24e19cefe838a1bd2f46422b3
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: Restricted theorem: natural density zero of never-hit starting integers; universal termination not established.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+2. EXACT AVOIDANCE DENSITY (A365367 / A365368)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:26+00:00 (UTC)
+                         2026-12-01T14:11:26-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 02_A365367_A365368.txt
+ORIGINAL SOURCE SHA-256: 35a54fcaf45615a608a5d53aac2f30ddad2c59f1c82a3bf76fe4aae19073c09a
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: These OEIS entries, from 2023, study whether repeated rounded
+multiplication by 5/3 eventually reaches a larger integer.
+
+Theorem. Let a>b>=3 be coprime positive integers, with b odd. Set x_0=n
+for a positive integer n and x_(i+1)=(a/b)*round(x_i), rounding to the
+nearest integer. Exactly (b-1)^t classes modulo b^t avoid integer hits
+at steps 1 through t. The set of starting integers that never hit an
+integer has natural density zero. Every positive-step integer hit is >n.
+
+Proof. Write j_i=round(x_i), c=(b-1)/2, and
+ T(j)=floor((aj+c)/b). No rounding ties occur. Then j_(i+1)=T(j_i),
+and step i+1 hits an integer precisely when b divides j_i.
+The identity T(j+bh)=T(j)+ah implies that starting values differing
+by h*b^t have rounded states at step i differing by h*a^i*b^(t-i),
+for 0<=i<=t. Thus the first t hit decisions depend only on n mod b^t.
+Each surviving class r mod b^t has b lifts r+h*b^t, 0<=h<b.
+At step t their states are T^t(r)+h*a^t, covering all residues mod b
+because gcd(a,b)=1. Exactly one lift hits an integer at the next step.
+Starting with one class at t=0, induction gives (b-1)^t survivors.
+The surviving density is ((b-1)/b)^t, tending to zero. The never-hit
+set is contained in every such set, so its upper natural density is at
+most ((b-1)/b)^t for every t. Thus its upper and lower natural densities
+are both zero.
+Finally T(j)>=j for positive integer j, so j_i>=n and x_(i+1)>n. QED.
+
+Significance: For a=5, b=3, the exact avoidance density after t steps is
+(2/3)^t. Almost every positive starting integer reaches a larger integer,
+and the result generalizes to other odd denominators.
+Limit: A density-zero exceptional set can be nonempty. Universal
+termination is not proved.
+Sources: https://oeis.org/A365367 ; https://oeis.org/A365368
+
+
+
+
+============================================================================
+SOURCE: a366029.txt
+SHA-256: fb2654b71ed9e5fcdb501f6158a5650222cce3875207bc87e02ccc2cb7f4151c
+============================================================================
+
+Founding research direction: BUGZ (pseudonym)
+AI-assisted derivation and implementation: ChatGPT
+Research record: December 1, 2026
+Individual TXT edition: December 3, 2026
+Status: Research draft; no independent peer review, notarization, or publication priority established.
+Scope: One direction proved; converse not established.
+Source: BUGZ_MASTER_Seven_Proofs_Individual_Timestamps_v3.txt
+Source SHA-256: 9739b1bd6bae770a952669eec4829cd4b374a76bf7141d156002d55d274af862
+
+3. MERSENNE / FERMAT DIVISIBILITY (A366029)
+
+RESEARCH DIRECTION: BUGZ (pseudonym)
+DERIVATION AND IMPLEMENTATION: ChatGPT
+ORIGINAL NOTE RECORDED: 2026-12-01T19:11:28+00:00 (UTC)
+                         2026-12-01T14:11:28-05:00 (EST)
+ORIGINAL PUBLICATION ZIP: 2026-12-01T19:11:12.456040+00:00 (UTC)
+                          2026-12-01T14:11:12.456040-05:00 (EST)
+ZIP MEMBER MODIFIED: 2026-12-01 19:09:28 (timezone unspecified; unauthenticated)
+ORIGINAL SOURCE: 03_A366029.txt
+ORIGINAL SOURCE SHA-256: 86236863caf30bcb2d0583dc8d36c12058a8e48e4c14cd903feaa4ad818c1910
+EXACT FIRST SOLUTION TIME: Not established by surviving records.
+INDEPENDENT SIGNED TIMESTAMP / NOTARIZATION: Not obtained.
+VERIFICATION: Supplied mathematical inspection accepted this note with
+              stated clarifications. Exact inspection time not established.
+
+History: A 2023 OEIS conjecture links a divisibility test to Mersenne
+primes and Fermat numbers.
+
+Theorem. For integer k>1, if 2^k-1 is prime, or k=2^(2^m)+1 for some
+integer m>=0, then (2^k-1)*k^2 divides (k-1)^(2^k-2)-1.
+
+Proof. Let M=2^k-1 and E=M-1. Since E is even, the binomial theorem gives
+ (k-1)^E = (1-k)^E = 1-kE (mod k^2).
+Thus k^2 divides (k-1)^E-1 exactly when k divides E. In this case
+ gcd(k,M)=1, since M=E+1. The desired divisibility is therefore equivalent
+to k|E and M|((k-1)^E-1).
+If M is prime, k is prime by the factorization of 2^k-1 for composite k.
+Fermat's little theorem gives 2^k=2 (mod k) and, since 0<k-1<M,
+ (k-1)^E=1 (mod M). Both conditions hold.
+If k=2^s+1, s=2^m, then 2^s=-1 (mod k). Since 2s divides 2^s,
+we have 2^(k-1)=1 (mod k), hence k|E. Also 2^k=1 (mod M), so
+ (k-1)^E=2^(sE)=1 (mod M), because k|sE. Both conditions hold. QED.
+
+Significance: Proves the entire sufficient direction, even when the
+Fermat number is composite, and reduces the remaining direction to two
+simpler modular conditions.
+Limit: The converse is not proved.
+Source: https://oeis.org/A366029
+
+
+
+

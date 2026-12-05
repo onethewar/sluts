@@ -1,0 +1,114 @@
+CERTIFICATES (unchanged source code; historical execution only)
+Extract A/B as named .py files; Python 3 assertions enabled (not -O); B SymPy 1.14.0. Any failed guard invalidates exclusion. A expected 4 solutions above; B no solutions for k=9,10.
+
+verify_support.py SHA256 8f73162072bff31ea91a36356696478d8d3bfc64b0794f37674b68b438ab87c0
+----- BEGIN verify_support.py -----
+# Independent enumeration algorithm using simple integer divisibility and full exponent ranges.
+from itertools import combinations,product
+from math import prod,isqrt
+from pathlib import Path
+import json,time
+
+def prime(p):return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+P=[p for p in range(3,48) if prime(p)]
+st=time.perf_counter();sol=set();supports=tests=combos=0
+for k in range(1,len(P)+1):
+ for roots in combinations(P,k):
+  S=(2,)+roots;supports+=1;D=[]
+  # Bang-Zsigmondy supplies universal exponent bound for fixed support.
+  for p in S:
+   Q=[]
+   for e in range(1,max(3,(S[-1]-1)//2)+1):
+    q=p**e;v=q+1;tests+=1
+    for r in S:
+     while v%r==0:v//=r
+    if v==1:Q.append(q)
+   D.append(Q)
+   if not Q:break
+  if len(D)!=len(S) or not all(D):continue
+  for qs in product(*D):
+   combos+=1
+   if prod(q+1 for q in qs)==2*prod(qs):sol.add(prod(qs))
+assert sol=={6,60,90,87360}
+r={'supports':supports,'exponent_tests':tests,'full_product_checks':combos,'solutions':sorted(sol),'seconds':time.perf_counter()-st}
+Path(__file__).with_name('verify_support.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_support.py -----
+
+verify_components.py SHA256 e69e80b2d7e71f0fb388a9008ba77d9a2cd80f725d076ac3e7a7644741436ade
+----- BEGIN verify_components.py -----
+from fractions import Fraction as F
+from math import prod,gcd,isqrt
+from functools import lru_cache
+from bisect import bisect_left,bisect_right
+from pathlib import Path
+import sympy as sp,json,time
+# Independent implementation, no imports from production search. Distinct base powers, exact rational bounds.
+L=3000000
+s=bytearray(b'\1')*(L+1);s[0]=s[1]=0
+for i in range(2,isqrt(L)+1):
+ if s[i]:s[i*i::i]=b'\0'*((L-i*i)//i+1)
+P={}
+for p in range(2,L+1):
+ if s[p]:
+  v=p
+  while v<=L:P[v]=p;v*=p
+A=sorted(P)
+@lru_cache(maxsize=200000)
+def fact(n):
+ assert n<2**64
+ f={int(p):int(e) for p,e in sp.factorint(n).items()}
+ assert prod(p**e for p,e in f.items())==n and all(sp.isprime(p) for p in f)
+ return f
+
+def find(k):
+ count=0;sol=[];st=time.perf_counter()
+ def walk(R,roots,last,t,qs):
+  nonlocal count
+  count+=1
+  if R<=1:return
+  if t==1:
+   z=1/(R-1)
+   if z.denominator==1 and z>last:
+    q=z.numerator;p=P.get(q)
+    if q>L:
+     f=fact(q);p=next(iter(f)) if len(f)==1 else None
+    if p is not None and p not in roots:sol.append(qs+[q])
+   return
+  req=fact(R.denominator).copy()
+  if set(req)&roots:return
+  if 2 not in roots:req[2]=max(1,req.get(2,0))
+  elif R.numerator%(2**t):return
+  if len(req)>t:return
+  def powers(p,e,x):
+   q=p**e
+   while q<x:q*=p
+   return q
+  def possible(x):
+   ms=[powers(p,e,x) for p,e in req.items()]+[x]*(t-len(req))
+   return R.denominator*prod(q+1 for q in ms)>=R.numerator*prod(ms)
+  lo=last+1
+  if not possible(lo):return
+  hi=2*lo
+  while possible(hi):hi*=2
+  a=lo
+  while hi-a>1:
+   x=(a+hi)//2
+   if possible(x):a=x
+   else:hi=x
+  if len(req)==t:
+   opts=[]
+   for p,e in req.items():
+    q=powers(p,e,lo)
+    while q<=a:opts.append((q,p));q*=p
+  else:
+   assert a<=L,('catalog insufficient',qs,a)
+   opts=[(q,P[q]) for q in A[bisect_left(A,lo):bisect_right(A,a)]]
+  for q,p in opts:
+   if p not in roots and q>=p**req.get(p,0):walk(R*F(q,q+1),roots|{p},q,t-1,qs+[q])
+ walk(F(2),set(),1,k,[])
+ return {'k':k,'nodes':count,'solutions':sorted(prod(qs) for qs in sol),'seconds':time.perf_counter()-st}
+r=[find(k) for k in (9,10)];assert all(not a['solutions'] for a in r)
+Path(__file__).with_name('independent.json').write_text(json.dumps(r,indent=2));print(r)
+----- END verify_components.py -----
+
+Historical verification: #137 995/995 atlas, 772/772 labeled cross-check incl K1 exception, 324 larger samples; other graph results checked on overlapping 995/1063 atlas/sample populations and 324 larger graphs, no general proof inferred. Source: all-proofs.txt (2026-12-03). Review before submission; no signed timestamp, independent review, prize or novelty established.
