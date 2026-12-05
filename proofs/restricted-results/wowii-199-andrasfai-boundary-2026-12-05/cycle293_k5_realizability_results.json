@@ -1,0 +1,4615 @@
+{
+  "claim_id": "RMEO-WOW199-K5-TRUNCATED-REALIZABILITY-20261205-01",
+  "classes_tested": 60,
+  "elapsed_seconds": 284.419859586,
+  "nonwitness_classes": 15,
+  "rows": [
+    {
+      "connectivity_cuts": 143,
+      "feasible": false,
+      "milp_iterations": 19,
+      "profile": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        3,
+        1,
+        0,
+        1
+      ],
+      "seconds": 4.876558797999962,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 235,
+      "feasible": true,
+      "milp_iterations": 15,
+      "profile": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "seconds": 1.8699086899999884,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 44,
+      "feasible": true,
+      "milp_iterations": 13,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 10.059318904000008,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 69,
+      "feasible": false,
+      "milp_iterations": 9,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "seconds": 1.27976658700004,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 70,
+      "feasible": true,
+      "milp_iterations": 20,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 8.994161842999972,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 128,
+      "feasible": false,
+      "milp_iterations": 26,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "seconds": 6.489214773000015,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 155,
+      "feasible": true,
+      "milp_iterations": 8,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.19230830300000434,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 148,
+      "feasible": false,
+      "milp_iterations": 14,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "seconds": 0.8014902570000118,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 24,
+      "feasible": false,
+      "milp_iterations": 5,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        3,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.3299094050000235,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 76,
+      "feasible": true,
+      "milp_iterations": 26,
+      "profile": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "seconds": 31.956998338000005,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 52,
+      "feasible": false,
+      "milp_iterations": 11,
+      "profile": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "seconds": 1.680566318999979,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 89,
+      "feasible": false,
+      "milp_iterations": 11,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "seconds": 1.5045607819999987,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 123,
+      "feasible": true,
+      "milp_iterations": 36,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 18.972977671000024,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 129,
+      "feasible": true,
+      "milp_iterations": 9,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.1562128940000207,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 129,
+      "feasible": false,
+      "milp_iterations": 4,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.05632021900004247,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 105,
+      "feasible": false,
+      "milp_iterations": 7,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "seconds": 0.289807393999979,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 80,
+      "feasible": true,
+      "milp_iterations": 9,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 1.2828174250000188,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 76,
+      "feasible": false,
+      "milp_iterations": 13,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.7905281570000398,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 36,
+      "feasible": false,
+      "milp_iterations": 8,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.6141058790000216,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 61,
+      "feasible": false,
+      "milp_iterations": 9,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "seconds": 1.0872194390000232,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 15,
+      "feasible": true,
+      "milp_iterations": 8,
+      "profile": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 1.8968792299999677,
+      "selected_edge_count": 22,
+      "selected_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 126,
+      "feasible": true,
+      "milp_iterations": 4,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.06527509300002521,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 118,
+      "feasible": false,
+      "milp_iterations": 7,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.3101722409999752,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 175,
+      "feasible": true,
+      "milp_iterations": 24,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 5.903657403000011,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 62,
+      "feasible": true,
+      "milp_iterations": 9,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.22559274799999685,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 46,
+      "feasible": false,
+      "milp_iterations": 7,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.5170616539999742,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 13,
+      "feasible": true,
+      "milp_iterations": 5,
+      "profile": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 1.1215048759999604,
+      "selected_edge_count": 21,
+      "selected_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 328,
+      "feasible": true,
+      "milp_iterations": 53,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 26.25828387200005,
+      "selected_edge_count": 18,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 268,
+      "feasible": true,
+      "milp_iterations": 92,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "seconds": 102.78494040099997,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 290,
+      "feasible": true,
+      "milp_iterations": 8,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "seconds": 0.25395229699995525,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 238,
+      "feasible": true,
+      "milp_iterations": 19,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "seconds": 1.017951266999944,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 264,
+      "feasible": true,
+      "milp_iterations": 21,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 1.7072972969999682,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 118,
+      "feasible": true,
+      "milp_iterations": 13,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "seconds": 2.2634516329999315,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 204,
+      "feasible": true,
+      "milp_iterations": 12,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "seconds": 0.9025921410000137,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 146,
+      "feasible": true,
+      "milp_iterations": 16,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "seconds": 2.5275811010000098,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 126,
+      "feasible": true,
+      "milp_iterations": 16,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "seconds": 3.572278669999946,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 105,
+      "feasible": true,
+      "milp_iterations": 21,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 4.160307577000026,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 44,
+      "feasible": true,
+      "milp_iterations": 8,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "seconds": 1.0175299530000075,
+      "selected_edge_count": 20,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 155,
+      "feasible": true,
+      "milp_iterations": 34,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 9.848220081000022,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 14,
+      "feasible": true,
+      "milp_iterations": 4,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "seconds": 1.2221886689999337,
+      "selected_edge_count": 21,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 19,
+      "feasible": true,
+      "milp_iterations": 7,
+      "profile": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "seconds": 2.6516913909999857,
+      "selected_edge_count": 21,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 373,
+      "feasible": false,
+      "milp_iterations": 5,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.042815066000002844,
+      "selected_edge_count": 0,
+      "selected_edges": [],
+      "status": "milp-infeasible"
+    },
+    {
+      "connectivity_cuts": 333,
+      "feasible": true,
+      "milp_iterations": 6,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.08176831800005857,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 202,
+      "feasible": true,
+      "milp_iterations": 7,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.13231549599993286,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 314,
+      "feasible": true,
+      "milp_iterations": 5,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "seconds": 0.06903403400008301,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 224,
+      "feasible": true,
+      "milp_iterations": 6,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "seconds": 0.14705930100001297,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 224,
+      "feasible": true,
+      "milp_iterations": 10,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "seconds": 0.29545512299989696,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 129,
+      "feasible": true,
+      "milp_iterations": 20,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 2.124946404999946,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 323,
+      "feasible": true,
+      "milp_iterations": 7,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.10642898799994782,
+      "selected_edge_count": 15,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 232,
+      "feasible": true,
+      "milp_iterations": 15,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "seconds": 0.38862807399993926,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 166,
+      "feasible": true,
+      "milp_iterations": 17,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "seconds": 0.7865364089999503,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 245,
+      "feasible": true,
+      "milp_iterations": 14,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "seconds": 0.5129626230000213,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 103,
+      "feasible": true,
+      "milp_iterations": 7,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "seconds": 0.3463746820000324,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 164,
+      "feasible": true,
+      "milp_iterations": 22,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "seconds": 1.8278391080000347,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 44,
+      "feasible": true,
+      "milp_iterations": 10,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "seconds": 1.4603411339999184,
+      "selected_edge_count": 21,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 222,
+      "feasible": true,
+      "milp_iterations": 8,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "seconds": 0.2011453589999519,
+      "selected_edge_count": 17,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 144,
+      "feasible": true,
+      "milp_iterations": 17,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "seconds": 1.370391667999911,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 73,
+      "feasible": true,
+      "milp_iterations": 27,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seconds": 5.3094295410001,
+      "selected_edge_count": 21,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 98,
+      "feasible": true,
+      "milp_iterations": 18,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "seconds": 1.4006415959999003,
+      "selected_edge_count": 19,
+      "selected_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "status": "witness"
+    },
+    {
+      "connectivity_cuts": 62,
+      "feasible": true,
+      "milp_iterations": 25,
+      "profile": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "seconds": 4.285779092999974,
+      "selected_edge_count": 22,
+      "selected_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "status": "witness"
+    }
+  ],
+  "rows_sha256": "0c2c13da5678ade3d1a89377c4e6efc07a8ded9260bf1fc34a0c466223b612e9",
+  "scope": "C5 plus first-layer vertices only; positive witnesses are exact, negative results do not exclude extensions with outer layers",
+  "total_connectivity_cuts": 8521,
+  "total_milp_iterations": 906,
+  "witness_classes": 45,
+  "witnesses_verified": 45
+}
