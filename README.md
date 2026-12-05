@@ -10,7 +10,7 @@
 ───────────────────────────────────
 ```
 
-**Research direction:** BUGZ (pseudonym)  
+**Research direction:** BUGZ  
 **AI-assisted derivation and implementation:** ChatGPT  
 **Edition:** December 4, 2026
 
