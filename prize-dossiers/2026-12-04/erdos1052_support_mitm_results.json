@@ -1,0 +1,62 @@
+{
+  "affirmative_solution_agreement": [
+    4,
+    4
+  ],
+  "affirmative_support_coverage": [
+    16383,
+    16383
+  ],
+  "baseline": {
+    "exponent_tests": 1557272,
+    "full_product_checks": 9710128,
+    "solutions": [
+      6,
+      60,
+      90,
+      87360
+    ],
+    "supports": 16383
+  },
+  "baseline_full_tuple_checks": 9710128,
+  "claim_id": "RMEO-E1052-SUPPORT-MITM-20261204-01",
+  "evidence": "MEASURED-LOCAL independent exact algorithm; no external replication or Lean kernel",
+  "median_seconds": {
+    "baseline": 9.974219440000013,
+    "mitm": 0.4726652200000103
+  },
+  "mitm": {
+    "complement_lookups": 69970,
+    "domain_rows_examined": 304271,
+    "exact_matches_reconstructed": 4,
+    "ratio_states_generated": 144921,
+    "solutions": [
+      6,
+      60,
+      90,
+      87360
+    ],
+    "supports": 16383
+  },
+  "mitm_generated_and_lookup_obligations": 214891,
+  "obligation_reduction_percent": 97.78693957484391,
+  "obligations_eliminated": 9495237,
+  "python": "3.12.16",
+  "runtime_reduction_percent": 95.26113072964425,
+  "scope": "prime support contained in primes <=47; not unrestricted finiteness",
+  "timings_seconds": {
+    "baseline": [
+      10.011702648999972,
+      9.754218964000017,
+      9.974219440000013
+    ],
+    "mitm": [
+      0.4726652200000103,
+      0.47074846399999615,
+      0.49074755700002015
+    ]
+  },
+  "trials_per_method": 3,
+  "utc_end": "2026-12-04T02:53:00Z",
+  "utc_start": "2026-12-04T02:52:29Z"
+}
