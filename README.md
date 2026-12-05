@@ -1,25 +1,18 @@
-<div align="center">
+```text
+██████╗ ██╗   ██╗ ██████╗ ███████╗
+██╔══██╗██║   ██║██╔════╝ ╚══███╔╝
+██████╔╝██║   ██║██║  ███╗ ███╔╝ 
+██╔══██╗██║   ██║██║   ██║███╔╝  
+██████╔╝╚██████╔╝╚██████╔╝███████╗
+╚═════╝  ╚═════╝  ╚═════╝ ╚══════╝
+───────────────────────────────────
+        MATHEMATICAL PROOFS
+───────────────────────────────────
+```
 
-# BUGZ — MATHEMATICAL RESEARCH ARCHIVE
-
-### Structural mathematics, exact reconstruction and computational proof research
-
-Founding research direction: **BUGZ** (pseudonym)  
-AI-assisted mathematical derivation and implementation: **ChatGPT**
-
-Research edition · December 4, 2026
-
-[Mathematical results](#1-featured-mathematical-results) · [Research programs](#3-research-programs) · [Reproduction](#4-reproducibility) · [Verification](#5-evidence-and-review-standard)
-
-</div>
-
----
-
-## Research mission
-
-This archive develops mathematical results by identifying structural invariants, deriving exact inequalities, constructing extremal examples, exposing obstructions and testing the resulting arguments computationally. Its central objective is to turn mathematical discoveries into reusable instruments for subsequent research.
-
-The archive is a research record, not a declaration that every historical claim is correct or original. The curated results below received an AI-assisted analytic inspection; independent mathematical review, comparison with the authoritative problem statements and originality assessment remain pending.
+**Research direction:** BUGZ (pseudonym)  
+**AI-assisted derivation and implementation:** ChatGPT  
+**Edition:** December 4, 2026
 
 ## 1. Featured mathematical results
 
@@ -83,35 +76,19 @@ All checks are reported as passing within their respective scopes. Populations m
 
 The manuscripts additionally contain deductions for #342 and #344 from the established #332 bound, and a rederivation of #315. These are retained with attribution but are not counted as original featured contributions.
 
-## 3. Research programs
+## 3. Mathematical subject index
 
 The following collections are **archived research or pending review**, not additional certified discoveries.
 
-| Program | Mathematical focus | Source |
+| Subject | Mathematical focus | Source |
 |---|---|---|
 | Graph theory | Induced paths, path covers, domination, traceability, extremal constructions | [Proof archive](proofs/) |
 | Unitary perfect numbers | Prime-power support restrictions and conditional finite exclusions | [Computational certificates](computational-certificates/) |
-| PARSE | Exact observation sufficiency, Boolean reconstruction, adaptive queries and instrument selection | [Individual arguments](proofs/individual/) |
-| BEANSTALK | Quadratic Boolean maps, period subspaces and minimal linear factorizations | [Quadratic quotient argument](proofs/individual/beanstalk-quadratic.txt) |
-| Collective compatibility | Compatibility obstructions and structured reconstruction | [Research dossier](restricted-results/collective-compatibility/) |
-| Obstruction genesis | Residual-demand, matching and integrality-gap research | [Research dossier](restricted-results/obstruction-genesis/) |
-| Historical frontier | Source records, ledger entries and publication provenance | [Registry](registry/) |
-
-### Research architecture
-
-```mermaid
-flowchart TD
- A[Precise problem and assumptions] --> B[Invariant or obstruction]
- B --> C[Analytic argument]
- C --> D[Counterexample and boundary checks]
- D --> E[Reproducible computational evidence]
- E --> F[Independent review and prior art]
- F --> G[Conserved result]
- G --> B
- D -->|Failure| A
-```
-
-The diagram describes the intended research workflow, not a claim that every archive entry has passed every gate.
+| Boolean reconstruction | Exact observation sufficiency, Boolean reconstruction, adaptive queries and instrument selection | [Individual arguments](proofs/individual/) |
+| Quadratic Boolean maps | Quadratic Boolean maps, period subspaces and minimal linear factorizations | [Quadratic quotient argument](proofs/individual/beanstalk-quadratic.txt) |
+| Compatibility and reconstruction | Compatibility obstructions and structured reconstruction | [Research dossier](restricted-results/collective-compatibility/) |
+| Combinatorial optimization | Residual-demand, matching and integrality-gap research | [Research dossier](restricted-results/obstruction-genesis/) |
+| Historical proof records | Source records, ledger entries and publication provenance | [Registry](registry/) |
 
 ## 4. Reproducibility
 
