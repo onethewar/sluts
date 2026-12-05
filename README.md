@@ -19,7 +19,3 @@ Mathematical arguments, restricted theorems, computational certificates, and for
 ## Scope and verification
 
 The general forms of WOWII 40, 133, and 199 remain open in this archive. Computational results carry their stated bounds and verification requirements. Lean drafts require kernel verification. Source dates document the history of the work.
-
-## Prize Hunter Ω∞ — December 4, 2026
-
-[Six mathematical proof dossiers: Collatz, Hodge, P vs NP, BSD, Erdős #1052, and rational Diophantine septuple](prize-dossiers/2026-12-04/README.md). Includes recovered proofs, benchmark evidence, and explicit remaining prize obligations; not a claim of unrestricted solutions.
