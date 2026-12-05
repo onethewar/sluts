@@ -1,0 +1,14 @@
+{
+  "certificate_bytes": 5209492,
+  "certificate_sha256": "cfe35955cd278cfe70d554db4002872935eb28a07d25bb3a4b535162b1c4c8dd",
+  "claim_id": "RMEO-WOW199-K5-EXHAUSTIVE-COVER-CERT-20261205-01",
+  "generation_seconds": 38.33012924900004,
+  "nodes": [
+    35738,
+    16374,
+    31164,
+    1771
+  ],
+  "profiles": 4,
+  "total_nodes": 85047
+}

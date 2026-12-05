@@ -1,0 +1,15 @@
+{
+  "certificate_sha256": "cfe35955cd278cfe70d554db4002872935eb28a07d25bb3a4b535162b1c4c8dd",
+  "certificates_checked": 4,
+  "certificates_total": 4,
+  "claim_id": "RMEO-WOW199-K5-EXHAUSTIVE-COVER-CERT-20261205-01",
+  "elapsed_seconds": 1.725424180999994,
+  "nodes_checked": [
+    35738,
+    16374,
+    31164,
+    1771
+  ],
+  "status": "all exhaustive-cover certificates accepted",
+  "total_nodes_checked": 85047
+}
