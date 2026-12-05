@@ -2,8 +2,6 @@
 
 # BUGZ — MATHEMATICAL RESEARCH ARCHIVE
 
-**Gⁿ · TRACE · ONCO**
-
 ### Structural mathematics, exact reconstruction and computational proof research
 
 Founding research direction: **BUGZ** (pseudonym)  
@@ -168,14 +166,3 @@ Independent reviewers are encouraged to identify the exact statement, commit, di
 
 No unrestricted Millennium Problem solution, prize award, exclusive priority, independent peer review, formal certification, commercial performance or patent entitlement is asserted. No license grant is implied by public availability. Public mathematical submissions remain withheld pending complete proof, originality and attribution review.
 
----
-
-<div align="center">
-
-**DISTINCTION → TRANSFORMATION → CONSERVATION**
-
-**? → ! → $ → Gⁿ**
-
-Mathematical research directed by BUGZ
-
-</div>
