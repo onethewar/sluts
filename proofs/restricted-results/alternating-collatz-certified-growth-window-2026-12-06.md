@@ -7,7 +7,7 @@ Recorded 2026-12-06T02:04:10.731Z (UTC clock, not notarized).
 
 **Result.** For the full, untruncated two-ply merge tree rooted at the certified loss 7, the distinct losing starts up to X have a count between a constant times X^0.5405 and another constant times X^0.600, for sufficiently large X. The original eight-child subtree alone gives a lower exponent of 0.539, improving the [previous 0.510 certificate](https://github.com/onethewar/sluts/blob/25774119ca852e6c9305fbb84e01178a2a5898a6/proofs/restricted-results/alternating-collatz-residue-potential-2026-12-05.md) with no change in its edges or overshoot. Universal 3-adic subsolutions of the stated type have a separate analytic ceiling between 0.5604 and 0.5605.
 
-Evidence map: **0.510 prior lower → 0.539 same-family lower → 0.5405 expanded-family lower | 0.5604–0.5605 method ceiling | 0.600 full-tree upper.** The third marker constrains a certificate method, not the true tree growth rate.
+Evidence map: **0.510 prior lower → 0.539 same-family lower → 0.5405 expanded-family lower | 0.5604–0.5605 method ceiling | 0.600 full-tree upper.** The method-ceiling marker constrains a certificate method, not the true tree growth rate.
 
 ## 1. Use the exact game tree and isolate its multiplicative error
 
